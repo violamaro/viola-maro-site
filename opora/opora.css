@@ -1,0 +1,1078 @@
+/* Клуб «Опора», violamaro.ru/opora/. Подключается только на этой странице,
+   после общего /assets/site.css (шрифты Golos и Prata, подвал, cookie).
+   Всё ниже ограничено body.op, другие страницы сайта его не видят.
+
+   Образец вида (04.11.2026): лендинг онлайн-школы в стиле отеля «Гранд
+   Будапешт» с Behance. Оттуда: бархатная стена на первом экране, крупный
+   антиквенный заголовок, рваные «наклейки», карточки-билеты с вырезанными
+   углами, кремовые карточки с тонкой внутренней рамкой на тёмном фоне,
+   светлые листы с аркой сверху. Тарифы — бирки на дверную ручку отеля.
+
+   Каллиграфии нет (Артём, 04.11.2026: «плохие шрифты»): заголовки
+   Prata прописными, остальное Golos.
+
+   Пары цветов проверены по контрасту (ТЗ 04.11): --rose на --izumrud 8,4 : 1,
+   --text 10,4 : 1, --rose-muted 4,6 : 1 (только на --izumrud и --barhat),
+   текст кнопки на --wine 8,8 : 1, --izumrud на --svetlyy 10,7 : 1, --wine
+   на --svetlyy 10 : 1. Золото только линиями и значками, текстом его не писать. */
+
+:root {
+  --izumrud: #1F3532;     /* основной фон */
+  --barhat: #141C15;      /* самые тёмные блоки, первый и последний экраны, подвал */
+  --panel: #2D4240;       /* заглушки картинок */
+  --rose: #E8C8CA;        /* заголовки */
+  --rose-muted: #B6928D;  /* метки, подписи, мелкие надписи */
+  --text: #EFE4E0;        /* основной текст на тёмном */
+  --wine: #7B1921;        /* кнопки, заголовки карточек на светлом */
+  --wine-text: #F6E9E6;   /* текст на кнопках */
+  --gold: #B8935C;        /* тонкие линии, рамки, значки, обводка кнопок */
+  --svetlyy: #F3E6E3;     /* светлые блоки и кремовые карточки, текст на них --izumrud */
+
+  --prata: 'Prata', Georgia, serif;
+  --golos: 'Golos Text', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Рваный край бумаги: наклейки с фото и предметами. */
+  --rvan: polygon(0% 1px, 5.6% 4px, 11.1% 6px, 16.7% 6px, 22.2% 6px, 27.8% 0px, 33.3% 2px, 38.9% 0px, 44.4% 3px, 50% 6px, 55.6% 3px, 61.1% 3px, 66.7% 5px, 72.2% 3px, 77.8% 6px, 83.3% 1px, 88.9% 0px, 94.4% 3px, 100% 0%, calc(100% - 6px) 5.6%, calc(100% - 3px) 11.1%, calc(100% - 3px) 16.7%, calc(100% - 4px) 22.2%, calc(100% - 6px) 27.8%, calc(100% - 6px) 33.3%, 100% 38.9%, calc(100% - 5px) 44.4%, calc(100% - 3px) 50%, calc(100% - 2px) 55.6%, calc(100% - 5px) 61.1%, calc(100% - 6px) 66.7%, calc(100% - 1px) 72.2%, calc(100% - 4px) 77.8%, 100% 83.3%, calc(100% - 2px) 88.9%, 100% 94.4%, 100% 100%, 94.4% 100%, 88.9% calc(100% - 5px), 83.3% calc(100% - 4px), 77.8% 100%, 72.2% calc(100% - 3px), 66.7% calc(100% - 5px), 61.1% calc(100% - 1px), 55.6% calc(100% - 3px), 50% calc(100% - 5px), 44.4% 100%, 38.9% calc(100% - 4px), 33.3% calc(100% - 1px), 27.8% calc(100% - 6px), 22.2% calc(100% - 3px), 16.7% calc(100% - 3px), 11.1% calc(100% - 4px), 5.6% calc(100% - 1px), 2px 100%, 1px 94.4%, 5px 88.9%, 1px 83.3%, 6px 77.8%, 3px 72.2%, 2px 66.7%, 0px 61.1%, 3px 55.6%, 6px 50%, 4px 44.4%, 5px 38.9%, 0px 33.3%, 1px 27.8%, 5px 22.2%, 5px 16.7%, 6px 11.1%, 2px 5.6%);
+}
+
+/* ───────────────────────────────────────────────────────────── основа ── */
+
+body.op {
+  background: var(--izumrud);
+  color: var(--text);
+  font-family: var(--golos);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: clip;
+  padding: 0 !important;   /* в site.css снизу запас под панель практикума, здесь её нет */
+}
+.op-main { display: block; }
+/* Сброс без веса (:where), чтобы отступы классов ниже его перекрывали. */
+:where(.op) :where(p, ul, ol, h1, h2, h3, figure) { margin: 0; }
+:where(.op) :where(ul, ol) { padding: 0; list-style: none; }
+.op a { color: var(--rose); }
+.op a:hover { color: var(--text); }
+.op :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.op .skip { background: var(--wine); color: var(--wine-text); }
+.op .g-nw { white-space: nowrap; }
+
+.op-in { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.op-sec { padding: 72px 0; }
+/* Узкие экраны: колонка та же, что у всех (левый край заголовков не прыгает),
+   узкий только текст внутри. */
+.op-narrow .op-in > * { max-width: 820px; }
+.op-barhat { background: var(--barhat); }
+
+/* Светлый лист с аркой сверху. Оба светлых экрана стоят после тёмных
+   (первый экран и тарифы), поэтому вокруг арки --barhat. */
+.op-svetlyy { background: var(--barhat); padding: 0; color: var(--izumrud); }
+.op-arka {
+  background: var(--svetlyy);
+  border-radius: 50% 50% 0 0 / 48px 48px 0 0;
+  padding: 72px 0 80px;
+}
+
+/* ───────────────────────────────────────────────────────── заголовки ── */
+/* Prata прописными, одно-два слова каллиграфией. */
+
+.op-h2 {
+  font-family: var(--prata);
+  font-weight: 400;
+  font-size: clamp(30px, 7.4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  color: var(--rose);
+  text-wrap: balance;
+  margin-bottom: 32px;
+}
+.op-h2-sm { font-size: clamp(24px, 5.4vw, 36px); margin: 64px 0 28px; }
+.op-center { text-align: center; }
+.op-svetlyy .op-h2 { color: var(--izumrud); }
+
+.op-h3 {
+  font-family: var(--prata);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+.op-lead { color: var(--rose-muted); margin: -14px 0 36px; font-style: italic; text-wrap: pretty; }
+.op-svetlyy .op-lead { color: var(--izumrud); }
+.op-niz { margin-top: 36px; color: var(--rose-muted); text-align: center; font-style: italic; text-wrap: balance; }
+.op-bolshoy { font-size: 21px; line-height: 1.5; text-wrap: pretty; }
+.op-akcent {
+  margin-top: 36px;
+  padding: 26px 26px;
+  background: var(--svetlyy);
+  color: var(--wine);
+  outline: 1px solid var(--gold);
+  outline-offset: -7px;
+  border-radius: 6px;
+  font-family: var(--prata);
+  font-size: 21px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* ───────────────────────────────────────────────────────────── кнопки ── */
+/* Бордо, золотая кромка и вторая тонкая рамка внутри, как дверная табличка. */
+
+.op-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 14px 34px;
+  background: var(--wine);
+  color: var(--wine-text) !important;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 4px var(--wine), inset 0 0 0 5px rgba(184, 147, 92, .75);
+  border-radius: 6px;
+  font-family: var(--golos);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition: background .2s;
+}
+.op-btn:hover { background: #8E1F28; box-shadow: inset 0 0 0 4px #8E1F28, inset 0 0 0 5px rgba(184, 147, 92, .75); }
+.op-mest { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--text); text-wrap: balance; }
+
+/* Метки сфер. */
+.op-chip {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--rose);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.op-svetlyy .op-chip { color: var(--wine); }
+.op-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+/* ──────────────────────────────────────────────────────────── карточки ── */
+/* Кремовые на тёмном, с тонкой золотой рамкой внутри. */
+
+.op-cards { display: grid; gap: 16px; }
+.op-card {
+  background: var(--svetlyy);
+  color: var(--izumrud);
+  border-radius: 6px;
+  outline: 1px solid var(--gold);
+  outline-offset: -7px;
+  padding: 28px 26px 30px;
+}
+.op-card .op-h3 { color: var(--wine); }
+.op-card p { text-wrap: pretty; }
+
+.op-num {
+  display: block;
+  font-family: var(--golos);   /* у Prata единица похожа на «l» */
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--rose);
+}
+.op-card .op-num { color: var(--wine); }
+
+/* Наклейка с рваным белым краем. Внутри фото или предмет, без картинки
+   блок цвета --panel. */
+.op-nakl {
+  background: #fff;
+  padding: 10px;
+  clip-path: var(--rvan);
+  transform: rotate(-1.5deg);
+}
+.op-nakl img, .op-nakl video, .op-nakl .op-ph { display: block; width: 100%; height: auto; }
+.op-ph { background: var(--panel); }
+.op-predmet { width: 150px; transform: rotate(2.5deg); }
+.op-predmet .op-ph, .op-predmet img { aspect-ratio: 1 / 1; object-fit: contain; }
+
+/* Билет с вырезанными углами (плашки первого экрана). */
+.op-bilet {
+  --v: 9px;
+  background: var(--svetlyy);
+  color: var(--izumrud);
+  -webkit-mask:
+    radial-gradient(circle at 0 0, #0000 var(--v), #000 calc(var(--v) + .5px)) top left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--v), #000 calc(var(--v) + .5px)) top right / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--v), #000 calc(var(--v) + .5px)) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--v), #000 calc(var(--v) + .5px)) bottom right / 51% 51% no-repeat;
+          mask:
+    radial-gradient(circle at 0 0, #0000 var(--v), #000 calc(var(--v) + .5px)) top left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--v), #000 calc(var(--v) + .5px)) top right / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--v), #000 calc(var(--v) + .5px)) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--v), #000 calc(var(--v) + .5px)) bottom right / 51% 51% no-repeat;
+}
+
+/* ──────────────────────────────────────────────────────── первый экран ── */
+/* Форма как у менторства Пырикова (правки Артёма 04.11.2026), готовое фото
+   Виолы на диване, без вырезки. Телефон: плашки, ОПОРА над Виолой, подпись
+   «клуб Виолы Маро», Виола по центру, кнопка у неё на груди. Компьютер:
+   Виола справа с ОПОРА над ней, слева плашки, оффер и кнопка.
+   Телефон: экран ровно на высоту экрана (100svh), фото — фон от верха
+   слова до низа экрана, кнопка на 42 % высоты фото (грудь). Верх фото
+   (стена) растворяется в бархате, поэтому ОПОРА лежит на однотонном тёмном. */
+
+/* Телефон: первый экран ровно на высоту экрана, фото — фон от «ОПОРА»
+   до низа экрана, Виола от макушки до туфель целиком. */
+.op-main {
+  --foto-top: 160px;
+  --foto-h: calc(100vh - var(--foto-top));
+  --kn: 59%;          /* кнопка чуть ниже колен Виолы: 59 % высоты фото */
+  /* блок «ОПОРА –» начинается сразу под кнопкой и строкой мест: наезжает на всё,
+     что ниже (высота фото × 41 % − кнопка со строкой 98 px − зазор 16 px) */
+  --nahlest: calc(var(--foto-h) * .41 - 114px);
+}
+@supports (height: 100svh) { .op-main { --foto-h: calc(100svh - var(--foto-top)); } }
+.op-hero { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--barhat); padding-top: 24px; text-align: center; overflow: hidden; }
+.op-hero-l, .op-hero-r { position: static; }
+.op-hero-offer, .op-cta-pk { display: none; }
+.op-fon { display: block; }
+.op-fon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.op-fon-ph { background: var(--panel); }
+
+/* Две плашки сверху: тёмные карточки вплотную, между ними светящаяся точка. */
+.op-plashki-verh { position: relative; z-index: 3; display: flex; justify-content: center; align-items: center; margin: 0 auto 24px; padding: 0 16px; }
+.op-pl {
+  min-width: 132px;
+  padding: 10px 18px 11px;
+  background: var(--panel);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.op-pl { text-align: center; }
+.op-pl span { display: block; }
+.op-pl b { display: block; font-weight: 700; font-size: 16px; }
+.op-pl-tochka {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 -6px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 10px 2px rgba(232, 200, 202, .7);
+}
+
+/* «закрытый клуб» мелко, под ним ОПОРА над Виолой. */
+.op-nad { font-size: 15px; line-height: 1.3; letter-spacing: .14em; color: var(--text); margin-bottom: 16px; }
+.op-slovo { position: relative; z-index: 2; margin-top: 0; width: max-content; max-width: none; margin: 0 auto; }
+.op-nazvanie {
+  font-family: var(--prata);
+  font-size: 22.5vw;
+  line-height: .9;
+  letter-spacing: .03em;
+  text-indent: .03em;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.op-hero-foto { position: absolute; z-index: 0; left: 0; right: 0; top: var(--foto-top); bottom: 0; margin: 0; }
+.op-hero-foto > .op-fon {
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 90%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 90%, transparent 100%);
+}
+.op-hero-foto > .op-fon img { object-position: calc(50% - var(--foto-h) * .057) 0; }  /* голова Виолы на 600 из 1024: ставим её по центру */
+
+/* Кнопка по центру на уровне груди, поверх фото. */
+.op-hero-cta { position: absolute; z-index: 4; left: 16px; right: 16px; top: var(--kn); }
+.op-btn-hero {
+  width: 100%;
+  min-height: 64px;
+  font-size: 17px;
+  border: 0;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 34px rgba(232, 200, 202, .28), 0 10px 30px rgba(0, 0, 0, .45);
+}
+.op-btn-hero:hover { box-shadow: 0 0 0 1px var(--gold), 0 0 44px rgba(232, 200, 202, .4), 0 10px 30px rgba(0, 0, 0, .45); }
+.op-hero-cta .op-mest {
+  position: relative;
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 0 2px var(--barhat), 0 0 8px var(--barhat), 0 0 18px var(--barhat);
+}
+/* мягкое затемнение без краёв под строкой мест на фото (ТЗ: затемнение под текстом на пёстром фото) */
+.op-cta-tel .op-mest::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px -12%;
+  background: radial-gradient(closest-side, rgba(20, 28, 21, .92) 55%, rgba(20, 28, 21, 0));
+}
+
+/* ─────────────────────────────────────────────── блок «ОПОРА –» ── */
+/* Светлая панель наезжает на низ фото: слева определение,
+   справа задачи с квадратными галочками. */
+
+.op-celi {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--nahlest) * -1);
+  padding: 0 0 64px;
+  /* бархат только ниже фото: верх панели лежит на растворённом низе снимка */
+  background: linear-gradient(var(--barhat), var(--barhat)) 0 var(--nahlest) / 100% 100% no-repeat;
+}
+.op-celi-panel {
+  display: grid;
+  gap: 36px;
+  max-width: 1080px;
+  margin: 0 auto;
+  position: relative;
+  padding: 34px 22px 58px;
+  background: var(--svetlyy);
+  color: var(--izumrud);
+  border-radius: 12px;
+}
+/* Внутренняя золотая рамка кончается над кругом со стрелкой, а не режет его. */
+.op-celi-panel::before {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 36px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.op-celi-h { font-weight: 400; }
+.op-celi .op-h2 { color: var(--izumrud); font-size: clamp(30px, 7.4vw, 44px); }
+.op-celi-nazv { display: block; margin-bottom: 14px; }
+/* на телефоне «ОПОРА –» в блоке крупно */
+.op-celi .op-celi-nazv { font-size: 14.5vw; line-height: 1; letter-spacing: .04em; margin-bottom: 18px; }
+.op-offer {
+  display: block;
+  font-family: var(--golos);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--izumrud);
+  text-wrap: pretty;
+}
+.op-akcent-slova { font-weight: 700; color: var(--wine); }
+.op-zadachi-h { margin-bottom: 14px; }
+.op-metka {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--wine);
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.op-kvadraty li { position: relative; padding-left: 42px; text-wrap: pretty; }
+.op-kvadraty li + li { margin-top: 18px; }
+.op-kvadraty b { font-weight: 700; }
+.op-kvadraty li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .1em;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: var(--wine);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.op-kvadraty li::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: calc(.1em + 5px);
+  width: 6px;
+  height: 12px;
+  border: solid var(--wine-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* Стрелка вниз под панелью, как у Пырикова. */
+.op-strelka {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: -26px auto 0;
+  border-radius: 50%;
+  background: var(--wine);
+  border: 1px solid var(--gold);
+}
+.op-strelka::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: solid var(--wine-text);
+  border-width: 0 2px 2px 0;
+  /* сдвиг вверх на четверть диагонали: галочка оптически по центру круга */
+  transform: translate(-50%, -75%) rotate(45deg);
+}
+
+/* ───────────────────────────────────────────────────────────── отзывы ── */
+/* «Что изменилось у участниц программ» (05.11.2026): светлые карточки
+   с двойной золотой рамкой, «было» на бежевом, «стало» на изумрудном. */
+
+.op-svetlyy#otzyvy .op-h2 { color: var(--wine); }
+.op-iz-lead { text-align: center; color: var(--izumrud); margin-top: -18px; }
+.op-iz-cards { display: grid; gap: 18px; max-width: 1120px; margin: 0 auto; }
+.op-iz {
+  background: #FFFDF8;
+  color: var(--izumrud);
+  border: 1px solid rgba(184, 147, 92, .6);
+  outline: 1px solid rgba(184, 147, 92, .3);
+  outline-offset: -7px;
+  border-radius: 10px;
+  padding: 24px 20px 22px;
+}
+.op-iz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.op-iz-n { font-weight: 700; font-size: 15px; color: #fff; background: var(--wine); border-radius: 4px; padding: 2px 8px; }
+.op-iz-sf { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--wine); }
+.op-iz-h { font-family: var(--prata); font-weight: 400; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; color: var(--izumrud); margin-bottom: 18px; text-wrap: balance; }
+.op-iz-ba { display: grid; gap: 10px; }
+.op-iz-ba > div { padding: 14px 16px; border-radius: 8px; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.op-iz-ba small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+.op-iz-bylo { background: #EFE8DB; color: #3F4A47; }
+.op-iz-bylo small { color: #6A665E; }
+.op-iz-stalo { background: var(--izumrud); color: var(--text); }
+.op-iz-stalo small { color: var(--rose); }
+.op-iz-ar { display: none; }
+
+@media (min-width: 900px) {
+  .op-iz-cards { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .op-iz { padding: 28px 26px 26px; }
+  .op-iz-ba { grid-template-columns: 1fr 34px 1fr; gap: 0; }
+  .op-iz-ar { display: grid; place-items: center; color: var(--gold); font-size: 26px; }
+  .op-iz-ba > div { font-size: 16px; }
+}
+
+/* ───────────────────────────────────────────────────────────── списки ── */
+
+.op-romby li, .op-galki li { position: relative; padding-left: 32px; text-wrap: pretty; }
+.op-romby li + li, .op-galki li + li { margin-top: 16px; }
+.op-romby li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: .5em;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+.op-galki li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: .36em;
+  width: 7px;
+  height: 13px;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ─────────────────────────────────────────────── как проходит месяц ── */
+
+.op-shagi { display: grid; }
+.op-shag {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(184, 147, 92, .6);
+}
+.op-shag:last-child { border-bottom: 1px solid rgba(184, 147, 92, .6); }
+.op-shag p { text-wrap: pretty; }
+.op-shag .op-predmet { grid-column: 2; margin-top: 18px; }
+.op-mes .op-num { margin-bottom: 14px; }
+
+/* ─────────────────────────────────────────────────────── что входит ── */
+/* Как подарки на /zayavka/: светлая коробка, заголовок прописными. */
+
+.op-podarok {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin-top: 44px;
+  padding: 30px 26px;
+  background: var(--svetlyy);
+  color: var(--izumrud);
+  border-radius: 6px;
+  outline: 1px solid var(--gold);
+  outline-offset: -7px;
+}
+.op-podarok-t { width: 100%; }
+.op-podarok-h {
+  font-family: var(--prata);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.op-podarok-list li { position: relative; padding-left: 30px; text-wrap: pretty; }
+.op-podarok-list li + li { margin-top: 12px; }
+.op-podarok-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: .55em;
+  width: 9px;
+  height: 9px;
+  background: var(--wine);
+  transform: rotate(45deg);
+}
+
+/* ───────────────────────────────────────────────────── кто ведёт клуб ── */
+
+.op-viola { display: grid; gap: 40px; }
+.op-viola-foto { max-width: 360px; margin: 0 auto; width: 100%; order: -1; }
+.op-portret { transform: rotate(2deg); }
+.op-viola-png { background: var(--svetlyy); }
+
+/* ──────────────────────────────────────────────────────────── тарифы ── */
+/* Бирки «на дверную ручку»: кремовые, с отверстием сверху. */
+
+.op-tarify { display: grid; gap: 24px; max-width: 880px; margin: 0 auto; }
+.op-tarif {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--svetlyy);
+  color: var(--izumrud);
+  border-radius: 90px 90px 8px 8px;
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+  padding: 92px 26px 32px;
+  text-align: center;
+  -webkit-mask: radial-gradient(circle 23px at 50% 52px, #0000 98%, #000);
+          mask: radial-gradient(circle 23px at 50% 52px, #0000 98%, #000);
+}
+.op-tarif-dyrka {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+.op-tarif-h {
+  font-family: var(--golos);   /* «1 месяц»: у Prata единица похожа на «I» */
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.op-cena {
+  margin: 14px 0 4px !important;
+  font-family: var(--golos);   /* у Prata единица похожа на «I» */
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--izumrud);
+  white-space: nowrap;
+}
+.op-cena-eur { font-size: 18px; color: var(--izumrud); }
+.op-tarif-t { margin: 14px 0 26px !important; text-wrap: balance; }
+.op-tarif .op-btn { margin-top: auto; }
+.op-zakryt { margin-top: 32px; text-align: center; }
+.op-oplata { max-width: 760px; margin: 32px auto 0 !important; text-align: center; color: var(--rose-muted); font-size: 16px; text-wrap: balance; }
+
+/* ──────────────────────────────────────────────────────────── вопросы ── */
+
+.op-voprosy-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.op-voprosy-head .op-h2 { margin-bottom: 0; }
+.op-voprosy-head .op-predmet { width: 104px; flex: none; }
+.op-faq { display: grid; gap: 10px; margin-top: 32px; }
+.op-faq-i {
+  background: #fff;
+  border-radius: 6px;
+  outline: 1px solid var(--gold);
+  outline-offset: -6px;
+}
+.op-faq-i summary {
+  position: relative;
+  padding: 22px 56px 22px 24px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.op-faq-i summary::-webkit-details-marker { display: none; }
+.op-faq-i summary::before,
+.op-faq-i summary::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 16px;
+  height: 1.5px;
+  background: var(--wine);
+  transition: transform .2s;
+}
+.op-faq-i summary::after { transform: rotate(90deg); }
+.op-faq-i[open] summary::after { transform: rotate(0deg); }
+.op-faq-i p { padding: 0 24px 24px; line-height: 1.6; text-wrap: pretty; }
+
+/* ───────────────────────────────────────────────────── последний экран ── */
+/* Текст на бархате, ниже Виола у стены; верх фото растворяется в фоне. */
+
+.op-final { position: relative; display: flex; flex-direction: column; background: var(--barhat); overflow: hidden; }
+.op-final > .op-in { position: relative; z-index: 1; width: 100%; padding-top: 80px; }
+.op-final-card { max-width: 760px; margin: 0 auto; text-align: center; }
+.op-final-card .op-h2 { margin-bottom: 20px; }
+.op-final-t { text-wrap: balance; }
+.op-knopki { display: grid; gap: 12px; margin-top: 28px; }
+.op-final > .op-fon {
+  aspect-ratio: 2 / 3;
+  margin-top: -40px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+}
+
+/* ─────────────────────────────────────────────────────────── видео ── */
+
+.op-video { margin-bottom: 28px; }
+.op-video figcaption { margin-top: 12px; font-size: 16px; color: var(--rose-muted); text-align: center; }
+
+/* ──────────────────────────────────────────────────── подвал и cookie ── */
+
+.op .ft { padding-bottom: 48px !important; background: var(--barhat); color: var(--text); border-top: 1px solid rgba(184, 147, 92, .6); }
+.op .ft-org { color: var(--rose); }
+.op .ft-legal, .op .ft-hours, .op .ft-disclaimer, .op .ft-copy, .op .ft-note { color: var(--rose-muted); }
+.op .ft-label { color: var(--rose-muted); }
+.op .ft-ico { color: var(--gold); background: none; border-color: var(--gold); }
+.op .ft a { color: var(--rose); text-decoration-color: var(--gold); }
+.op .ft a:hover { color: var(--text); }
+.op .ft-disclaimer { border-color: rgba(184, 147, 92, .5); }
+.op .cookie-bar { background: var(--svetlyy); color: var(--izumrud); border: 1px solid var(--gold); box-shadow: none; }
+.op .cookie-bar a { color: var(--wine); }
+.op .cookie-bar button { background: var(--wine); color: var(--wine-text); border: 1px solid var(--gold); border-radius: 6px; }
+
+/* ────────────────────────────────────────────────────────── планшет ── */
+
+@media (min-width: 760px) {
+  body.op { font-size: 19px; }
+  .op-in { padding: 0 40px; }
+  .op-sec { padding: 104px 0; }
+  .op-svetlyy { padding: 0; }
+  .op-arka { border-radius: 50% 50% 0 0 / 90px 90px 0 0; padding: 112px 0 112px; }
+  .op-cards-4 { grid-template-columns: 1fr 1fr; }
+  .op-cards-3 { grid-template-columns: repeat(3, 1fr); }
+  .op-tarify { grid-template-columns: 1fr 1fr; }
+  .op-knopki { grid-template-columns: 1fr 1fr; }
+  .op-podarok { flex-direction: row; padding: 36px 40px; gap: 32px; }
+  .op-podarok .op-predmet { width: 170px; flex: none; }
+  .op-voprosy-head .op-predmet { width: 140px; }
+  .op-shag { grid-template-columns: 72px 1fr; }
+  .op-shag-pr { grid-template-columns: 72px 1fr 170px; align-items: start; }
+  .op-shag-pr .op-predmet { grid-column: 3; margin-top: 0; width: 170px; }
+  .op-num { font-size: 52px; }
+
+  /* Первый экран на планшете: как на телефоне, фото не шире 560 px. */
+  .op-main { --foto-top: 130px; --kn: 42%; --nahlest: 36px; }
+  .op-celi .op-celi-nazv { font-size: clamp(30px, 7.4vw, 44px); }
+  .op-hero { padding-top: 32px; }
+  .op-plashki-verh { margin-bottom: 18px; }
+  .op-pl { min-width: 190px; padding: 12px 26px 13px; font-size: 17px; border-radius: 16px; }
+  .op-pl b { font-size: 19px; }
+  .op-pl-tochka { width: 14px; height: 14px; margin: 0 -7px; }
+  .op-nazvanie { font-size: min(22.5vw, 150px); }
+  .op-hero-cta { left: 50%; right: auto; width: 340px; margin-left: -170px; }
+  .op-celi { padding-bottom: 96px; }
+  .op-celi-panel { grid-template-columns: 1fr 1fr; gap: 56px; padding: 52px 56px 72px; }
+  .op-offer { font-size: 21px; }
+
+  /* Последний экран: Виола по центру под текстом. */
+  .op-final > .op-fon { aspect-ratio: 3 / 2; margin-top: 8px; }
+}
+
+/* ──────────────────────────────────────────────────────── компьютер ── */
+
+@media (min-width: 1024px) {
+  /* Первый экран: слева плашки, ОПОРА с подписью, оффер и кнопка; справа
+     Виола. Колонки собраны сеткой из элементов обеих половин. */
+  .op-main { --nahlest: 40px; }
+  .op-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 600px);
+    grid-template-rows: minmax(40px, 1fr) auto auto auto auto calc(var(--nahlest) + 44px);
+    grid-template-areas: "." "pl" "slovo" "offer" "cta" ".";
+    /* высота по пропорциям широкого кадра (2 : 1), но не ниже текста */
+    min-height: max(600px, 50vw);
+    /* та же линия, что у .op-in ниже: колонка 1160 px и поле 40 px */
+    padding: 0 calc(max(0px, (100% - 1160px) / 2) + 40px);
+    text-align: left;
+    overflow: hidden;
+  }
+  .op-hero-l, .op-hero-r { display: contents; }
+  .op-plashki-verh { grid-area: pl; justify-content: flex-start; padding: 0; margin: 0 0 30px; }
+  .op-slovo { grid-area: slovo; margin: 0; }
+  .op-nazvanie { font-size: 112px; text-indent: 0; margin-left: -.04em; }
+  .op-hero-offer {
+    grid-area: offer;
+    display: block;
+    margin-top: 18px;
+    max-width: 470px;
+    font-family: var(--golos);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text);
+    text-wrap: pretty;
+  }
+  /* «ОПОРА –» в оффере скрыто от глаз: крупное ОПОРА стоит прямо над ним */
+  .op-hero-offer-nazv { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .op-hero-akcent { font-weight: 700; color: var(--rose); }
+  .op-eto { text-transform: capitalize; }   /* «Это» с большой буквы, в тексте «это» */
+  .op-nad { font-size: 17px; margin-bottom: 20px; }
+  .op-cta-pk { grid-area: cta; display: block; position: static; inset: auto; width: auto; margin: 34px 0 0; }
+  .op-cta-pk .op-btn-hero { width: auto; min-width: 340px; }
+  .op-cta-pk .op-mest { margin-top: 14px; text-shadow: none; }
+  .op-cta-tel { display: none; }
+  /* Широкий кадр (Виола справа на диване, слева стена) — фон всего первого
+     экрана. Под текстом слева затемнение цвета фона, низ растворяется
+     в бархате, где начинается панель задач. */
+  .op-hero-foto { position: absolute; z-index: 0; inset: 0; width: auto; margin: 0; aspect-ratio: auto; }
+  .op-hero-foto > .op-fon {
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 78%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 78%, transparent 100%);
+  }
+  .op-hero-foto > .op-fon img { object-position: 100% 50%; }
+  .op-hero-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(20, 28, 21, .9) 0, rgba(20, 28, 21, .75) 34%, rgba(20, 28, 21, 0) 58%);
+  }
+  .op-plashki-verh, .op-slovo, .op-hero-offer, .op-cta-pk { position: relative; z-index: 1; top: auto; }
+  /* Панель на компьютере: определение уже в оффере слева, остаются задачи. */
+  .op-celi-l { display: none; }
+  .op-celi-panel { grid-template-columns: 1fr; }
+  .op-kvadraty { columns: 2; column-gap: 56px; }
+  .op-kvadraty li { break-inside: avoid; margin-bottom: 20px; }
+  .op-kvadraty li + li { margin-top: 0; }
+  .op-viola { grid-template-columns: 1fr 400px; align-items: center; gap: 72px; }
+  .op-viola-foto { max-width: none; order: 0; }
+  .op-final > .op-fon { width: 100%; max-width: 1280px; margin: 8px auto 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-btn, .op-faq-i summary::after { transition: none; }
+}
+
+/* ═════════════════════════════════════ фоны экранов (правка 04.11.2026) ══
+   Как в референсе «Гранд Будапешт»: у каждого экрана свой материал отеля.
+   Картинка приходит переменной --fon из opora.py (fon_style), поверх неё
+   затемнение --ten цвета --barhat, чтобы текст на фоне держал контраст. */
+
+.op-sec.op-sfon {
+  background-image: var(--ten, none), var(--fon);
+  background-size: cover;
+  background-position: center;
+}
+.op-sfon-barhat { --ten: linear-gradient(rgba(20, 28, 21, .62), rgba(20, 28, 21, .62)); }
+.op-sfon-derevo { --ten: linear-gradient(rgba(20, 28, 21, .9), rgba(20, 28, 21, .9)); background-position: right top !important; }
+.op-sfon-koridor { --ten: linear-gradient(rgba(20, 28, 21, .74), rgba(20, 28, 21, .86)); }
+/* Блокнот сразу под панелью «ОПОРА –» (блок «Для кого» убран 05.11.2026):
+   без двойного отступа, а фон дерева проявляется из бархата панели без шва */
+.op-celi + .op-sec { padding-top: 16px; }
+.op-celi + .op-sfon-derevo { --ten: linear-gradient(#141C15, rgba(20, 28, 21, .9) 220px); }
+/* бумага цвета слоновой кости плиткой на светлом листе с аркой */
+.op-sec.op-sfon-bumaga { background-image: none; }
+.op-sfon-bumaga .op-arka { background: var(--svetlyy) var(--fon) repeat; background-size: 620px auto; }
+
+@media (min-width: 1024px) {
+}
+
+/* ─────────────────────────────────────── «Опора подходит вам, если вы» ── */
+/* Кремовые карточки с золотой рамкой (как «Задачи клуба»), номер шрифтом
+   заголовков бордовым, боль жирным бордовым. Вывод крупно по центру. */
+
+.op-dk-h { text-align: center; color: var(--text); font-size: clamp(28px, 7vw, 46px); margin-bottom: 36px; }
+.op-h2-akc { color: var(--rose); }
+.op-dk-cards { display: grid; gap: 18px; max-width: 1120px; margin: 0 auto; }
+/* Карточка: сверху картинка-ситуация, под ней номер и текст (05.11.2026). */
+.op-dk-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--svetlyy);
+  color: var(--izumrud);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--gold), 0 18px 30px -18px rgba(0, 0, 0, .6);
+}
+.op-dk-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.op-dk-t { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 20px 20px 22px; }
+.op-dk-num { font-family: var(--golos); font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.02em; color: var(--wine); }
+.op-dk-card p { font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.op-dk-card b { font-weight: 700; color: var(--wine); }
+.op-dk-itog {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(184, 147, 92, .7);
+  font-family: var(--prata);
+  font-size: clamp(21px, 5vw, 28px);
+  line-height: 1.4;
+  color: var(--rose);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 760px) {
+  .op-dk-cards { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .op-dk-img { aspect-ratio: 4 / 3; }
+  .op-dk-h { margin-bottom: 44px; }
+}
+@media (min-width: 1024px) {
+  .op-dk-cards { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .op-dk-card p { font-size: 17px; }
+}
+
+/* ───────────────────────────────────── последний экран: стойка консьержа ── */
+/* Стойка — фон всего экрана, текст сверху на тёмной стене под затемнением,
+   колокольчик, лампа и ключи видны внизу. */
+
+.op-main .op-final { display: block; min-height: 760px; padding-bottom: 300px; }
+.op-main .op-final > .op-fon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.op-main .op-final > .op-fon img { object-position: 50% 100%; }
+.op-main .op-final::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(20, 28, 21, .9) 0, rgba(20, 28, 21, .78) 45%, rgba(20, 28, 21, .15) 75%, rgba(20, 28, 21, 0) 100%);
+}
+.op-main .op-final > .op-in { position: relative; z-index: 1; padding-top: 72px; }
+
+@media (min-width: 1024px) {
+  .op-main .op-final { min-height: max(640px, 56vw); padding-bottom: 200px; }
+  .op-main .op-final::after { background: linear-gradient(to bottom, rgba(20, 28, 21, .88) 0, rgba(20, 28, 21, .7) 50%, rgba(20, 28, 21, .1) 85%); }
+}
+
+/* Мелкий приглушённый текст на картинках светлым: --rose-muted на бархате
+   и в коридоре в худшем месте ниже 4,5 : 1, --text там от 6,3 : 1. */
+.op-sfon:not(.op-sfon-bumaga) :is(.op-niz, .op-oplata, .op-lead) { color: var(--text); }
+
+/* ─────────────────────────────────────── «Каждый месяц вы получаете» ── */
+/* Раскрытый блокнот на латунных кольцах в бордовом переплёте на дубовой
+   стене (референс «Гранд Будапешт»). Все пункты одинаковые. На телефоне
+   страницы идут одна под другой, кольца лежат между ними. */
+
+.op-bl {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  background: #F1E2C6;   /* тон бумаги блокнота */
+  color: var(--izumrud);
+  border-radius: 8px;
+  box-shadow: 0 0 0 12px var(--wine), 0 0 0 13px rgba(184, 147, 92, .7), 0 34px 60px -18px rgba(0, 0, 0, .75);
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+.op-bl-str { padding: 30px 22px; }
+.op-bl-h {
+  font-family: var(--prata);
+  font-weight: 400;
+  font-size: clamp(26px, 6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: .05em;
+  color: var(--wine);
+  text-wrap: balance;
+  padding-bottom: 20px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(184, 147, 92, .7);
+}
+/* Пункты светлыми карточками на странице (вариант Артёма 05.11.2026: ровно, без скотча). */
+.op-bl-list li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  align-items: start;
+  margin: 12px 0;
+  padding: 16px 16px 14px;
+  background: #FBF6EA;
+  border: 1px solid rgba(184, 147, 92, .55);
+  border-radius: 6px;
+  box-shadow: 0 8px 14px -10px rgba(70, 35, 15, .6);
+}
+.op-bl-list li:first-child { margin-top: 18px; }
+.op-bl-img { width: 50px; height: 50px; object-fit: contain; }
+/* картинки-натюрморты pk-1…pk-7: на телефоне сверху во всю ширину карточки,
+   на компьютере слева от заголовка, чтобы блокнот не вырос в три экрана */
+.op-bl-list li:has(.op-bl-foto) { gap: 12px; padding: 8px 8px 14px; }
+.op-bl-list li:has(.op-bl-foto) h3 { padding: 0 8px; }
+/* Первая карточка с фрагментом встречи (ТЗ Артёма 05.11.2026): сверху её текст,
+   под ним тёмная вставка с подписью и видео. --text и --rose только на тёмном. */
+.op-bl-list li.op-bl-li-video { display: block; padding: 16px 14px 14px; }
+.op-bl-video { margin-top: 14px; padding: 18px 16px 16px; background: var(--izumrud); border-radius: 14px; }
+.op-bl-video p { margin: 0; }
+.op-bl-video-nad { color: var(--text); font-size: 15px; line-height: 1.4; }
+.op-bl-video-tema { margin-top: 6px !important; color: var(--rose); font-weight: 700; font-size: 17px; line-height: 1.35; text-wrap: pretty; }
+.op-bl-video-dlit { margin-top: 6px !important; color: var(--text); font-size: 15px; }
+.op-bl-video-ramka { position: relative; margin-top: 14px; border: 2px solid var(--gold); border-radius: 24px; overflow: hidden; background: var(--barhat); aspect-ratio: 16 / 9; }
+.op-bl-video-ramka video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.op-play {
+  position: absolute; left: 50%; top: 50%;
+  width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border: 0; border-radius: 50%; background: var(--gold); cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+.op-play::before {
+  content: ""; position: absolute; left: 50%; top: 50%; margin: -12px 0 0 -7px;
+  border-style: solid; border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent var(--barhat);
+}
+.op-play:hover { filter: brightness(1.08); }
+.op-play:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.op-play[hidden] { display: none; }
+/* Скрин отзыва в карточке «Техники» (Артём 05.11.2026): под названием во всю ширину карточки. */
+.op-bl-list li.op-bl-li-otz { display: block; padding: 16px 14px 14px; }
+.op-bl-skrin { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 10px; box-shadow: 0 6px 14px -8px rgba(70, 35, 15, .5); }
+@media (max-width: 899px) { .op-bl-skrin { width: calc(100% + 16px); max-width: none; margin-left: -8px; } }
+/* Плеер подкаста (ТЗ Артёма 05.11.2026): кнопка --gold, полоса --gold по --panel, время справа. */
+.op-bl-audio .op-audio { display: block; width: 100%; margin-top: 12px; }
+.op-pleer { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.op-pleer[hidden] { display: none; }
+.op-pleer .op-play { position: relative; left: auto; top: auto; flex: none; width: 48px; height: 48px; margin: 0; }
+.op-pleer .op-play::before { margin: -9px 0 0 -5px; border-width: 9px 0 9px 15px; }
+.op-pleer.igraet .op-play::before {
+  margin: -9px 0 0 -7px; width: 4px; height: 18px; border: 0;
+  border-left: 4px solid var(--barhat); border-right: 4px solid var(--barhat); background: transparent; box-sizing: content-box;
+}
+.op-pleer-polosa { position: relative; flex: 1; min-width: 0; height: 8px; border-radius: 4px; background: var(--panel); cursor: pointer; }
+.op-pleer-polosa::after { content: ""; position: absolute; inset: -14px 0; }
+.op-pleer-polosa span { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--gold); }
+.op-pleer-polosa:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+.op-pleer-vremya { flex: none; color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+/* на телефоне вставка доходит до краёв карточки, а видео до краёв вставки:
+   иначе в узком листе блокнота кадр выходит шириной в пол-экрана */
+@media (max-width: 899px) {
+  .op-bl-list li.op-bl-li-video { padding-bottom: 0; overflow: hidden; }
+  .op-bl-video { margin: 14px -14px 0; padding: 18px 14px 14px; border-radius: 0; }
+  .op-bl-video-ramka { margin-left: -6px; margin-right: -6px; border-radius: 18px; }
+}
+.op-bl-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+@media (min-width: 900px) {
+  .op-bl-list li:has(.op-bl-foto) { grid-template-columns: 132px 1fr; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; }
+  .op-bl-list li:has(.op-bl-foto) h3 { padding: 0; min-width: 0; }
+}
+.op-bl-list h3 { font-family: var(--golos); font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--wine); margin: 0; text-wrap: balance; }
+.op-bl-list p { font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.op-bl-pod {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--wine);
+  border-radius: 6px;
+  color: var(--wine);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+  transform: rotate(-1deg);
+}
+
+/* Блокнот из картинки (build-assets/opora/bloknot/, части в переменных
+   --bl-*). Телефон: один лист в бордовой обложке, сверху ряд колец, как
+   у блокнота на пружине сверху. Компьютер: две страницы и корешок
+   с кольцами посередине. Без картинок остаётся кремовая страница. */
+
+.op-bl-kolca, .op-bl-kolca-tel { display: none; }
+/* Телефон: блокнот на пружине сверху (картинка Артёма 05.11.2026), разрезан
+   на три части: верх с кольцами и низ с уголками масштабируются целиком,
+   кольца не тянутся; середина листа тянется под текст. */
+.op-bl[style] {
+  background: none;
+  box-shadow: none;
+  margin: 24px -8px 0;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .55));
+}
+.op-bl[style]::before,
+.op-bl[style]::after { content: ""; display: block; background-position: 0 0; background-size: 100% 100%; background-repeat: no-repeat; }
+.op-bl[style]::before { aspect-ratio: 947 / 180; background-image: var(--bl-tel-top); }
+.op-bl[style]::after { aspect-ratio: 947 / 107; background-image: var(--bl-tel-bot); }
+.op-bl[style] .op-bl-str { padding: 2px 9% 8px; background: var(--bl-tel-mid) 0 0 / 100% 100% no-repeat; }
+/* части листа заходят друг на друга на 2px: иначе в зазор доли пикселя просвечивает фон */
+.op-bl[style] .op-bl-str, .op-bl[style]::after { margin-top: -2px; }
+.op-bl[style] .op-bl-str + .op-bl-str { border-top: 0; padding-top: 0; }
+.op-bl[style] .op-bl-kolca-tel { display: none; }
+/* на телефоне две страницы идут одним листом: между третьей и четвёртой
+   карточкой такой же промежуток, как между остальными */
+@media (max-width: 899px) {
+  .op-bl[style] .op-bl-str:has(+ .op-bl-kolca) { padding-bottom: 0; }
+  .op-bl[style] .op-bl-kolca + .op-bl-str .op-bl-list > li:first-child { margin-top: 0; }
+}
+
+@media (min-width: 900px) {
+  .op-bl[style] {
+    border: 0;
+    border-image: none;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr) 102px minmax(0, 1fr);
+  }
+  .op-bl[style] .op-bl-kolca-tel { display: none; }
+  .op-bl[style]::before, .op-bl[style]::after { display: none; }
+  .op-bl[style] .op-bl-str { background: none; margin-top: 0; }
+  .op-bl[style] .op-bl-str { border-style: solid; border-color: transparent; }
+  .op-bl[style] .op-bl-str:first-child,
+  .op-bl[style] .op-bl-kolca-tel + .op-bl-str {
+    border-width: 75px 0 75px 80px;
+    border-image: var(--bl-l) 104 0 104 111 fill / 75px 0 75px 80px stretch;
+    padding: 10px 34px 0 14px;
+  }
+  .op-bl[style] .op-bl-str:last-child {
+    border-width: 75px 80px 75px 0;
+    border-top-style: solid;
+    border-image: var(--bl-r) 104 111 104 0 fill / 75px 80px 75px 0 stretch;
+    padding: 10px 14px 0 34px;
+  }
+  .op-bl[style] .op-bl-kolca {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 50px 0;
+    background:
+      var(--bl-spine-top) top / 100% auto no-repeat,
+      var(--bl-spine-bot) bottom / 100% auto no-repeat,
+      var(--bl-spine-strip) 0 0 / 100% auto repeat-y;
+  }
+  .op-bl[style] .op-bl-kolca i { display: block; width: 100%; height: 32px; background: var(--bl-ring) center / 100% auto no-repeat; box-shadow: none; }
+  .op-bl[style] .op-bl-kolca i::before, .op-bl[style] .op-bl-kolca i::after { display: none; }
+  .op-bl-str { padding: 48px 46px; }
+  .op-bl-img { width: 76px; height: 76px; }
+}

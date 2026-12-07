@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#212322">
+<title>Чёрная пятница от Виолы Маро</title>
+<meta name="description" content="Интенсив и марафоны в записи по сниженной цене, доступ навсегда. 27–30 ноября.">
+<meta property="og:title" content="Чёрная пятница от Виолы Маро">
+<meta property="og:description" content="Интенсив и марафоны в записи по сниженной цене, доступ навсегда. 27–30 ноября">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://violamaro.ru/bf/">
+<meta property="og:site_name" content="Виола Маро">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://violamaro.ru/bf/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Чёрная пятница от Виолы Маро, 27–30 ноября: аудиомарафоны, «Неудобные» и «Ключи к вашей реальности»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  /* Чёрная пятница violamaro.ru/bf/ в стиле сайта Виолы (violamaro.com/audio-therapy),
+     аккуратнее (ТЗ 22.11): белый фон, малиновая шапка с фото, чёрные карточки программ,
+     розовые кнопки покупки. Один розовый (#ff1673) — только кнопки покупки и цены.
+     Белый текст на розовом — только крупный жирный; мелкий розовый — #c2125a.
+     Скругления: карточки 28px, кнопки полностью. Отступы между блоками 64/40px. */
+  @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap");
+
+  :root {
+    --fon: #ffffff;          /* фон страницы */
+    --text: #212322;         /* основной текст (палитра melrobbins.com) */
+    --muted: #535353;        /* второстепенный */
+    --pink: #fce500;         /* жёлтый акцент: кнопки, выделения */
+    --pink-dark: #212322;    /* мелкий акцентный текст и рамки фокуса */
+    --akcent: #212322;       /* ссылки и отметки (для страниц документов тоже) */
+    --mag1: #212322;         /* тёмная шапка и блоки */
+    --mag2: #212322;
+    --black: #212322;        /* карточки программ */
+    --soft: #f4f4ee;         /* тёплые подложки: отзывы, окна, тарифы */
+    --line: #e6e6e1;         /* тонкие линии */
+    --wine: #fce500; --wine-text: #212322;
+    --r: 28px;               /* скругление карточек */
+    --gap: 40px;             /* отступ между блоками, телефон */
+    --prata: "Unbounded", "Manrope", system-ui, sans-serif;   /* заголовки */
+    --golos: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* текст */
+  }
+  @media (min-width: 768px) { :root { --gap: 64px; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0; background: var(--fon); color: var(--text);
+    font-family: var(--golos); font-size: 18.5px; font-weight: 500; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 768px) { body { font-size: 19px; } }
+  body.ended { padding-bottom: 0; }
+  p, h1, h2, h3, h4, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap p, .wrap li { max-width: 38rem; }
+  .num { font-variant-numeric: tabular-nums; }
+  .nw { white-space: nowrap; }
+  .muted { color: var(--muted); }
+
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .wrap { padding: 0 32px; } }
+  .sec { padding-top: var(--gap); }
+
+  h1, h2, h3, h4 { font-family: var(--prata); font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 7.4vw, 3.5rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.5rem, 5.6vw, 2.4rem); line-height: 1.18; margin-bottom: 1.4rem; }
+  h3 { font-size: clamp(1.3rem, 4.8vw, 1.9rem); line-height: 1.2; font-weight: 600; }
+  h4 { font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
+
+  /* кнопки: полностью скруглённые, не ниже 52px */
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; max-width: 26rem; min-height: 56px; padding: .8rem 1.6rem;
+    background: var(--pink); color: var(--text); text-decoration: none; border: 0; border-radius: 999px;
+    font-family: var(--golos); font-weight: 800; font-size: 19px; line-height: 1.2; cursor: pointer;
+  }
+  .btn:hover { background: #fcee22; }
+  .btn-dark { background: var(--black); color: #fff; }
+  .btn-dark:hover { background: #404241; }
+  .btn.off { background: #ececec; color: #4d4d4d; cursor: default; }
+  /* неактивная кнопка оплаты: та же форма, розовый на 35%, не нажимается */
+  .btn.btn-wait, .btn.btn-wait:hover { background: #fdf3a6; color: #404241; cursor: default; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+  @media (max-width: 420px) { .btn.btn-long { font-size: 15px; } }
+
+  /* «Подробнее о программе»: белая таблетка с чёрным кругом и стрелкой справа */
+  .more {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: .8rem;
+    min-height: 52px; padding: 6px 6px 6px 1.25rem; margin-top: auto;
+    background: #fff; color: var(--black); border: 1.5px solid #fff; border-radius: 999px;
+    font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; text-align: left;
+  }
+  .more-i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; }
+  .more-i svg { width: 18px; height: 18px; }
+  .more:hover { border-color: #d6d6d6; }
+  .on-light .more { border-color: var(--black); }
+
+  /* 1. первый экран как у melrobbins.com: жёлтая полоса, тёмная шапка, фото слева, текст справа */
+  .topbar { display: block; background: var(--pink); color: var(--text); text-align: center; font-weight: 700; font-size: 15px; line-height: 1.3;
+    padding: 9px 16px; text-decoration: underline; text-underline-offset: .2em; }
+  .topbar:hover { text-decoration-thickness: 2px; }
+  @media (min-width: 768px) { .topbar { font-size: 17px; padding: 10px 16px; } }
+  .hero { position: relative; isolation: isolate; background: var(--mag1); color: #fff; overflow: hidden; }
+  /* мягкие размытые пятна: светлое за фото, тёплое жёлтое у текста */
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(60px); }
+  .hero::before { width: 420px; height: 420px; left: 50%; top: 2%; margin-left: -210px;
+    background: radial-gradient(circle, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 68%); }
+  .hero::after { width: 360px; height: 360px; right: -140px; bottom: -60px;
+    background: radial-gradient(circle, rgba(252, 229, 0, .2), rgba(252, 229, 0, 0) 70%); }
+  @media (min-width: 900px) {
+    .hero::before { width: 640px; height: 640px; left: 25%; top: auto; bottom: -140px; margin-left: -320px; filter: blur(80px);
+      background: radial-gradient(circle, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 68%); }
+    .hero::after { width: 560px; height: 560px; right: -160px; top: -220px; bottom: auto; filter: blur(100px);
+      background: radial-gradient(circle, rgba(252, 229, 0, .15), rgba(252, 229, 0, 0) 70%); }
+  }
+  .hero-in { display: grid; grid-template-columns: 1fr; }
+  .hero-photo { justify-self: center; width: min(84vw, 320px); height: 262px; overflow: hidden; margin: 14px 0 0;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 100%), linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(#000 55%, transparent 100%), linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    mask-composite: intersect; }
+  .hero-photo img { display: block; width: 100%; height: auto; }
+  @media (max-width: 899px) {
+    .hero-text { text-align: center; margin: 0 auto; }
+    .hero .btn { margin-left: auto; margin-right: auto; }
+  }
+  .hero-text { padding: 0 0 36px; }
+  .hero h1 { font-size: clamp(1.55rem, 7.3vw, 2.75rem); line-height: 1.18; }
+  .hero .lead { font-size: 1.12rem; font-weight: 500; line-height: 1.5; margin-top: 1.1rem; color: rgba(255, 255, 255, .88); }
+  .who-line { margin-top: .6rem; font-size: .95rem; font-weight: 500; color: rgba(255, 255, 255, .62); }
+  .hero .dates { font-family: var(--prata); font-weight: 700; font-size: clamp(1.2rem, 4.6vw, 1.55rem); color: var(--pink); margin-top: 1.2rem; }
+  .countdown { margin-top: .8rem; }
+  .cd-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: .6rem; }
+  .cd-t { display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; border-radius: 14px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); }
+  .cd-t b { font-family: var(--prata); font-weight: 700; font-size: clamp(1.45rem, 6.6vw, 1.9rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .cd-t i { font-style: normal; font-size: .78rem; color: rgba(255, 255, 255, .7); margin-top: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .over { font-family: var(--prata); font-weight: 600; font-size: 1.4rem; margin-top: 1.2rem; }
+  .hero .btn { margin-top: 1.3rem; max-width: none; }
+  .hero-text { width: 100%; max-width: 32rem; }
+  .hero-text p { max-width: none; }
+  @media (min-width: 900px) {
+    .hero-in { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); column-gap: 3rem; min-height: min(700px, calc(100svh - 44px)); }
+    .hero-photo { order: 0; align-self: end; justify-self: center; width: auto; height: auto; margin: 32px 0 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .hero-photo img { width: auto; height: min(640px, calc(100svh - 110px)); max-width: 100%; object-fit: contain; object-position: bottom; -webkit-mask-image: none; mask-image: none; }
+    .hero .lead { margin-top: 1.3rem; }
+    .hero .dates { margin-top: 1.6rem; }
+    .hero .btn { margin-top: 1.7rem; }
+    .hero-text { align-self: center; padding: 56px 0 64px; }
+    }
+
+  /* 2. путь */
+  .path { font-size: clamp(1.08rem, 2.6vw, 1.25rem); line-height: 1.55; font-weight: 600; }
+
+  /* 4. тарифы */
+  /* тарифы 1 и 2 тоже карточками (как «Всё вместе», но на светло-сером) */
+  #tarify > .tarif:first-child { margin-top: 32px; }
+  @media (min-width: 768px) { #tarify > .tarif:first-child { margin-top: 48px; } }
+  .tarif { margin-top: var(--gap); background: var(--soft); border-radius: var(--r); padding: 16px 16px 20px; scroll-margin-top: 12px; }
+  @media (min-width: 768px) { .tarif { padding: 32px 36px 36px; } }
+  .tarif .inside li { border-top-color: #e2dcd4; }
+  /* тариф 2: чёрная карточка */
+  .tarif-dark { background: var(--black); color: #fff; }
+  .tarif-dark .t-desc { color: rgba(255, 255, 255, .82); }
+  .tarif-dark .p-old, .tarif-dark .p-eur { color: rgba(255, 255, 255, .66); }
+  .tarif-dark .p-new { color: #fff; }
+  .tarif-dark .pill { background: var(--pink); color: var(--text); }
+  .tarif-dark .pcard { background: #2e302f; border: 1px solid rgba(255, 255, 255, .1); }
+  .tarif-dark :focus-visible { outline-color: var(--pink); }
+  .t-head { display: grid; gap: 1.4rem; }
+  .t-label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-bottom: .6rem; }
+  .t-no { font-weight: 800; font-size: 1.05rem; }
+  .pill { display: inline-flex; align-items: center; min-height: 30px; padding: .2rem .85rem; border-radius: 999px;
+    background: var(--black); color: #fff; font-weight: 700; font-size: .9rem; }
+  .t-info .for { margin-top: .7rem; color: var(--muted); }
+  /* подзаголовок тарифа: строка полужирная, под ней описание */
+  .t-lead { margin-top: .6rem; font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--text); }
+  .t-desc { margin-top: 7px; font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--text); }
+  .t-info h3 + .t-desc { margin-top: 9px; }
+  .t-head > * { min-width: 0; }
+  @media (max-width: 340px) { .p-new { font-size: 2.1rem; } }
+  .price { margin-top: 1.2rem; }
+  .p-old { color: var(--muted); font-size: 1.02rem; display: flex; align-items: baseline; gap: .6rem; }
+  .p-old s { text-decoration-thickness: 1.5px; }
+  .p-pct { font-weight: 800; color: var(--text); background: var(--pink); padding: 0 .3em; border-radius: 4px; }
+  .p-new { font-family: var(--prata); font-weight: 700; color: var(--text); font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1.05; margin-top: .15rem; white-space: nowrap; }
+  .p-eur { color: var(--muted); font-size: .98rem; margin-top: .3rem; }
+  .eur-link { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; margin: -10px 0; min-height: 44px; text-align: left; cursor: default; }
+  body.sale .eur-link { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+  .buy { margin-top: 1.1rem; }
+  .buy .btn + .btn { margin-top: 12px; }
+  @media (max-width: 420px) { .buy .btn { font-size: 16px; padding-left: .6rem; padding-right: .6rem; white-space: nowrap; } }
+  @media (max-width: 380px) { .buy .btn { white-space: normal; line-height: 1.2; font-size: 15.5px; } }
+  .buy .left { margin-top: .6rem; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+  /* вторая кнопка оплаты в конце тарифа: до 768 на всю ширину, дальше 360px по центру */
+  .buy-end { margin-top: 24px; }
+  .buy-end .btn { max-width: none; }
+  @media (min-width: 768px) { .buy-end .btn { width: 360px; max-width: 360px; margin: 0 auto; } }
+  .buy .over-t { font-family: var(--prata); font-weight: 600; font-size: 1.2rem; }
+
+  /* программы тарифа: чёрные карточки, на компьютере в ряд */
+  .t-sub { font-family: var(--prata); font-weight: 600; font-size: 1.1rem; margin: 2.2rem 0 1rem; }
+  .cards { display: grid; gap: 16px; }
+  /* сетка карточек программ: «Ключи» (.wide) всегда на всю ширину и первой;
+     768–1023 — по две, одиночная в ряду (.span-md) на всю ширину; от 1024 — по три */
+  @media (min-width: 768px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .pcard.wide, .pcard.span-md { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pcard.span-md { grid-column: auto; }
+    .pcard.wide { grid-column: 1 / -1; }
+  }
+  .pcard.wide .about { max-width: 720px; }
+
+  .pcard { background: var(--black); color: #fff; border-radius: var(--r); padding: 26px 22px 22px;
+    display: flex; flex-direction: column; gap: .55rem; }
+  .pcard .fmt { font-size: .92rem; font-weight: 700; color: #d9d9d9; }
+  .pcard .dur { font-size: .95rem; color: #d9d9d9; }
+  .pcard .about { color: #f0f0f0; }
+  .pcard .more { align-self: flex-start; margin-top: auto; }
+  /* плашки материалов: тонкая рамка, без заливки; от описания 12px, до кнопки 16px */
+  .plates { display: flex; flex-wrap: wrap; gap: 6px; margin: calc(12px - .55rem) 0 16px; padding: 0; list-style: none; }
+  .plates li { border: 1px solid rgba(255, 255, 255, .25); border-radius: 6px; padding: 4px 10px; font-size: 14.5px; font-weight: 400; line-height: 1.35; color: #ededed; max-width: none !important; }
+
+  /* тариф 3: блок «Всё вместе» на жёлтом */
+  .all { margin-top: var(--gap); background: var(--pink); color: var(--text); border-radius: var(--r); padding: 28px 16px 16px; scroll-margin-top: 12px; }
+  @media (min-width: 768px) { .all { padding: 44px 36px 36px; } }
+  .all > .t-label .t-no { color: var(--text); }
+  .all .pill-light { background: var(--text); color: #fff; }
+  .all h2 { margin: .2rem 0 .4rem; }
+  .all .all-name { font-weight: 700; font-size: 1.1rem; }
+  .all-card { background: #fff; color: var(--text); border-radius: var(--r); padding: 20px; margin-top: 1.4rem; }
+  @media (min-width: 768px) { .all-card { padding: 32px; } }
+  .all-list { margin-top: 1.8rem; border-top: 1px solid var(--line); }
+  .all-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: none !important; }
+  .all-list .nm { font-weight: 700; }
+  .all-list .dur { display: block; color: var(--muted); font-weight: 500; font-size: .95rem; }
+  .all .vs { margin-top: 1.2rem; font-weight: 700; }
+
+  /* «Что внутри»: цифра крупно, название рядом, цифры одной колонкой */
+  .inside { margin-top: 1.2rem; }
+  .inside-h { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: .2rem; }
+  .inside li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid #ece6df; font-size: 17px; line-height: 1.35; }
+  .inside li:first-child { border-top: 0; }
+  .inside li b { font-family: var(--prata); font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--text); text-align: right; }
+  .opens { font-weight: 800; font-size: 1.08rem; }
+
+
+  /* 5. отзывы */
+  /* все отзывы одной пачкой: две колонки на ПК, одна на телефоне */
+  .reviews { columns: 1; column-gap: 20px; }
+  @media (min-width: 768px) { .reviews { columns: 2; } }
+  .reviews > figure { break-inside: avoid; margin: 0 0 16px; }
+  @media (min-width: 768px) { .reviews > figure { margin-bottom: 20px; } }
+  .review { background: var(--soft); border-radius: var(--r); padding: 26px 24px; }
+  .review p + p { margin-top: .7rem; }
+  .review .who { margin-top: 1rem; font-weight: 800; }
+  .rev-more { display: flex; margin: 8px auto 0; }
+  .rev-shot { background: var(--soft); border-radius: var(--r); padding: 12px; }
+  .rev-shot img { display: block; width: 100%; height: auto; border-radius: 16px; }
+
+  /* Кто такая Виола Маро: фото слева, текст справа; на телефоне фото сверху */
+  .about-v { display: grid; gap: 1.6rem; }
+  .about-photo { margin: 0; }
+  .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--r); }
+  .about-text { align-self: center; }
+  .about-text p + p { margin-top: .9rem; }
+  .about-lead { font-weight: 700; font-size: 1.1rem; }
+  @media (min-width: 768px) { .about-v { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: stretch; } .about-photo img { height: 100%; min-height: 26rem; aspect-ratio: auto; } }
+
+  /* Служба заботы */
+  .care { background: var(--soft); border-radius: var(--r); padding: 32px 22px; }
+  @media (min-width: 768px) { .care { padding: 44px 40px; } }
+  .care h2 { margin-bottom: .6rem; }
+  .care .btn { margin-top: 1.4rem; }
+  .care-h { margin-top: .8rem; color: var(--muted); font-size: .98rem; }
+
+  /* 6. кто ведёт, вопросы */
+  .text p + p { margin-top: 1rem; }
+  .faq { border-top: 1px solid var(--line); max-width: 46rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 2.4rem; gap: .9rem; padding: 1.1rem 0; align-items: center; min-height: 56px; }
+  summary::-webkit-details-marker { display: none; }
+  .s-name { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+  .pm { position: relative; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--black); justify-self: end; }
+  .pm::before, .pm::after { content: ""; position: absolute; left: 30%; right: 30%; top: 50%; height: 2px; margin-top: -1px; background: #fff; }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { display: none; }
+  .d-body { padding: 0 0 1.3rem; }
+  .d-body a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--pink-dark); }
+  .hint { color: var(--muted); font-size: 1rem; margin: -.8rem 0 1.2rem; }
+
+  /* подвал */
+  .ft { margin-top: var(--gap); border-top: 1px solid var(--line); padding-top: 2.4rem; padding-bottom: 2rem; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+  .ft-grid { display: grid; gap: 1.6rem; }
+  @media (min-width: 768px) { .ft-grid { grid-template-columns: 1.3fr 1fr; column-gap: 2.4rem; } }
+  .ft-h { color: var(--text); font-weight: 700; margin-bottom: .3rem; }
+  .ft a { color: var(--muted); text-underline-offset: .18em; }
+  .ft a:hover { color: var(--text); }
+  .ft-docs { margin-top: .6rem; }
+  .ft-docs a { display: flex; align-items: center; min-height: 44px; padding: .25rem 0; }
+  .ft p a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+  .ft-small { margin-top: 1.8rem; font-size: .85rem; }
+  .ft-small + .ft-small { margin-top: .8rem; }
+
+  /* форма перед оплатой */
+  .lead-dlg { width: min(32rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); overflow: auto;
+    padding: 0; border: 0; border-radius: var(--r); background: #fff; color: var(--text); }
+  .lead-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lead-dlg form { padding: 1.6rem 1.4rem 1.6rem; }
+  .lead-h { font-family: var(--prata); font-weight: 700; font-size: 1.45rem; line-height: 1.2; padding-right: 3rem; }
+  .lead-sub { margin-top: .5rem; font-weight: 700; color: var(--pink-dark); font-size: 1.05rem; }
+  .lead-x { position: absolute; top: .8rem; right: .8rem; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: var(--black); color: #fff; cursor: pointer; font-size: 1.4rem; line-height: 1; font-family: var(--golos); }
+  .lead-dlg label.f { display: block; margin-top: 1.2rem; font-weight: 700; font-size: 1.05rem; }
+  .lead-dlg .f-hint { display: block; font-weight: 500; color: var(--muted); font-size: .95rem; margin-top: .1rem; }
+  .lead-dlg input[type=text] { display: block; width: 100%; margin-top: .45rem; padding: .85rem 1.1rem; min-height: 56px;
+    font: inherit; font-size: 1.1rem; color: var(--text); background: #fff; border: 1.5px solid #b9b9b9; border-radius: 16px; }
+  .lead-dlg input[type=text]:focus { outline: 3px solid var(--pink-dark); outline-offset: 1px; border-color: var(--pink-dark); }
+  .lead-dlg .chk { display: grid; grid-template-columns: 1.6rem 1fr; gap: .7rem; align-items: start; margin-top: 1rem; font-size: 1rem; line-height: 1.45; cursor: pointer; }
+  .lead-dlg .chk input { width: 1.45rem; height: 1.45rem; margin: .1rem 0 0; accent-color: var(--pink-dark); }
+  .lead-dlg .chk a { color: var(--pink-dark); }
+  .lead-dlg .err { color: #b3141f; font-weight: 700; margin-top: .9rem; }
+  .lead-dlg .btn { max-width: none; margin-top: 1.3rem; }
+  .lead-dlg .note-s { color: var(--muted); font-size: .92rem; margin-top: .7rem; }
+  .lead-dlg .lead-ok p { margin-top: 1.2rem; font-size: 1.15rem; font-weight: 700; line-height: 1.45; }
+  .lead-dlg.done label, .lead-dlg.done input, .lead-dlg.done .err, .lead-dlg.done #lead-go, .lead-dlg.done #lead-note { display: none; }
+  .lead-dlg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* окно «Подробнее о программе» */
+  .pg-dlg { width: min(760px, calc(100% - 2rem)); height: calc(100% - 2rem); max-width: none; max-height: none;
+    padding: 0; border: 0; border-radius: var(--r); background: var(--soft); color: var(--text); overflow: hidden; }
+  .pg-dlg[open] { display: flex; flex-direction: column; }
+  .pg-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .pg-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 10px 12px 10px 22px; background: #fff; border-bottom: 1px solid var(--line); }
+  .pg-h { font-family: var(--prata); font-weight: 600; font-size: 1rem; line-height: 1.3; min-width: 0; }
+  .pg-x { flex: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .5rem 1.1rem;
+    background: var(--black); color: #fff; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+  .pg-x span { font-size: 1.3rem; line-height: 1; }
+  .pg-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 20px 16px 28px; }
+  @media (min-width: 641px) { .pg-body { padding: 28px 28px 36px; } }
+  .pg-bottom { flex: none; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); }
+  .pg-bottom .btn { max-width: none; }
+  .pg-body.pg-body-frame { padding: 0; overflow: hidden; }
+  @media (min-width: 641px) { .pg-dlg.pg-wide { width: min(1240px, calc(100% - 2rem)); } }
+  .pg-frame { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 640px) { .pg-dlg { width: 100%; height: 100%; margin: 0; border-radius: 0; } }
+  /* внутри окна: вводный абзац, разделы, белые карточки на сером */
+  .pg-body { font-size: 16px; line-height: 1.5; font-weight: 500; }
+  .pg-body p, .pg-body li { max-width: none; }
+  .pg-body p + p, .pg-body p + .pg-ul, .pg-body .pg-ul + p { margin-top: 12px; }
+  .pg-lead { font-size: 18px; line-height: 1.45; font-weight: 600; }
+  .pg-sec { margin-top: 32px; }
+  .pg-sh { font-family: var(--golos); font-weight: 700; font-size: 20px; line-height: 1.3; margin-bottom: 12px; }
+  .pg-grp { margin-top: 24px !important; font-weight: 800; }
+  .pg-grp + p { margin-top: 2px !important; }
+  .pg-ul { list-style: disc; padding-left: 1.25em; }
+  .pg-ul li + li { margin-top: 6px; }
+  .pg-ul li::marker { color: var(--text); }
+  .pg-card { margin-top: 12px; background: #fff; border-radius: 16px; padding: 20px; }
+  .pg-card + p, .pg-card + .pg-ul { margin-top: 16px; }
+  .pg-lbl { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .pg-card h4 { font-size: 17px; font-weight: 800; line-height: 1.35; margin: 4px 0 10px; }
+  .pg-card h4:last-child { margin-bottom: 0; }
+  .pg-card .pg-ul { margin-top: 0; }
+  .pg-card p + .pg-ul { margin-top: 8px; }
+  .pg-body b { font-weight: 800; }
+  @media (min-width: 641px) {
+    .pg-body { font-size: 17px; }
+    .pg-lead { font-size: 20px; }
+    .pg-sh { font-size: 22px; }
+    .pg-card h4 { font-size: 18px; }
+  }
+
+  html.locked { overflow: hidden; }
+  html.locked body { position: fixed; left: 0; right: 0; overflow: hidden; }
+
+  /* 7. нижняя панель */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid var(--line);
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .bar-in { max-width: 72rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
+  .bar-t { line-height: 1.25; min-width: 0; }
+  .bar-t .label { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .bar-t .timer { font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
+  .bar .btn { width: auto; min-height: 52px; padding: .6rem 1.3rem; font-size: 1rem; flex: none; }
+  /* мелкий белый текст на розовом — только на тёмном розовом (контраст 5,2 : 1) */
+  .btn-sm { background: var(--pink); color: var(--text); }
+  .btn-sm:hover { background: #fcee22; }
+  @media (max-width: 400px) {
+    .bar { padding-left: 14px; padding-right: 14px; }
+    .bar-in { gap: .75rem; }
+    .bar-t .label { font-size: .78rem; }
+    .bar-t .timer { font-size: 1rem; }
+    .bar .btn { padding: .55rem 1rem; font-size: .95rem; }
+  }
+  /* телефон: карточки программ внутри блока тарифа с ровными отступами */
+  @media (max-width: 767px) {
+    .pcard { padding: 24px 16px 18px; }
+    .plates li { font-size: 14px; }
+    .all { padding-left: 12px; padding-right: 12px; }
+    .all-card { padding: 16px 12px; }
+    .more { white-space: nowrap; font-size: 14.5px; gap: .5rem; padding-left: 1rem; }
+    .cards > .pcard { min-width: 0; }
+  }
+  @media (max-width: 370px) {
+    .more { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Шапка: малиновый градиент, фото Виолы справа (как на violamaro.com/audio-therapy) -->
+<a class="topbar" href="#tarif-1"><span>Чёрная пятница 27–30 ноября: скидки до 56%</span></a>
+<header class="hero">
+  <div class="wrap hero-in">
+    <!-- Фото Виолы с её страницы violamaro.com/audio-therapy (настоящее, не сгенерированное) -->
+    <figure class="hero-photo"><img src="img/viola.webp?v=2" alt="Виола Маро" width="560" height="660" fetchpriority="high"></figure>
+    <div class="hero-text">
+      <h1>Чёрная пятница от Виолы Маро</h1>
+      <p class="lead">Интенсив и марафоны в записи по сниженной цене, доступ навсегда.</p>
+      <p class="who-line">Ведёт Виола Маро, психолог и психотерапевт, 25 лет практики</p>
+      <p class="dates">27–30 ноября</p>
+      <div class="countdown" data-live>
+        <p class="cd-label" data-label-short>До открытия</p>
+        <div class="cd" data-tiles aria-hidden="true"></div>
+        <p class="sr"><span data-label>До открытия:</span> <span class="num" data-timer></span></p>
+      </div>
+      <p class="over" data-over hidden>Чёрная пятница завершилась</p>
+      <a class="btn" href="#tarif-1">Выбрать программу</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 3. Тарифы -->
+  <section id="tarify">
+
+    <!-- Тариф 1 -->
+    <article class="tarif" id="tarif-1">
+      <div class="t-head">
+        <div class="t-info">
+          <div class="t-label"><span class="t-no">Тариф 1</span></div>
+          <h3>Два марафона и «Неудобные»</h3>
+          <p class="t-desc">Программы, которые помогут обрести внутренний стержень, видеть манипуляции и выстроить несокрушимые границы.</p>
+          <div class="price num">
+            <p class="p-old"><s>20&nbsp;590&nbsp;₽</s><span class="p-pct">−51%</span></p>
+            <p class="p-new">9&nbsp;999&nbsp;₽</p>
+            <p class="p-eur">или 109&nbsp;€ зарубежными методами</p>
+          </div>
+          <div class="buy" data-buy="t1" data-price="9&nbsp;999&nbsp;₽" data-eur="109&nbsp;€"></div>
+        </div>
+      </div>
+      <p class="t-sub">Что вы получите?</p>
+      <div class="cards">
+        <div class="pcard"><span class="fmt">Аудиомарафон</span><h4>«Манипуляция &amp; Абьюз: от распознавания до свободы»</h4><span class="dur">10 эпизодов</span><p class="about">Видеть манипуляцию сразу и не давать себя продавить.</p><ul class="plates"><li>10 аудиоуроков</li></ul><button type="button" class="more" data-prog="manip"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+        <div class="pcard"><span class="fmt">Аудиомарафон</span><h4>«Выход из позиции жертвы»</h4><span class="dur">10 дней</span><p class="about">Перестать жить для других и поставить себя в центр своей жизни.</p><ul class="plates"><li>10 аудиоуроков</li><li>запись мастер-класса с ответами Виолы</li><li>методическое пособие</li></ul><button type="button" class="more" data-prog="zhertva"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+        <div class="pcard span-md"><span class="fmt">Терапевтический онлайн-уикенд</span><h4>«Неудобные»</h4><p class="about">Выйти из роли человека, которым удобно пользоваться.</p><ul class="plates"><li>урок</li><li>аудиомедитация</li><li>запись эфира</li></ul><button type="button" class="more" data-prog="neudobnye"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+      </div>
+        <div class="buy buy-end" data-buy="t1" data-price="9&nbsp;999&nbsp;₽" data-eur="109&nbsp;€"></div>
+    </article>
+
+    <!-- Тариф 2 -->
+    <article class="tarif tarif-dark" id="tarif-2">
+      <div class="t-head">
+        <div class="t-info">
+          <div class="t-label"><span class="t-no">Тариф 2</span><span class="pill">Главный продукт</span></div>
+          <h3>Ключи к вашей реальности</h3>
+          <p class="t-desc">Большая программа Виолы Маро, которая поможет перевести жизнь на новую линию за 21 день: от выживания к полноценной жизни, с переменами в самоощущении, отношениях и финансах.</p>
+          <div class="price num">
+            <p class="p-old"><s>19&nbsp;990&nbsp;₽</s><span class="p-pct">−35%</span></p>
+            <p class="p-new">12&nbsp;990&nbsp;₽</p>
+            <p class="p-eur">или 140&nbsp;€ зарубежными методами</p>
+          </div>
+          <div class="buy" data-buy="t2" data-price="12&nbsp;990&nbsp;₽" data-eur="140&nbsp;€"></div>
+        </div>
+      </div>
+      <p class="t-sub">Что вы получите?</p>
+      <div class="cards">
+        <div class="pcard wide"><span class="fmt">Интенсив</span><h4>«Ключи к вашей реальности»</h4><span class="dur">21 день</span><p class="about">Переведите жизнь на новую линию за 21 день.</p><ul class="plates"><li>9 видеоуроков</li><li>6 подкастов</li><li>11 техник и практик</li><li>мастер-класс с ответами</li></ul><button type="button" class="more" data-prog="klyuchi"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+      </div>
+        <div class="buy buy-end" data-buy="t2" data-price="12&nbsp;990&nbsp;₽" data-eur="140&nbsp;€"></div>
+    </article>
+
+    <!-- Тариф 3: «Всё вместе» -->
+    <article class="all" id="tarif-3">
+      <div class="t-label"><span class="t-no">Тариф 3</span><span class="pill pill-light">Самый выгодный</span></div>
+      <h2>Всё вместе еще выгоднее</h2>
+      <div class="all-card on-light">
+        <div class="t-head">
+          <div class="t-info">
+            <p class="t-desc">Весь путь: выйти из старого и построить новую жизнь в отношениях, деньгах и самореализации.</p>
+            <div class="price num">
+              <p class="p-old"><s>40&nbsp;580&nbsp;₽</s><span class="p-pct">−56%</span></p>
+              <p class="p-new">17&nbsp;990&nbsp;₽</p>
+              <p class="p-eur">или 195&nbsp;€ зарубежными методами</p>
+            </div>
+            <div class="buy" data-buy="t3" data-price="17&nbsp;990&nbsp;₽" data-eur="195&nbsp;€"></div>
+          </div>
+        </div>
+        <p class="t-sub">Что вы получите?</p>
+        <div class="cards">
+          <div class="pcard wide"><span class="fmt">Интенсив</span><h4>«Ключи к вашей реальности»</h4><span class="dur">21 день</span><p class="about">Переведите жизнь на новую линию за 21 день.</p><ul class="plates"><li>9 видеоуроков</li><li>6 подкастов</li><li>11 техник и практик</li><li>мастер-класс с ответами</li></ul><button type="button" class="more" data-prog="klyuchi"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+          <div class="pcard"><span class="fmt">Аудиомарафон</span><h4>«Манипуляция &amp; Абьюз: от распознавания до свободы»</h4><span class="dur">10 эпизодов</span><p class="about">Видеть манипуляцию сразу и не давать себя продавить.</p><ul class="plates"><li>10 аудиоуроков</li></ul><button type="button" class="more" data-prog="manip"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+          <div class="pcard"><span class="fmt">Аудиомарафон</span><h4>«Выход из позиции жертвы»</h4><span class="dur">10 дней</span><p class="about">Перестать жить для других и поставить себя в центр своей жизни.</p><ul class="plates"><li>10 аудиоуроков</li><li>запись мастер-класса с ответами Виолы</li><li>методическое пособие</li></ul><button type="button" class="more" data-prog="zhertva"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+          <div class="pcard span-md"><span class="fmt">Терапевтический онлайн-уикенд</span><h4>«Неудобные»</h4><p class="about">Выйти из роли человека, которым удобно пользоваться.</p><ul class="plates"><li>урок</li><li>аудиомедитация</li><li>запись эфира</li></ul><button type="button" class="more" data-prog="neudobnye"><span>Подробнее о программе</span><span class="more-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+        </div>
+        <div class="buy buy-end" data-buy="t3" data-price="17&nbsp;990&nbsp;₽" data-eur="195&nbsp;€"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. Отзывы: тексты присланы командой 23.11, дословно, орфография авторов -->
+  <section class="sec" id="otzyvy">
+    <h2>Отзывы о работе с Виолой</h2>
+    <div class="reviews">
+      <figure class="rev-shot"><img src="img/otzyv-16.webp" alt="Отзыв: Виола, спасибо за ключи. Я их прослушиваю повторно. Стал замечать, как я создаю себе привязанности, какие линии жизни я себе создал и якоря. С ключами можно наладить жизнь. Инсайтики понимания приходят." width="1040" height="587" loading="lazy" decoding="async"></figure>
+      <figure class="rev-shot"><img src="img/otzyv-17.webp" alt="Отзыв: С благодарностью от всего сердца, Виола. За ваш высокий профессионализм, за вашу чуткость и теплоту. По-доброму завидую вашему умению структурировать. С надеждой на будущие встречи на ваших интенсивах." width="995" height="726" loading="lazy" decoding="async"></figure>
+      <figure class="rev-shot"><img src="img/otzyv-18.webp" alt="Отзывы: «Виола, очень интересно про психологию успеха, про эти банальные ошибки», «Виола, спасибо за ответы и за курс! Хочется продолжения! Спасибо за глубину и профессионализм!»" width="1035" height="871" loading="lazy" decoding="async"></figure>
+      <figure class="rev-shot"><img src="img/otzyv-19.webp" alt="Отзывы: «Огромное спасибо, Виола! Сил вам и энтузиазма», «Огромное спасибо! Шикарный курс, ещё буду переслушивать и выполнять задания!»" width="1035" height="704" loading="lazy" decoding="async"></figure>
+      <figure class="rev-shot"><img src="img/otzyv-1.webp" alt="Отзыв: Я была на многих курсах по психологии, они всегда пополняли мои знания, но это единственный курс, который имел глубокую практическую направленность и по-настоящему глубокие результаты. Виола изначально предупредила, что это не терапевтический курс, но для меня это оказалось именно так. Огромное спасибо, что вы есть!" width="981" height="545" loading="lazy" decoding="async"></figure>
+      <figure class="rev-shot"><img src="img/otzyv-2.webp" alt="Отзыв: Знакомство с Виолой — это как переход на новую ветку реальности, а курс по эмпатии — настоящее сокровище. Какое счастье находиться в поле такого умного и грамотного специалиста, получать ответы на свои вопросы не в абстрактной форме, а в ответах, которые основаны на доказательной науке и на личном опыте самого эмпата. То, как Виола бережно относится к чувствам других людей, уже само по себе ценность и бесценный опыт для меня. Но если описать то, что мне дал курс по эмпатии, парой слов, то я бы сказала: «я начала дышать». Наконец-то я нашла ответы на свои вопросы: о том, кто я и какие перспективы появляются, когда ты понимаешь, как управлять своим даром. Да, эмпатия — это именно дар, а не наказание, как я думала раньше. Наконец-то я принимаю себя и вижу себя. И это для меня очень ценно." width="888" height="1251" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-3.webp?v=2" alt="Отзыв: Доброе утро. Хочу написать слова благодарности Виоле за такой мощный и жизненно важный курс! Это как «бронежилет для эмпатов»! За 3 месяца я «вернула себя себе»! Получила инструменты для классной и свободной жизни! Узнай я все это раньше… возможно смогла бы сохранить семью, но это не точно. Бывший муж махровый манипулятор… но сейчас общение лучше, чем было в браке. Свекровь ждёт в гости! И это результат проделанной мною «работы» на базе курса! Лично для меня курс «Практическая эмпатия 1.0» это выход на новый уровень понимания себя!" width="967" height="1230" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-4.webp" alt="Отзыв: Вы уникально преподносите информацию. Ваше дело и знания полезны. Конструктивно. Доступно. Лаконично. Порой по жизни, как на машине по дороге, разметки, встреча, обочина. Теряешь контроль, или засмотрелся куда-то, отвлёкся, отвлекли… Машину повезло, сам вылетел на встречку… Суета. Благодаря Вашей Работе собрался с мыслями, выровнялся и едешь дальше… Рука помощи. От души." width="1050" height="583" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-5.webp" alt="Отзыв: Я люблю одиночество! Я в нем совершенствуюсь, я в нем независима. Раньше мне казалось, что когда я среди людей, мои проблемы решаются благодаря окружению, но с годами все поменялось — только когда я сама с собой я анализирую, спокойно, все что произошло, и нахожу решение или выход. Мне не скучно одной, я могу делать то, что мне интересно и не надо разрешения, искать время среди хлопот, я стала жить для себя, как говорят, в свое удовольствие — Мир велик! Дети, внуки — я теперь живу не их жизнью, а своей! И я вдруг поняла, что я сама себе нужна! Спасибо Вам за программу, огромное!" width="861" height="652" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-6.webp" alt="Отзыв: Виола, огромное вам спасибо за вашу работу, мне очень помог семинар. Я пришла с тяжёлым состоянием обиды на людей, на жизнь, у меня было много страхов. И мне кажется, я научилась их ощущать, отпускать. Мне стало гораздо легче. Самое главное — поняла, что психология может помочь мне лично решить именно мои проблемы." width="752" height="1280" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-7.webp" alt="Отзывы участниц марафона: «Спасибо за шикарный марафон!», «То, что вы даёте, действительно работает, происходят чудеса!», «Столько полезной информации. Очень классный формат.», «Благодарю Вас за марафон, за помощь и новые знания!»" width="986" height="736" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-8.webp" alt="Отзывы участниц марафона: «Вы дали не только знания, вы дали силу духа, которой не хватало», «Много новой информации, получила ответы на многие вопросы. Очень полезными и ценными были мастер-классы с ответами», «Спасибо за аудиомарафон „Возвращение к себе — выход из позиции жертвы“»" width="988" height="816" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-9.webp" alt="Отзывы участниц марафона: «Многое встало в моей голове на свои места», «Думаю, что все, кто его прошёл, уже точно никогда не будут жертвами», «Спасибо за знания, которые вы дали! Спасибо за ответы на вопросы!»" width="1024" height="706" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-10.webp" alt="Отзывы участников марафона: «Марафон просто супер!», «Лишний раз подтвердили направление, для меня в начале пути это ценно», «Есть у меня изменения. Было интересно, замечательно и поучительно», «Пришло понимание, уважение к себе, сердце любит! Душа поёт!»" width="1050" height="695" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-11.webp" alt="Отзывы участниц марафона: «Вы так глубоко, ёмко и в то же время просто и понятно объясняете такие важные вопросы!», «Спасибо вам большое!», «Я много поняла о себе, как выходить из сложных ситуаций», «Огромное спасибо за замечательный марафон»" width="976" height="778" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-12.webp" alt="Отзывы участниц: «Я получила много ответов на вопросы», «Это бесценно», «Огромное вам спасибо за исцеление души», «Спасибо за бесценный для меня марафон! За конкретный маршрут и механизм выхода из роли жертвы»" width="976" height="728" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-13.webp" alt="Отзывы участниц: «Я вижу, как это работает, потому что вижу и чувствую изменение в самой себе», «Утренние страницы — это просто чудо чудное», «Сейчас стало понятно, что делать и главное как»" width="994" height="706" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-14.webp" alt="Отзыв: Вы дали импульс, чтобы глубже разобраться в себе. По итогу курса я больше стал принимать себя, свои особенности. Более легко принимать отличия других людей. Идти своим путём, не предавая себя, а оставаясь собой." width="990" height="671" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="rev-shot"><img src="img/otzyv-15.webp" alt="Отзыв: Полгода назад я была у вас на сессии, и вы сняли мою травму, связанную с работой в Люксембурге. Сегодня у меня там классный проект с классными людьми — сбывается мечта. Прошлое стало светлым. Спасибо и за этот курс. Раньше я стыдилась своей чувствительности, а теперь чувствую себя нормальной." width="974" height="843" loading="lazy" decoding="async"></figure>
+      <figure data-extra hidden class="review"><p>Я получила так много информации, которую мне кажется буду осознавать ещё очень долго. Но что самое главное я действительно чувствую, что я не боюсь больше жить, я сижу за рулём своей собственной жизни. И у меня были очень сложные отношения с нарциссом после чего не верила в себя, считала что со мной уже ничего хорошего не произойдёт. Вы мне дали невероятный стимул идти дальше, мне кажется я помолодела на 20 лет. Уже долгие годы себя так не чувствовала.</p></figure>
+      <figure data-extra hidden class="review"><p>Благодарю Вас за знания и техники. Теперь я с лёгкостью могу распознать и понять, где мои эмоции, а где чужие. Жить стало интересней, жить стало веселей… До этого курса я вообще не понимал, что происходит со мной. Более того, у меня получается увидеть людей чьи эти эмоции. Хотелось бы пойти дальше и тренировать свою эмпатию.</p></figure>
+      <figure data-extra hidden class="review"><p>Увидев раньше ваши сторис в инсте, я только от вас мог услышать именно то что чувствую будучи эмпатом, и проходя много разных терапий, психологов, и изучая психологию и другое, не было этих ответов и инсайдов для меня. Окунувшись в курс, я наконец начал понимать как управлять своими чувствами, быть смелым в проявлении, не бояться погружаться в сны и их расшифровку чувствами, прожить до конца травмы, мне легче общаться со всеми, не строя врагов в голове и навешивая ярлыки нарциссов и т.д. И удивительно как раскрываются коммуникации. Много всего, но самое главное, я не боюсь быть с собой, быть один, давать себе и быть самой любовью для себя.</p></figure>
+      <figure data-extra hidden class="review"><p>Я одно знаю что я теряла и глушила свою интуицию и свой голос годами и пыталась подстроиться к людям что меня окружают, хотела быть как все но моя интуиция никуда не делась, тихонько ждала своё время. Я буду пересматривать материал снова и снова пока не научусь всеми техниками. И самое главное то что я не сумасшедшая, как мне мой собственный муж внушал очень много лет. И да я очень чувствительная но это не диагноз и не приговор. Я старалась не пропустить ни одну конференцию с вами и ждала вторника как манну небесную.</p></figure>
+      <figure data-extra hidden class="review"><p>Вы не только дали много знаний про природу эмпатии, вы научили меня быть сильной, осознанной, дали чувство защищённости, помогли разобраться в вопросах, ответы на которые я искала всю жизнь. Если бы я владела этими знаниями раньше, то наверное многое сложилось бы иначе.</p></figure>
+      <figure data-extra hidden class="review"><p>Вы просто заново меня родили.</p></figure>
+      <figure data-extra hidden class="review"><p>Было тепло в вашем поле, каждый раз радостно приступать к прослушиванию лекций, много практики. Буду долго переслушивать. Говорю спасибо себе за риск прийти к вам на обучение.</p></figure>
+      <figure data-extra hidden class="review"><p>С замиранием сердца слушала Вас, на одном дыхании. Слушая Вас, открываю себя в себе, всю жизнь себя гнобила, а теперь, даже если что-то всплывает наружу не очень приятное для меня, то я уже стараюсь не пугаться этого. Ответы которые лежали у меня глубоко внутри, все говорили, что я не такая, всплыли наружу, подтвердив тем самым для меня, что со мной все в порядке.</p></figure>
+    </div>
+    <button type="button" class="btn btn-dark rev-more" id="rev-more">Показать ещё отзывы</button>
+  </section>
+
+  <!-- 5. Кто такая Виола Маро: тексты с keys-of-life («Об авторе») и audio-therapy, в третьем лице -->
+  <section class="sec about-v" id="viola">
+    <figure class="about-photo"><img src="img/viola-about.webp?v=2" alt="Виола Маро" width="720" height="900" loading="lazy" decoding="async"></figure>
+    <div class="about-text">
+      <h2>Виола Маро</h2>
+      <p class="about-lead">Дипломированный психолог (СПБГУ), психотерапевт по образованию и по призванию. 25 лет проф практики.</p>
+      <p>Идеолог и популяризатор концепции практической эмпатии — это ключевое направление ее работы и основа авторской линейки образовательных продуктов.</p>
+      <p>Создатель обучающих программ в области психологии отношений и самореализации.</p>
+      <p>Гуманист по призванию и «технарь» в психологии — совмещает глубокую эмпатию с четкой, системной методологией.</p>
+    </div>
+  </section>
+
+  <!-- 6. Вопросы -->
+  <section class="sec">
+    <h2>Вопросы</h2>
+    <p class="hint">Нажмите на вопрос, чтобы увидеть ответ.</p>
+    <div class="faq">
+      <details>
+        <summary><span class="s-name">Как я получу доступ?</span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="d-body"><p>Сразу после оплаты вы получите ссылки на доступ к записям. Если что-то не найдёте, напишите команде <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a>.</p></div>
+      </details>
+      <details>
+        <summary><span class="s-name">Сколько действует доступ?</span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="d-body"><p>Навсегда. Смотреть и слушать можно в своём темпе и возвращаться к записям когда угодно.</p></div>
+      </details>
+      <details>
+        <summary><span class="s-name">Одна из программ у меня уже есть. Брать пакет?</span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="d-body"><p>Посмотрите состав тарифов, возможно, вам подойдёт другой. Если сомневаетесь, напишите <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a>.</p></div>
+      </details>
+      <details>
+        <summary><span class="s-name">Можно оплатить из-за рубежа?</span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="d-body"><p>Да, картой в евро. Российской картой оплата в рублях.</p></div>
+      </details>
+      <details>
+        <summary><span class="s-name">Мне пишут от имени Виолы и просят оплату</span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="d-body"><p>У команды только три аккаунта: <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a>, <a href="https://t.me/artempakwork" target="_blank" rel="noopener">@artempakwork</a>, <a href="https://t.me/violamarohelper" target="_blank" rel="noopener">@violamarohelper</a>. Оплата только на этой странице.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. Служба заботы -->
+  <section class="sec">
+    <div class="care">
+      <h2>Остались вопросы?</h2>
+      <p>Напишите в Службу заботы, ответим и поможем выбрать программу</p>
+      <a class="btn" href="https://t.me/violamaroteam" target="_blank" rel="noopener">Написать в Службу заботы</a>
+      <p class="care-h">пн–пт, 10:00–18:00 по Москве</p>
+    </div>
+  </section>
+</main>
+
+<!-- Подвал: реквизиты и документы. Этот же блок берёт dokumenty.py для страниц документов. -->
+<footer class="ft wrap" aria-label="Реквизиты и документы">
+  <div class="ft-grid">
+    <div>
+      <p class="ft-h">При оплате в рублях</p>
+      <p>Продавец: ИП Нижевясова Анна Станиславовна<br>ОГРНИП 321695200039136<br>ИНН 690503942107<br>e-mail: <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a></p>
+      <nav class="ft-docs" aria-label="Документы для оплаты в рублях">
+        <a href="oferta/" data-doc>Публичная оферта</a>
+        <a href="prilozhenie/" data-doc>Приложение №&nbsp;1 к оферте</a>
+        <a href="politika/" data-doc>Политика обработки персональных данных</a>
+        <a href="soglasie/" data-doc>Согласие на обработку персональных данных</a>
+        <a href="rassylka/" data-doc>Согласие на рекламные и информационные сообщения</a>
+        <a href="soglashenie/" data-doc>Пользовательское соглашение</a>
+      </nav>
+    </div>
+    <div>
+      <p class="ft-h">При оплате в евро</p>
+      <p>Продавец: Viola Maro FZ-LLC<br>Ras Al Khaimah Economic Zone (RAKEZ), ОАЭ<br>License No. 47038543<br>Corporate Tax TRN 105638855400001<br>e-mail: <a href="mailto:violamaropsy@gmail.com">violamaropsy@gmail.com</a></p>
+      <nav class="ft-docs" aria-label="Документы для оплаты в евро">
+        <a href="eur-oferta/" data-doc>Публичная оферта Viola Maro FZ-LLC</a>
+        <a href="eur-usloviya/" data-doc>Условия акции «Черная пятница»</a>
+        <a href="eur-privacy/" data-doc>Политика конфиденциальности</a>
+      </nav>
+    </div>
+  </div>
+  <p style="margin-top:1.6rem">Служба заботы в&nbsp;Telegram: <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a>, пн–пт, 10:00–18:00&nbsp;МСК</p>
+  <p class="ft-small">Информация на&nbsp;сайте носит информационно-просветительский характер, не&nbsp;является медицинской услугой и&nbsp;не&nbsp;заменяет консультацию специалиста. 18+</p>
+  <p class="ft-small">© Нижевясова А.&nbsp;С., 2026. Все права защищены. Любое использование или копирование материалов сайта, элементов дизайна и&nbsp;оформления допускается только с&nbsp;письменного разрешения правообладателя и&nbsp;со&nbsp;ссылкой на&nbsp;источник.</p>
+</footer>
+
+<!-- 7. Нижняя панель -->
+<div class="bar" data-bar>
+  <div class="bar-in">
+    <p class="bar-t"><span class="label" data-label-short>До открытия</span><span class="timer num" data-timer-short></span></p>
+    <a class="btn btn-sm" href="#tarif-1">Выбрать программу</a>
+  </div>
+</div>
+
+<dialog class="pg-dlg" id="prog" aria-labelledby="prog-h">
+  <div class="pg-top">
+    <p class="pg-h" id="prog-h"></p>
+    <button type="button" class="pg-x" data-close><span aria-hidden="true">×</span>Закрыть</button>
+  </div>
+  <div class="pg-body" id="prog-body" tabindex="-1"></div>
+  <div class="pg-bottom"><button type="button" class="btn btn-dark" data-close>Закрыть</button></div>
+</dialog>
+
+<!-- ═══ Тексты окон «Подробнее о программе» ═══
+     Дословно со страниц Виолы (присланы 22.11), без правок.
+     Исходники: okna/*.txt; ## — раздел, ### Метка | Заголовок — карточка. -->
+
+<template id="tpl-manip">
+  <p class="pg-lead">Марафон, где вы учитесь видеть и обезвреживать манипуляции, выстраивая несокрушимые границы.</p>
+  <p>Как постепенно строить новые отношения, основанные на доверии, с собой и окружающими.</p>
+  <section class="pg-sec"><h3 class="pg-sh">Программа</h3>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 1</p><h4>Красный флаг или паранойя?</h4>
+  <p><b>Основная боль:</b> Я не уверен(а), что это абьюз, может, я просто преувеличиваю?</p>
+  <p><b>Фокус:</b> теория и распознавание</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Определение абьюза (эмоциональный, психологический, экономический)</li>
+  <li>Цикл абьюза: фазы «напряжение – взрыв – примирение/медовый месяц»</li>
+  <li>Фундаментальные отличия здорового конфликта от целенаправленного насилия и контроля</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 2</p><h4>Арсенал 1. Активные и классические стратегии: проекция, шантаж, триангуляция</h4>
+  <p><b>Основная боль:</b> Какие активные техники используют против меня, чтобы запутать и подавить?</p>
+  <p><b>Фокус:</b> теория и системное распознавание</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Проекция: техника перекладывания вины («Ты виноват в моих грехах»)</li>
+  <li>Триангуляция: использование третьего лица (друзья, коллеги, бывшие) для создания ревности или контроля</li>
+  <li>Шантаж, угрозы и прямые унижения: как их мгновенно распознать</li>
+  <li>Практика: создание личного «Списка тревожных действий» и фраз</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 3</p><h4>Арсенал 2. Тихий ужас: гостинг, неглект, нарциссизм и пассивные манипуляции</h4>
+  <p><b>Основная боль:</b> Почему меня игнорируют? Что такое неглект? Как общаться с нарциссом?</p>
+  <p><b>Фокус:</b> спецтема и пассивный абьюз</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Гостинг и молчание (silent treatment): цели, последствия и как реагировать</li>
+  <li>Неглект: эмоциональное пренебрежение, его влияние на психику и самооценку</li>
+  <li>Нарциссизм: как личностный стиль порождает манипуляции (фазы идеализации и обесценивания)</li>
+  <li>Как распознавать и отвечать на пассивную агрессию, когда прямой конфликт отсутствует</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 4</p><h4>Крючок: как манипулятор использует ваши вину и стыд</h4>
+  <p><b>Основная боль:</b> Манипулятор всегда находит, на что надавить. Я чувствую себя плохим(ой) человеком.</p>
+  <p><b>Фокус:</b> практика и эмоциональная защита</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Природа вины и стыда как главных эмоциональных мишеней манипулятора</li>
+  <li>Практика: методы отделения «навязанной» вины от реальной ответственности</li>
+  <li>Техники эмоциональной саморегуляции, чтобы сохранять трезвость мышления под давлением</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 5</p><h4>Границы: как сказать «нет» без чувства вины и страха</h4>
+  <p><b>Основная боль:</b> Я не умею говорить «нет», боюсь обидеть и чувствую вину, когда отказываю.</p>
+  <p><b>Фокус:</b> практика и инструменты</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Что такое личные границы, почему их нарушение приводит к выгоранию</li>
+  <li>Чёткие шаги по формулированию и озвучиванию личных границ</li>
+  <li>Практические скрипты для отказа (в отношениях, с семьёй, на работе)</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 6</p><h4>«Серый камень в белом халате» и «Заезженная пластинка»: техники нейтрализации манипуляции</h4>
+  <p><b>Основная боль:</b> Я теряюсь в разговоре и соглашаюсь, не успев подумать.</p>
+  <p><b>Фокус:</b> практика и противодействие</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Техника «Серого камня» (Gray Rock) и «Белого халата»: как стать неинтересным для манипулятора</li>
+  <li>Техника «Заезженной пластинки»: как твёрдо повторять свой отказ</li>
+  <li>Использование фразы «Мне нужно время подумать» как инструмент для снятия давления и спешки</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 7</p><h4>Манипуляции на работе: как защитить своё время, ресурсы и карьеру</h4>
+  <p><b>Основная боль:</b> На меня постоянно сваливают чужую работу, давя на чувство долга или угрожая.</p>
+  <p><b>Фокус:</b> практика и рабочие кейсы</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Экономический абьюз на рабочем месте (зарплата, премии, переработки)</li>
+  <li>Манипуляции руководителя и коллег («Мы же команда», «Это ради общего дела»)</li>
+  <li>Инструкция по фиксации договорённостей и грамотному делегированию «назад» (коллегам или начальству)</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 8</p><h4>Безопасный выход: пошаговый план разрыва абьюзивных отношений</h4>
+  <p><b>Основная боль:</b> Я боюсь уйти и не знаю, с чего начать и как обеспечить свою безопасность.</p>
+  <p><b>Фокус:</b> теория и планирование</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Оценка рисков и разработка личного «Плана безопасности»</li>
+  <li>Финансовая и юридическая подготовка к разрыву (документы, деньги, жильё)</li>
+  <li>Алгоритм получения поддержки (психологи, горячие линии, кризисные центры)</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 9</p><h4>Жизнь после травмы: восстановление самооценки и доверия к себе</h4>
+  <p><b>Основная боль:</b> Я чувствую себя «сломленным(ой)» и не могу снова доверять людям и миру.</p>
+  <p><b>Фокус:</b> восстановление и самопомощь</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Работа с посттравматическим стрессом и эмоциональной опустошённостью</li>
+  <li>Методы возвращения к собственным желаниям и ценностям (перезагрузка идентичности)</li>
+  <li>Шаги по укреплению самооценки после длительного унижения и обесценивания</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Эпизод 10</p><h4>Здоровые отношения: как не попасть в ловушку снова и начать доверять</h4>
+  <p><b>Основная боль:</b> Я боюсь, что снова попаду в такие же отношения. Как понять, что это нормально?</p>
+  <p><b>Фокус:</b> практика и здоровые паттерны</p>
+  <p><b>Ключевые темы:</b></p>
+  <ul class="pg-ul">
+  <li>Чёткие критерии здорового общения (взаимное уважение, поддержка, равноправие)</li>
+  <li>Анализ собственных «крючков» (личных уязвимостей, которые привлекают манипуляторов)</li>
+  <li>Как постепенно строить новые, основанные на доверии, отношения с собой и окружающими</li>
+  </ul>
+  </div>
+  </section>
+</template>
+
+<template id="tpl-zhertva">
+  <p class="pg-lead">Аудиомарафон-терапия от Виолы Маро по работе со сложными травмирующими отношениями.</p>
+  <p>Марафон, где вы обретаете внутренний стержень. В отношениях, своей голове, с родителями, на работе, деньгах. Ставим себя в центр своего мира.</p>
+  <section class="pg-sec"><h3 class="pg-sh">Какие темы обсуждаются</h3>
+  <ul class="pg-ul">
+  <li>Выход из манипулятивных отношений</li>
+  <li>Распознавание манипуляций на ранних стадиях</li>
+  <li>Как попадают и как выходить из созависимых и зависимых отношений</li>
+  <li>Выход из абьюзивных отношений; формы абьюза</li>
+  <li>Женская негативная психология</li>
+  <li>Мужская негативная психология</li>
+  <li>Как устанавливать личные границы: методы установки, фразы и действия</li>
+  <li>Выход из закрытых систем</li>
+  <li>Как строить отношения людям с повышенной чувствительностью (эмпатам)</li>
+  <li>Выход из позиции «жертвы»</li>
+  <li>Выход из «детской» позиции</li>
+  <li>Проживание 7-летних циклов</li>
+  <li>Построение здоровых счастливых отношений: базовые принципы и действия</li>
+  </ul>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Программа</h3>
+  <p class="pg-grp">Блок I. Осознание и распознавание сценариев зависимости и манипуляций</p>
+  <div class="pg-card"><p class="pg-lbl">День 1</p><h4>Осознание: где я жертва — чья жертва?</h4>
+  <ul class="pg-ul">
+  <li>Сам себе абьюзер</li>
+  <li>Работа с самоценностью и самооценкой</li>
+  <li>Созависимость как проявление позиции жертвы</li>
+  <li>Проявление позиции жертвы в социуме: деньги, профессия, самореализация</li>
+  <li>Созависимость как ловушка души</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 2</p><h4>Семилетние циклы. Негативные сценарии поведения в отношениях</h4>
+  <ul class="pg-ul">
+  <li>Контроль, игнор, гиперэмоции, потребительство</li>
+  <li>Где и когда включился сценарий жертвы</li>
+  <li>Как формируются зависимые отношения</li>
+  <li>Ранние сценарии</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 3</p><h4>Выход из детской позиции</h4>
+  <ul class="pg-ul">
+  <li>«Я больше не буду жертвой закрытых систем»</li>
+  <li>«Я больше ничего и ни у кого не буду просить»</li>
+  <li>«Я никому ничего не должен»</li>
+  <li>Как мы попадаем и как выходим из созависимых отношений</li>
+  <li>Детская позиция и позиция жертвы</li>
+  <li>Сценарий «я маленький» и как он мешает взрослеть и жить свободно</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 4</p><h4>Снимаем розовые очки</h4>
+  <ul class="pg-ul">
+  <li>Негативная психология: что это</li>
+  <li>Как она проявляется в женщинах</li>
+  <li>Как она проявляется в мужчинах</li>
+  <li>Мир дуален — учимся принимать и выходить из иллюзий</li>
+  <li>Внутренний треугольник: жертва, спасатель, агрессор</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 5</p><h4>Манипуляция: как не попасться</h4>
+  <ul class="pg-ul">
+  <li>Кто такие манипуляторы</li>
+  <li>Основные стратегии манипуляции</li>
+  <li>Как распознать манипуляции на ранних этапах</li>
+  <li>Как не попадаться в них</li>
+  </ul>
+  </div>
+  <p class="pg-grp">Блок II. Выход из позиции жертвы и формирование вектора развития и саморазвития</p>
+  <div class="pg-card"><p class="pg-lbl">День 6</p><h4>Как выйти из позиции жертвы: выбор силы</h4>
+  <ul class="pg-ul">
+  <li>Личные границы</li>
+  <li>Методы установки</li>
+  <li>Фразы и действия</li>
+  <li>Что такое границы, как их чувствовать и доносить</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 7</p><h4>Личные опоры: как их формировать и укреплять</h4>
+  <ul class="pg-ul">
+  <li>Осознание своей самоценности</li>
+  <li>Стабилизация самооценки</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 8</p><h4>Чувствовать глубоко — это не слабость, это сила</h4>
+  <ul class="pg-ul">
+  <li>Как проживать свою повышенную чувствительность</li>
+  <li>Как её осознать и применять в жизни</li>
+  <li>Негативные и позитивные установки</li>
+  <li>Контроль внутреннего критика</li>
+  <li>Язык жертвы и мышление бессилия</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 9</p><h4>Построение здоровых и счастливых отношений</h4>
+  <ul class="pg-ul">
+  <li>От любви к себе — к партнёру</li>
+  <li>Баланс в отношениях с собой, людьми, миром</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">День 10</p><h4>Как держать вектор на успех и счастье</h4>
+  <ul class="pg-ul">
+  <li>Эмоции — ваши друзья: позитивные и негативные</li>
+  <li>Эмоциональный спектр</li>
+  <li>«Я выхожу из позиции жертвы — она мне больше не нужна»</li>
+  </ul>
+  </div>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Также в записи</h3>
+  <ul class="pg-ul">
+  <li>10 дней подкастов-разборов</li>
+  <li>Запись мастер-класса с ответами на вопросы от Виолы Маро</li>
+  <li>Методическое пособие по сложным травмирующим отношениям</li>
+  </ul>
+  </section>
+</template>
+
+<template id="tpl-klyuchi">
+  <p class="pg-lead">Переведите жизнь на новую линию за 21 день. Кардинальные изменения в отношениях, финансах и самореализации с помощью психологии и авторской методики.</p>
+  <section class="pg-sec"><h3 class="pg-sh">Чувствуете, что живёте не своей жизнью?</h3>
+  <p>Деньги — в постоянной борьбе, отношения не складываются, а вы находитесь в бесконечной прокрастинации?</p>
+  <p>Если вам надоело двигаться по жизни шаг вперёд, два назад — этот курс для вас.</p>
+  <p>Если вы устали копаться в своей психике, прорабатывать её, но всё равно чувствуете себя жертвой ситуаций, отношений и даже собственных мыслей — этот курс для вас.</p>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Ключи для перехода на новую линию жизни</h3>
+  <ul class="pg-ul">
+  <li>Переписать ограничивающие программы мышления</li>
+  <li>Настроить жизнь на линии успеха, благополучия и развития</li>
+  <li>Перейти от выживания к полноценной жизни</li>
+  </ul>
+  <p>Это интенсив на 21 день, который объединяет последние разработки современной психологии с практическими методами, применимыми для каждого.</p>
+  <p>Вся методология курса проверена на многолетней практике работы с людьми разных возрастов, социальных слоёв, культур и мировоззрений. Эти психологические ключи помогут вам перейти на новые линии жизни — туда, где вы будете чувствовать себя собой и достигать желаемых результатов.</p>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Для кого этот курс</h3>
+  <p>Этот курс — ваша дверь, если вы:</p>
+  <ul class="pg-ul">
+  <li>Хотите качественно изменить свою жизнь. Если вы пережили кризисы и научились выживать, но теперь хотите научиться жить по-настоящему, а не просто «держаться» за жизнь.</li>
+  <li>Готовы выйти из состояния борьбы и начать жить в гармонии с собой и окружающим миром, но не знаете, как это сделать.</li>
+  <li>Ищете практическую и методологическую поддержку для того, чтобы ваш опыт и знания наконец-то начали работать на вас.</li>
+  <li>Столкнулись с эмоциональным выгоранием, а не с желаемыми результатами. Если ваши усилия не приводят к результату, и вы хотите изменить этот паттерн.</li>
+  <li>Хотите изменить карьеру, самореализацию или вообще жизнь, и ищете новую мотивацию, которая вдохновит вас двигаться вперёд.</li>
+  <li>Не хватает личной эффективности, несмотря на целый список целей и намерений.</li>
+  <li>Недовольны своими отношениями, чувствуете, что не понимаете других людей или не можете наладить взаимопонимание. Этот курс для вас, если вы хотите научиться строить здоровые отношения и эффективно коммуницировать.</li>
+  <li>Столкнулись с позицией жертвы как в личных, так и профессиональных отношениях. Если вы хотите радикально изменить своё восприятие и избавиться от этой позиции, этот курс для вас.</li>
+  <li>Хотите улучшить своё финансовое положение и убрать внутренние ограничения, которые мешают вам достигать финансовых целей.</li>
+  <li>Ищете способы выйти из замкнутого круга негативных сценариев. Если вы столкнулись с синдромом прокрастинации и хотите изменить эти паттерны, чтобы начать жить полноценно.</li>
+  <li>Интересуетесь личностным развитием и хотите инвестировать в себя, улучшать свою психику и применять новые подходы для личной эффективности.</li>
+  </ul>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Программа курса</h3>
+  <p>3 недели увлекательной работы как с собой, так и с окружающим миром. Курс построен по принципу «полного погружения», где каждая неделя посвящена одной ключевой сфере вашей жизни.</p>
+  <p class="pg-grp">Неделя 1. Ключи к внутреннему балансу</p>
+  <p><b>Тема:</b> самопознание, убеждения, самооценка, осознанность</p>
+  <div class="pg-card"><p class="pg-lbl">Видео 1</p><h4>Линии жизни внутри тебя: как работает твоя внутренняя карта</h4>
+  <ul class="pg-ul">
+  <li>Что такое «линии жизни» и как они формируются через восприятие</li>
+  <li>Внутренний код личности: перепиши сценарий — измени траекторию жизни</li>
+  <li>Модель «Я» и осознанность разных частей личности</li>
+  <li>Техника: «Моя текущая линия жизни»</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Подкаст 1</p><h4>От выживания к жизни: экзистенциальный ключ к новой линии</h4>
+  <ul class="pg-ul">
+  <li>Смысл как основа внутреннего равновесия</li>
+  <li>Как выйти из позиции жертвы и почувствовать личную силу</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Подкаст 2</p><h4>Перепрошивка мозга: нейропластичность и новые привычки мышления</h4>
+  <ul class="pg-ul">
+  <li>Как мозг формирует новые связи и сценарии</li>
+  <li>Практика: «3 минуты благодарности» как ежедневный ритуал</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Видео 2</p><h4>Внутренний критик и ловушки мышления: как выйти из старой линии жизни</h4>
+  <ul class="pg-ul">
+  <li>Ограничивающие убеждения и когнитивные искажения</li>
+  <li>Цепочка «автоматическая мысль → эмоция → действие»</li>
+  <li>Техника: «Ловушка мыслей» — как трансформировать негативные установки</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Видео 3</p><h4>Осознанность и самооценка: фундамент новой линии жизни</h4>
+  <ul class="pg-ul">
+  <li>Принятие себя как ключ к внутреннему балансу</li>
+  <li>Практики осознанности и «заземления» в настоящем</li>
+  <li>Техника: «6 столпов самооценки»</li>
+  </ul>
+  </div>
+  <p class="pg-grp">Неделя 2. Ключи к гармонии в отношениях</p>
+  <p><b>Тема:</b> роли в отношениях, эмоциональный интеллект, границы, коммуникация</p>
+  <div class="pg-card"><p class="pg-lbl">Видео 1</p><h4>Сценарии и роли: кто управляет твоими отношениями</h4>
+  <ul class="pg-ul">
+  <li>Родитель, Взрослый и Ребёнок (транзактный анализ)</li>
+  <li>«Игры, в которые мы играем» — как выйти из автоматических паттернов</li>
+  <li>Техника: «Определи свой сценарий отношений»</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Подкаст 1</p><h4>Привязанность и любовь: как устроено наше сердце</h4>
+  <ul class="pg-ul">
+  <li>Теория привязанности и её влияние на выбор партнёров</li>
+  <li>Пять языков любви как инструмент построения связи</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Подкаст 2</p><h4>Конфликты как точки роста: шаг на новую линию отношений</h4>
+  <ul class="pg-ul">
+  <li>Как превратить спор в источник близости</li>
+  <li>Практика: «Стоп-кнопка эмоций» (экологичный выход из ссоры)</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Видео 2</p><h4>Эмоции как навигатор: как управлять собой и слышать других</h4>
+  <ul class="pg-ul">
+  <li>Эмоциональный интеллект в действии</li>
+  <li>Эмоциональные ключи: простые практики управления собой</li>
+  <li>Практика: осознанное выражение эмоций и запросов</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Видео 3</p><h4>Границы и близость: ключ к настоящей гармонии</h4>
+  <ul class="pg-ul">
+  <li>Почему «нет» открывает путь к здоровым отношениям</li>
+  <li>Баланс открытости и личного пространства</li>
+  <li>Техника: «Карта личных границ»</li>
+  </ul>
+  </div>
+  <p class="pg-grp">Неделя 3. Ключи к сознанию изобилия</p>
+  <p><b>Тема:</b> мышление изобилия, финансы, прокрастинация, привычки успеха</p>
+  <div class="pg-card"><p class="pg-lbl">Видео 1</p><h4>Мышление изобилия: как выйти из сценария дефицита</h4>
+  <ul class="pg-ul">
+  <li>Growth mindset vs. fixed mindset</li>
+  <li>Финансовые установки и сценарии</li>
+  <li>Техника: «Переписывание финансовых убеждений»</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Подкаст 1</p><h4>Деньги как энергия: внутренние сценарии богатства</h4>
+  <ul class="pg-ul">
+  <li>Психология денег и «финансовый термостат»</li>
+  <li>Деньги как отражение внутреннего состояния</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Подкаст 2</p><h4>Цели и целостность: интегральный ключ к изобилию</h4>
+  <ul class="pg-ul">
+  <li>Как связать тело, разум и дух для движения вперёд</li>
+  <li>Осознанные цели как основа новой линии жизни</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Видео 2</p><h4>Привычки успеха: как победить прокрастинацию и обрести эффективность</h4>
+  <ul class="pg-ul">
+  <li>Сила привычек и как их менять</li>
+  <li>Техника: «Атомные шаги» — ежедневные микро-действия</li>
+  <li>Ключ приоритетов: реши главное — метод «Съешь лягушку!»</li>
+  </ul>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Видео 3</p><h4>Энергия и состояние «быть»: внутренний источник изобилия</h4>
+  <ul class="pg-ul">
+  <li>Управление вниманием и внутренними ресурсами</li>
+  <li>Аутентичность и смелость проявляться</li>
+  <li>Практика: «Моё состояние изобилия» (визуализация + якорение)</li>
+  </ul>
+  </div>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Также в записи</h3>
+  <ul class="pg-ul">
+  <li>Итоговый мастер-класс «Ответы на вопросы». Сессия для разбора ситуаций участников.</li>
+  </ul>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Переход на новую линию жизни</h3>
+  <p>Ваша психика пластична — она быстро откликнется позитивными изменениями в самоощущении, отношениях и финансах.</p>
+  <p>Это не просто курс — это дверь в жизнь, которую вы всегда хотели. Знания этого курса — ваш ключ.</p>
+  <p>Главное — начать.</p>
+  </section>
+</template>
+
+<template id="tpl-neudobnye">
+  <p class="pg-lead">Терапевтический онлайн-уикенд о жизненных ролях: почему вы соглашаетесь, хотя всё понимаете, и как перестать быть удобным для других. В записи: урок, аудиомедитация и запись эфира с ответами Виолы.</p>
+  <section class="pg-sec"><h3 class="pg-sh">О чём уикенд</h3>
+  <p>Добрый и удобный — это разные вещи. Добрый человек сам решает, кому и сколько отдать. А удобным просто пользуются — и он позволяет, потому что роль, которую ему когда-то назначили, другого не предполагает.</p>
+  <p>На уикенде у вашей роли появляется имя. Пока имени нет, кажется, что это просто ваш характер и деваться некуда. Названную роль видно со стороны, и её уже можно снять.</p>
+  <p>Неудобными вы становитесь для тех, кто любил вас покорными. А для себя — спокойными, лёгкими и уверенными.</p>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Что внутри</h3>
+  <div class="pg-card"><p class="pg-lbl">Урок, 30–40 минут</p><h4>Лекция о жизненных ролях</h4>
+  <p>Почему вы постоянно обслуживаете чужую жизнь. Синдром спасателя, синдром жертвы, синдром отличника. Роль матери, роль жены, роль того, кто всегда виноват. Виола показывает, в какой роли залипли вы и кто вам её назначил. Вина принадлежит роли, не вам. Когда роль названа, её можно решать.</p>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Аудиомедитация, до 30 минут</p><h4>«Мне можно»</h4>
+  <p>Медитация собрана под решение, которое вы примете на уроке, и удерживает его. Вы ставите себя в приоритет и принимаете своё право на свою жизнь. Её можно включать перед разговором, которого боитесь, или после него.</p>
+  </div>
+  <div class="pg-card"><p class="pg-lbl">Запись эфира, не меньше часа</p><h4>Вопросы и ответы</h4>
+  <p>Виола отвечает на вопросы участников: где граница с пожилыми родителями, как отказать близкому и не потерять его, что делать, если после «нет» начинается крик или ледяное молчание.</p>
+  </div>
+  <p>Все записи с таймкодами.</p>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Что изменится после уикенда</h3>
+  <ul class="pg-ul">
+  <li>Вы начнёте ставить себя на первое место — без чувства вины и без скандала</li>
+  <li>Узнаете, какая роль включается именно у вас и кто вам её назначил</li>
+  <li>Перестанете оправдываться после своего «нет»</li>
+  <li>Перестанете полночи прокручивать разговоры. Внутри становится тихо, а силы остаются вам</li>
+  </ul>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Для кого</h3>
+  <ul class="pg-ul">
+  <li>Вам трудно отказать родителям, мужу или жене, начальнику</li>
+  <li>После разговоров вы обесточены, а сил на себя не остаётся</li>
+  <li>Вы читали, слушали, были в терапии — и всё равно соглашаетесь</li>
+  <li>Вы боитесь, что, начав выбирать себя, станете чёрствым человеком</li>
+  </ul>
+  </section>
+  <section class="pg-sec"><h3 class="pg-sh">Не подойдёт, если</h3>
+  <ul class="pg-ul">
+  <li>Вы хотите, чтобы после уикенда изменились муж, мама или начальник. Здесь меняется только то, что делаете вы</li>
+  <li>Вам нужна личная терапия тяжёлого состояния — уикенд её не заменит</li>
+  </ul>
+  </section>
+</template>
+
+
+<dialog class="lead-dlg" id="lead" aria-labelledby="lead-h">
+  <form id="lead-form" novalidate>
+    <button type="button" class="lead-x" id="lead-x" aria-label="Закрыть">×</button>
+    <p class="lead-h" id="lead-h">Оформление доступа</p>
+    <p class="lead-sub" id="lead-sub"></p>
+    <label class="f" for="lead-name">Имя</label>
+    <input type="text" id="lead-name" name="name" autocomplete="name" required>
+    <label class="f" for="lead-contact">Номер телефона или Телеграм<span class="f-hint" id="lead-hint">Сюда пришлём доступ к записям</span></label>
+    <input type="text" id="lead-contact" name="contact" autocomplete="tel" inputmode="text" placeholder="+7 900 000-00-00 или @имя" required>
+    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="chk" id="chk-offer"><input type="checkbox" name="accept_offer"><span data-docs="rub">Принимаю условия <a href="oferta/" data-doc>публичной оферты</a> и <a href="prilozhenie/" data-doc>приложения к ней</a></span><span data-docs="eur" hidden>Принимаю условия <a href="eur-oferta/" data-doc>публичной оферты Viola Maro FZ-LLC</a> и <a href="eur-usloviya/" data-doc>условий акции «Черная пятница»</a></span></label>
+    <label class="chk"><input type="checkbox" name="accept_pd"><span data-docs="rub">Даю <a href="soglasie/" data-doc>согласие на обработку персональных данных</a></span><span data-docs="eur" hidden>Соглашаюсь с <a href="eur-privacy/" data-doc>политикой конфиденциальности Viola Maro FZ-LLC</a></span></label>
+    <p class="err" id="lead-err" hidden></p>
+    <button type="submit" class="btn" id="lead-go">Перейти к оплате</button>
+    <p class="note-s" id="lead-note">Сразу после оплаты вы получите ссылки на доступ к записям.</p>
+    <div class="lead-ok" id="lead-ok" hidden>
+      <p>Готово. 27 ноября в 9:00 по Москве мы напишем вам, когда откроется оплата.</p>
+      <button type="button" class="btn" id="lead-ok-x">Закрыть</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ═══ Даты и ссылки: меняются здесь ═══
+   Время московское (+03:00). START: открытие, END: последняя секунда цены. */
+const START = "2026-11-27T05:00:00Z";   // продажи открыты раньше срока (решение 27.11, было 9:00 МСК)
+const END   = "2026-11-30T20:59:59Z";   // 30.11, 23:59:59 по Москве
+/* Ссылки на оплату: по тарифу две, в рублях (российская карта) и в евро
+   (зарубежная карта). Пока заглушки: пусто, значит кнопка ведёт к своему
+   тарифу на этой же странице. */
+const PAY = {
+  t1: { rub: "https://anny-nizh.getplatinum.ru/payment/CQOsTr1", eur: "https://buy.stripe.com/28E5kE4pU8wT07xbvo9Ve0e" },   // 9 999 ₽  и 109 €
+  t2: { rub: "https://anny-nizh.getplatinum.ru/payment/zYOJNrl", eur: "https://buy.stripe.com/eVqbJ27C628vg6v7f89Ve0f" },   // 12 990 ₽ и 140 €
+  t3: { rub: "https://anny-nizh.getplatinum.ru/payment/7zcE7qR", eur: "https://buy.stripe.com/4gMbJ2aOicN907xczs9Ve0g" }    // 17 990 ₽ и 195 €
+};
+/* ═══════════════════════════════════════ */
+
+const startMs = Date.parse(START);
+const endMs = Date.parse(END) + 1000;   // цена действует до конца секунды 23:59:59
+
+function plural(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+/* «2 дня 14:05:33», без дней — «14:05:33» */
+function fmt(ms) {
+  let s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  const p = n => String(n).padStart(2, "0");
+  const t = p(h) + ":" + p(m) + ":" + p(s);
+  return d > 0 ? d + " " + plural(d, "день", "дня", "дней") + " " + t : t;
+}
+/* плитки таймера в шапке: дни, часы, минуты, секунды */
+function tiles(ms) {
+  let s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  const v = [String(d), String(h).padStart(2, "0"), String(m).padStart(2, "0"), String(s).padStart(2, "0")];
+  const l = [plural(d, "день", "дня", "дней"), plural(h, "час", "часа", "часов"), plural(m, "минута", "минуты", "минут"), plural(s, "секунда", "секунды", "секунд")];
+  document.querySelectorAll("[data-tiles]").forEach(box => {
+    if (!box.children.length) box.innerHTML = '<span class="cd-t"><b></b><i></i></span>'.repeat(4);
+    Array.from(box.children).forEach((t, i) => {
+      if (t.firstChild.textContent !== v[i]) t.firstChild.textContent = v[i];
+      if (t.lastChild.textContent !== l[i]) t.lastChild.textContent = l[i];
+    });
+  });
+}
+function state(now) { return now < startMs ? "before" : now < endMs ? "sale" : "ended"; }
+
+const $ = (s, r) => Array.from((r || document).querySelectorAll(s));
+let shown = "";
+
+function render(st) {
+  shown = st;
+  const ended = st === "ended";
+  document.body.classList.toggle("ended", ended);
+  document.body.classList.toggle("sale", st === "sale");
+  $("[data-live]").forEach(e => e.hidden = ended);
+  $("[data-over]").forEach(e => e.hidden = !ended);
+  $("[data-bar]").forEach(e => e.hidden = ended);
+  $("[data-label]").forEach(e => e.textContent = st === "before" ? "До открытия:" : "До конца чёрной пятницы:");
+  $("[data-label-short]").forEach(e => e.textContent = st === "before" ? "До открытия" : "До конца чёрной пятницы");
+  $("[data-buy]").forEach(box => {
+    const k = box.dataset.buy, price = box.dataset.price;
+    /* до открытия и после закрытия — неактивная кнопка, без ссылки на оплату */
+    if (ended || st === "before") {
+      box.innerHTML = '<span class="btn btn-wait' + (ended ? '' : ' btn-long') + '" role="button" aria-disabled="true">' +
+        (ended ? 'Продажи закрыты' : 'Откроется 27 ноября в 9:00 МСК') + '</span>';
+    } else {
+      /* кнопки открывают форму (имя и контакт для выдачи доступа), после неё оплата */
+      /* две кнопки на каждом тарифе: рубли (GetPlatinum) и зарубежные методы в евро (Stripe) */
+      box.innerHTML = '<button type="button" class="btn" data-pay="' + k + '" data-cur="rub">Оплатить рублями</button>' +
+        '<button type="button" class="btn btn-2" data-pay="' + k + '" data-cur="eur">Оплатить зарубежными методами</button>';
+    }
+  });
+}
+
+function tick() {
+  const now = Date.now(), st = state(now);
+  if (st !== shown) render(st);
+  if (st === "ended") return;
+  const left = fmt((st === "before" ? startMs : endMs) - now);
+  tiles((st === "before" ? startMs : endMs) - now);
+  $("[data-timer]").forEach(e => { if (e.textContent !== left) e.textContent = left; });
+  const short = left.slice(0, -3);   // под кнопкой без секунд: «2 дня 14:05»
+  $("[data-timer-short]").forEach(e => { if (e.textContent !== short) e.textContent = short; });
+  setTimeout(tick, 1000 - (now % 1000) + 20);
+}
+
+/* Неразрывные пробелы: короткое слово или число не остаются в конце строки. */
+(function typograf() {
+  const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+  const re = /(^|[\s«( ])([А-Яа-яЁё]{1,2}|\d+)[ \t\n]+(?=\S)/g;
+  let n;
+  while ((n = w.nextNode())) {
+    let t = n.nodeValue, was;
+    if (!/\S/.test(t)) continue;
+    do { was = t; t = t.replace(re, "$1$2 "); } while (t !== was);
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+})();
+
+/* ═══ Форма перед оплатой ═══
+   Пишет заявку в таблицу «Заявки | Виола Маро», лист «Заявки на продукт»
+   (форма «оплата» скрипта таблицы, тот же адрес, что у страниц оплаты сайта),
+   потом уводит на оплату. Не записалось за 1,5 с — на оплату всё равно:
+   продажу не блокируем. */
+const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycby3T-T1o2X9Y29957ZDDQs7r6vtltiKiyLkYT97cyin-roOagb3vUMBWWQoK0-P8Mzbsg/exec";
+const FORM_SECRET = "PxlGXL9bQSjc0dHcLoiCZJZWtNdfv9D8yY9SHBuJ";
+const DOC_VERSIONS = { doc_version_offer: "2026-11-24 bf", doc_version_annex: "2026-11-24 bf", doc_version_consent: "2026-08-10" };
+const TARIF = {
+  t1: { name: "Тариф 1 «Два марафона и „Неудобные“»", rub: "9 999 ₽", eur: "109 €" },
+  t2: { name: "Тариф 2 «Ключи к вашей реальности»", rub: "12 990 ₽", eur: "140 €" },
+  t3: { name: "Тариф 3 «Всё вместе»", rub: "17 990 ₽", eur: "195 €" }
+};
+
+/* метки рекламы: из ссылки, хранятся на время визита */
+const attribution = (function () {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src"];
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem("viola_attribution") || "{}"); } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  keys.forEach(k => { if (!saved[k] && q.get(k)) saved[k] = q.get(k); });
+  if (!saved.referrer && document.referrer) saved.referrer = document.referrer;
+  try { sessionStorage.setItem("viola_attribution", JSON.stringify(saved)); } catch (e) {}
+  return saved;
+})();
+
+/* одно поле: телефон или Телеграм. Буквы или @ — Телеграм, иначе телефон. */
+function parseContact(v) {
+  v = v.trim();
+  const tg = v.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i, "").replace(/^@/, "");
+  if (/^@/.test(v) || /t\.me\//i.test(v) || /[a-z_]/i.test(tg)) {
+    return /^[a-z0-9_]{4,32}$/i.test(tg) ? { telegram: "@" + tg } : null;
+  }
+  const digits = v.replace(/\D/g, "");
+  return digits.length >= 10 && digits.length <= 15 ? { phone: v } : null;
+}
+
+const dlg = document.getElementById("lead"), form = document.getElementById("lead-form");
+const errBox = document.getElementById("lead-err"), goBtn = document.getElementById("lead-go");
+let pick = null;
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pay]");
+  if (!b) return;
+  const remind = b.dataset.cur === "remind";
+  /* до открытия работает только «Напомнить», во время распродажи только оплата */
+  if (remind ? shown !== "before" : shown !== "sale") return;
+  pick = { k: b.dataset.pay, cur: b.dataset.cur };
+  const t = TARIF[pick.k];
+  document.getElementById("lead-h").textContent = remind ? "Напомнить об открытии" : "Оформление доступа";
+  document.getElementById("lead-sub").textContent = remind ? t.name : t.name + ", " + (pick.cur === "eur" ? t.eur + " картой из-за рубежа" : t.rub);
+  document.getElementById("chk-offer").hidden = remind;
+  /* в евро продавец Viola Maro FZ-LLC: её оферта и политика; в рублях и для «Напомнить» — документы ИП */
+  const euro = pick.cur === "eur";
+  document.querySelectorAll("#lead [data-docs]").forEach(el => el.hidden = (el.dataset.docs === "eur") !== euro);
+  document.getElementById("lead-hint").textContent = remind ? "Сюда напишем, когда откроется оплата" : "Сюда пришлём доступ к записям";
+  document.getElementById("lead-note").textContent = remind ? "Напишем на этот номер или в Телеграм." : "Сразу после оплаты вы получите ссылки на доступ к записям.";
+  document.getElementById("lead-ok").hidden = true; dlg.classList.remove("done");
+  errBox.hidden = true; goBtn.disabled = false; goBtn.textContent = remind ? "Напомнить мне" : "Перейти к оплате";
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  setTimeout(() => document.getElementById("lead-name").focus(), 50);
+});
+document.getElementById("lead-x").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+document.getElementById("lead-ok-x").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", e => { if (e.target === dlg && dlg.close) dlg.close(); });
+
+function fail(msg) { errBox.textContent = msg; errBox.hidden = false; }
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = form.elements["name"].value.trim();   // form.name — это имя самой формы
+  const contact = parseContact(form.contact.value);
+  if (!name) return fail("Напишите, пожалуйста, имя.");
+  if (!contact) return fail("Напишите номер телефона с кодом страны или ник в Телеграме, например @violamaro.");
+  const remind = pick.cur === "remind";
+  if (!remind && !form.accept_offer.checked) return fail("Без согласия с офертой оплата невозможна.");
+  if (!form.accept_pd.checked) return fail(remind ? "Без согласия на обработку данных мы не сможем написать вам." : "Без согласия на обработку данных мы не сможем прислать доступ.");
+  errBox.hidden = true;
+  const t = TARIF[pick.k], eur = pick.cur === "eur";
+  /* напоминание — форма «заявка» (оферта не нужна), тот же лист «Заявки на продукт» */
+  const payload = Object.assign({
+    secret: FORM_SECRET, form: remind ? "заявка" : "оплата", website: form.website.value,
+    name: name, phone: contact.phone || "", telegram: contact.telegram || "",
+    plan: "Чёрная пятница: " + t.name + (remind ? "" : ", " + (eur ? t.eur : t.rub)),
+    readiness: remind ? "Напомнить" : (eur ? "Чёрная пятница, оплата в евро" : "Чёрная пятница, оплата в рублях"),
+    accept_offer: !remind, accept_pd: true, accept_ads: false,
+    consent_ts: new Date().toISOString(), page: location.href + (window.top !== window ? " (в рамке на " + document.referrer + ")" : ""), ua: navigator.userAgent
+  }, eur ? { doc_version_offer: "2026-11-24 bf eur-oferta FZ-LLC", doc_version_annex: "2026-11-24 bf eur-usloviya", doc_version_consent: "2026-11-24 bf eur-privacy" } : DOC_VERSIONS);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "src", "referrer"].forEach(k => payload[k] = attribution[k] || "");
+
+  goBtn.disabled = true; goBtn.textContent = "Сохраняем…";
+  /* text/plain и redirect: manual, как у форм оплаты сайта: без OPTIONS,
+     и ответ 302 от Apps Script считается успехом */
+  const req = fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload), redirect: "manual", keepalive: true }).catch(() => "err");
+  /* страница показана внутри violamaro.com/bf (в рамке): оплату открываем во всём окне сразу,
+     пока действует нажатие, иначе браузер не даст рамке сменить адрес окна; заявка уходит с keepalive */
+  const payUrl = remind ? "" : PAY[pick.k][pick.cur];
+  if (payUrl && window.top !== window) {
+    try { window.top.location.href = payUrl; } catch (err) { window.open(payUrl, "_blank"); }
+    return;
+  }
+  Promise.race([req, new Promise(r => setTimeout(r, 1500))]).then(() => {
+    if (remind) { dlg.classList.add("done"); document.getElementById("lead-ok").hidden = false; return; }
+    const url = PAY[pick.k][pick.cur];
+    if (url) { location.href = url; return; }
+    /* ссылки на оплату ещё не вставлены */
+    goBtn.textContent = "Заявка записана";
+    fail("Заявка записана. Ссылка на оплату появится здесь совсем скоро.");
+  });
+});
+
+/* ═══ «Показать ещё отзывы» ═══ */
+
+/* ═══ «Подробнее о программе» ═══
+   Описание программы в окне поверх страницы, тексты в <template id="tpl-…">.
+   На другие сайты не уводим. */
+const PROGRAMS = {
+  klyuchi:   "Интенсив «Ключи к вашей реальности»",
+  zhertva:   "Аудиомарафон «Выход из позиции жертвы»",
+  manip:     "Аудиомарафон «Манипуляция & Абьюз: от распознавания до свободы»",
+  neudobnye: "Терапевтический онлайн-уикенд «Неудобные»"
+};
+const PAGES = { klyuchi: "keys/" };
+const DOC_TITLES = {
+  "oferta/": "Публичная оферта", "prilozhenie/": "Приложение № 1 к оферте",
+  "politika/": "Политика обработки персональных данных", "soglasie/": "Согласие на обработку персональных данных",
+  "rassylka/": "Согласие на рекламные сообщения", "soglashenie/": "Пользовательское соглашение",
+  "eur-oferta/": "Публичная оферта Viola Maro FZ-LLC", "eur-usloviya/": "Условия акции «Черная пятница»",
+  "eur-privacy/": "Политика конфиденциальности Viola Maro FZ-LLC"
+};
+const pdlg = document.getElementById("prog"), pbody = document.getElementById("prog-body");
+let pOpener = null, pScroll = 0;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-prog]");
+  if (!b) return;
+  const key = b.dataset.prog, tpl = document.getElementById("tpl-" + key);
+  if (!tpl) return;
+  /* у «Ключей» в окне — копия страницы Виолы (/bf/keys/), у остальных — текст из шаблона */
+  openWin(b, PROGRAMS[key], PAGES[key], tpl, !!PAGES[key]);
+});
+/* документы (оферты, политики) — тоже в окне, чтобы на violamaro.com/bf не уходить на другой адрес */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-doc]");
+  if (!a) return;
+  e.preventDefault();
+  openWin(a, DOC_TITLES[a.getAttribute("href")] || a.textContent.trim(), a.getAttribute("href"), null, false);
+});
+function openWin(opener, title, page, tpl, wide) {
+  pOpener = opener;
+  document.getElementById("prog-h").textContent = title;
+  pbody.classList.toggle("pg-body-frame", !!page);
+  pdlg.classList.toggle("pg-wide", wide);
+  if (page) {
+    const f = document.createElement("iframe");
+    f.src = page; f.title = title; f.className = "pg-frame";
+    pbody.replaceChildren(f);
+  } else {
+    pbody.replaceChildren(tpl.content.cloneNode(true));
+  }
+  pbody.scrollTop = 0;
+  /* страница под окном не прокручивается и остаётся на том же месте */
+  pScroll = window.scrollY;
+  document.body.style.top = -pScroll + "px";
+  document.documentElement.classList.add("locked");
+  if (pdlg.showModal) { if (!pdlg.open) pdlg.showModal(); } else pdlg.setAttribute("open", "");
+  pdlg.querySelector(".pg-x").focus();
+}
+function closeProg() { if (pdlg.open) { if (pdlg.close) pdlg.close(); else { pdlg.removeAttribute("open"); onProgClosed(); } } }
+function onProgClosed() {
+  document.documentElement.classList.remove("locked");
+  document.body.style.top = "";
+  window.scrollTo({ top: pScroll, behavior: "instant" });
+  if (pOpener) pOpener.focus({ preventScroll: true });
+}
+pdlg.addEventListener("close", onProgClosed);
+pdlg.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeProg));
+/* нажатие на затемнение вокруг окна */
+pdlg.addEventListener("click", e => {
+  if (e.target !== pdlg) return;
+  const r = pdlg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeProg();
+});
+
+tick();
+const revMore = document.getElementById("rev-more");
+if (revMore) revMore.addEventListener("click", () => {
+  document.querySelectorAll("#otzyvy [data-extra]").forEach(el => el.hidden = false);
+  revMore.hidden = true;
+});
+</script>
+</body>
+</html>

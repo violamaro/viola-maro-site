@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<!-- Тест всегда светлый, какая бы тема ни стояла в телефоне и в Телеграме. -->
+<meta name="color-scheme" content="only light">
+<!-- Карточка ссылки. Телеграм берёт og:title и og:description; без них
+     ссылка в канале и в пересылке выглядит голым адресом. Картинки нет —
+     превью текстовое, как у первого теста. -->
+<meta name="description" content="Какой вы эмпат и какая сфера жизни забирает у вас больше всего. 36 утверждений, 3–5 минут.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Виола Маро">
+<meta property="og:url" content="https://violamaro.ru/test2/">
+<meta property="og:title" content="Какой вы эмпат?">
+<meta property="og:description" content="Какой вы эмпат и какая сфера жизни забирает у вас больше всего. 36 утверждений, 3–5 минут.">
+<meta name="twitter:card" content="summary">
+<script>
+/* Страховка. Если основной скрипт не разберётся или упадёт на старом браузере,
+   человек увидит текст и объяснение, а не белый экран — и мы узнаем об этом.
+   Здесь намеренно только ES5: этот блок обязан работать даже там, где не работает остальное.
+
+   Стоит ВЫШЕ подключения Телеграма, и это важно: тег telegram-web-app.js грузится
+   фоном и держать разбор страницы не должен. Устройство то же, что в первом тесте
+   (miniapps/test/index.html), там же описано, почему так. */
+(function () {
+  var shown = false;
+  function fallback(msg) {
+    if (shown) return;
+    shown = true;
+    /* Причиной падения могло быть само сохранённое прохождение. Убираем сразу:
+       перезагрузка после этого лечит. */
+    try { localStorage.removeItem("viola2-state"); } catch (e) {}
+    var box = document.getElementById("screen") || document.body;
+    if (!box) return;
+    box.innerHTML =
+      '<div style="max-width:32rem;margin:1.5rem auto;padding:1.4rem;font:16px/1.55 system-ui,-apple-system,sans-serif;' +
+      'color:#241D28;background:#fff;border:1px solid #E0D6DD;border-radius:4px">' +
+      '<p style="margin:0 0 .9rem;font-size:1.2rem">Тест не открылся с первого раза</p>' +
+      '<p style="margin:0 0 .9rem;color:#5C5162">Так бывает: оборвалась связь или страница не догрузилась. ' +
+      'Нажмите «Открыть заново» — обычно этого хватает.</p>' +
+      '<p style="margin:0 0 .9rem"><button onclick="location.reload()" ' +
+      'style="font:inherit;padding:.7rem 1.1rem;color:#fff;background:#A2703C;border:0;border-radius:4px">' +
+      'Открыть заново</button></p>' +
+      /* Раньше здесь советовали обычный браузер. С 19.10 результат приходит
+         только в бот, и в браузере тест просит открыть себя в Телеграме. */
+      '<p style="margin:0 0 .9rem;color:#5C5162">Не помогло? Обновите Telegram и откройте тест из бота ещё раз.</p>' +
+      '<p style="margin:0;font-size:.8rem;color:#8B7F92">Если и тогда не открылось, пришлите нам эту строку: ' +
+      String(msg).replace(/</g, "&lt;").slice(0, 200) + '</p></div>';
+  }
+  window.__fallback = fallback;
+  window.addEventListener("error", function (e) {
+    fallback(e && e.message ? e.message : "неизвестная ошибка");
+  });
+  /* Скрипт у нас встроенный, ему нечего ждать. Пусто через семь секунд — значит не доехал. */
+  setTimeout(function () {
+    var s = document.getElementById("screen");
+    if (s && !s.firstChild) fallback("пустой экран");
+  }, 7000);
+
+  /* ——— когда стартовать ———
+     Тест ждёт Телеграм не дольше TG_WAIT: доехал раньше — стартуем сразу,
+     не доехал — стартуем без него, как в обычном браузере. */
+  var TG_WAIT = 3000;
+  var tgSettled = false, appStart = null, launched = false;
+
+  function launch() {
+    if (launched || !tgSettled || !appStart) return;
+    launched = true;
+    appStart();
+  }
+
+  /* Телеграм опоздал к запуску — подхватываем его на ходу. */
+  function lateInit() {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) return;
+    try {
+      tg.ready();
+      tg.expand();
+      if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+      if (window.__syncTheme) window.__syncTheme();
+    } catch (e) {}
+  }
+
+  window.__tgSettled = function () {
+    if (tgSettled) return;
+    tgSettled = true;
+    if (launched) lateInit(); else launch();
+  };
+  window.__appStart = function (fn) { appStart = fn; launch(); };
+  setTimeout(window.__tgSettled, TG_WAIT);
+})();
+</script>
+<script async src="https://telegram.org/js/telegram-web-app.js"
+        onload="window.__tgSettled && window.__tgSettled()"
+        onerror="window.__tgSettled && window.__tgSettled()"></script>
+<title>Какой вы эмпат?</title>
+<style>
+  /* Вид теста 2.0, третья редакция: язык Телеграма вместо «журнального».
+     Что это значит на деле:
+     — один шрифт, системный гротеск; заголовки берут весом и размером,
+       антиквы и курсива нет;
+     — слова Виолы стоят сообщениями: аватарка, имя, пузырь — как в чате;
+     — медитация и эфир выглядят постами канала: аудио с дорожкой, видео
+       с обложкой; на кнопке «играть» замок, потому что материал закрыт;
+     — тип человека — цветной блок, а не строка текста;
+     — скругления разные по роли: блок 24, пузырь и карточка 18, кнопка
+       и поле 14, метки и деления шкал круглые;
+     — линеек, полосок над заголовками и черты слева у цитат нет.
+     Цвета яркие, с афиши «Путь эмпата». У цвета есть смысл: красным отмечено
+     то, что тест сказал про человека, и главное действие; синим — его сфера,
+     неделя программы под неё и всё, что говорит Виола. Градиенты стоят там,
+     где цвета много: небо в блоке типа, красная кнопка, закат на шкалах.
+     Текст 18 px, мельче 15,5 px нет. Внешних запросов нет: картинки вшиты.
+     Тема одна, светлая: ни системная тёмная, ни ночная в Телеграме её не меняют. */
+  :root {
+    /* Цвета взяты с афиши «Путь эмпата»: синее небо, красное платье и цветы,
+       сливочная бумага билета, золото надписи, закатное тепло. */
+    --ground: #FBF6EC;         /* сливочная бумага */
+    --surface: #FFFFFF;
+    --surface-2: #F4ECDD;
+    --ink: #18213A;            /* чернильно-синий */
+    --ink-soft: #465068;
+    --ink-mute: #5F687E;
+    --line: #EBDFCA;
+    --line-strong: #D2C3A8;
+    --accent: #D22B2B;         /* красный: значки, отметки */
+    --accent-text: #B01E22;    /* тот же красный для текста */
+    --accent-soft: #FDEBD3;    /* персиковая подложка */
+    --gold: #F0B13F;           /* золото надписи: начало тёплых градиентов */
+    /* Главная кнопка: красный градиент. Белый текст на светлом его краю 4,8:1. */
+    --cta: linear-gradient(135deg, #DA352C 0%, #B3161F 100%);
+    --cta-ink: #FFFFFF;
+    --cta-glow: rgba(190, 30, 35, .55);
+    --warn: #B01E22;
+    --deep: #1F4C97;           /* синий: сфера человека, его неделя, номера шагов, имя Виолы */
+    --deep-soft: #E3EDFA;
+    /* Небо: блок с названием типа и блок второй кнопки. Белый текст на самом
+       светлом краю 5,3:1. */
+    --sky: linear-gradient(150deg, #143A85 0%, #1F56A6 55%, #2A6DB8 100%);
+    --hero-ink: #FFFFFF;
+    --shadow: 0 1px 2px rgba(24, 33, 58, .05), 0 10px 26px -16px rgba(24, 33, 58, .28);
+    /* Тёмной темы нет намеренно: тест светлый всегда. Эта строка не даёт
+       браузеру самому перекрасить поля и полосы прокрутки в тёмные. */
+    color-scheme: only light;
+  }
+
+
+  /* Программа, тарифы и блок перед заявкой — в виде сайта violamaro.ru:
+     антиква Prata в заголовках, белые карточки, красная плашка цены.
+     Шрифт берём с сайта; не загрузится — встанет Georgia. */
+  @font-face { font-family: "Prata"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(https://violamaro.ru/assets/fonts/Prata-cyrillic.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Prata"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(https://violamaro.ru/assets/fonts/Prata-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+  .s-sec { --s-red: #C4142C; --s-ink: #1C1A1D; --s-line: #E6E1DA; }
+  .s-h2 { font-family: "Prata", Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1.75rem; line-height: 1.15; letter-spacing: .01em; text-transform: uppercase; color: var(--s-ink); text-wrap: balance; }
+  .s-h2::first-line { color: var(--s-red); }
+  /* Сайт рамкой во всю ширину экрана, без своей прокрутки. */
+  .site-wrap { padding-left: 0; padding-right: 0; }
+  .site-frame { display: block; width: 100vw; max-width: 100vw; height: 1600px; margin-left: calc(50% - 50vw); border: 0; background: #EAE7E2; }
+  .s-points { margin: 0 0 .6rem; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .s-points li { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1rem 1.05rem; border-radius: 20px 20px 20px 6px; background: #FFFFFF; box-shadow: 0 0 0 1px var(--s-line), 0 22px 40px -28px rgba(28,26,29,.3); }
+  .s-points b { font-size: 1.05rem; line-height: 1.3; color: var(--s-ink); }
+  .s-points span { color: #5A5559; line-height: 1.5; }
+
+  * { box-sizing: border-box; }
+  /* Основной кегль 18 px задан на корне, в процентах: все размеры в rem
+     считаются от него, а человек, увеличивший шрифт в настройках, получит
+     увеличенный и здесь. */
+  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: .8rem .9rem calc(3.5rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 100vh;
+  }
+
+  /* — шапка: кто говорит и сколько пройдено — */
+  .top { display: flex; flex-direction: column; gap: .65rem; }
+  .brand { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .brand-who { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .92rem; }
+  #counter { font-size: .9rem; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+
+  /* Полоса прогресса. Нужна, пока идут утверждения; дальше её нет. */
+  .bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--gold), #E0522F 60%, var(--accent)); transition: width .25s ease; }
+  .top.quiet .bar { display: none; }
+
+  .ava { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface-2); }
+
+  /* — заголовки и текст — */
+  h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+  h1 { font-size: 1.9rem; line-height: 1.12; font-weight: 800; letter-spacing: -.025em; }
+  h2 { font-size: 1.5rem; line-height: 1.2; }
+  h3 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -.005em; }
+  h2 .gold { color: var(--accent-text); }
+
+  p { margin: 0; }
+  a { color: var(--accent-text); }
+
+  .eyebrow { font-size: .9rem; font-weight: 600; line-height: 1.35; color: var(--ink-mute); }
+  .head { display: flex; flex-direction: column; gap: .5rem; }
+
+  .lead { font-size: 1.1rem; line-height: 1.45; }
+  .soft { color: var(--ink-soft); }
+  .fine { color: var(--ink-mute); font-size: .86rem; line-height: 1.5; }
+  .center { text-align: center; }
+  .nw { white-space: nowrap; }
+  .hl { font-weight: 700; }
+  .copy { display: flex; flex-direction: column; gap: .9rem; }
+  .fine-print { display: flex; flex-direction: column; gap: .5rem; }
+  .fine-print p { color: var(--ink-mute); font-size: .86rem; line-height: 1.5; }
+
+  /* Вывод: крупно и жирно, без цвета. */
+  .punch, .pull { font-size: 1.3rem; line-height: 1.3; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+  .pull span { display: block; }
+
+  /* — слова Виолы: сообщение в чате — */
+  .msg { display: grid; grid-template-columns: 2rem 1fr; column-gap: .5rem; align-items: end; }
+  .bubble {
+    background: var(--surface);
+    border-radius: 18px 18px 18px 6px;
+    padding: .7rem .95rem .8rem;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .who { font-size: .86rem; font-weight: 700; color: var(--deep); margin-bottom: .15rem; }
+  /* На карточке пузырь темнее фона карточки, иначе он с ней сливается. */
+  .card .bubble { background: var(--surface-2); box-shadow: none; }
+
+  /* Список с галочкой. */
+  .checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .8rem; }
+  .checks li { position: relative; padding-left: 2.1rem; line-height: 1.4; }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: .08em;
+    width: 1.4rem; height: 1.4rem; border-radius: 50%;
+    background: var(--accent-soft);
+  }
+  .checks li::after {
+    content: ""; position: absolute; left: .5rem; top: .36em;
+    width: .32rem; height: .62rem;
+    border: solid var(--accent-text); border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+  .checks b { font-weight: 700; }
+
+  /* — карточка: один экран, один вопрос — */
+  .card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 1.45rem 1.15rem 1.3rem;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+
+  .q-text { font-size: 1.4rem; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+
+  .answers { display: flex; flex-direction: column; gap: .55rem; }
+
+  button.ans {
+    appearance: none;
+    text-align: left;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: .9rem 1rem;
+    min-height: 3.3rem;
+    cursor: pointer;
+    transition: border-color .15s ease, transform .08s ease;
+  }
+  button.ans:hover { border-color: var(--deep); }
+  button.ans:active { transform: scale(.985); }
+  /* Второй вариант ответа рядом с главной кнопкой: тот же размер, без цвета. */
+  /* Шаг про Дарью: две кнопки одного размера и одной формы. Главная красная,
+     вторая спокойная, без рамки при наведении: на телефоне она залипала
+     синей обводкой. Высота общая и рассчитана на две строки текста. */
+  .pair { display: flex; flex-direction: column; gap: .6rem; }
+  .pair .go {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 4.1rem; padding: .7rem 1rem;
+    font-size: 1.02rem; text-wrap: balance;
+  }
+  .go.quiet { background: var(--surface-2); color: var(--ink); box-shadow: none; }
+  .go.quiet:hover { filter: none; background: #EDE2CE; }
+
+  /* Главная кнопка. */
+  .go {
+    appearance: none;
+    display: block; width: 100%;
+    font: inherit; font-weight: 700; font-size: 1.06rem; line-height: 1.25;
+    text-align: center; text-decoration: none;
+    color: var(--cta-ink);
+    background: var(--cta);
+    border: 0;
+    border-radius: 14px;
+    padding: 1.05rem 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 12px 22px -14px var(--cta-glow);
+    transition: transform .1s ease, filter .2s ease;
+  }
+  /* — плавающая кнопка анкеты на экране результата —
+     Своя вёрстка, а не кнопка Телеграма: тест работает и по обычной ссылке.
+     Закреплена у нижнего края и стоит по ширине основной кнопки. Под ней
+     подложка в цвет фона, сходящая кверху на нет: текст страницы под кнопкой
+     не рябит. Сама подложка нажатий не перехватывает, только кнопка.
+     Нижний отступ учитывает полоску «домой» и в браузере, и в Телеграме. */
+  .fab {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 1.5rem 1.1rem calc(.7rem + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)));
+    background: linear-gradient(to top, var(--ground) 0, var(--ground) 58%, rgba(251, 246, 236, 0) 100%);
+    pointer-events: none;
+    opacity: 0; transform: translateY(.9rem); visibility: hidden;
+    transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+  }
+  .fab.on { opacity: 1; transform: none; visibility: visible; transition: opacity .28s ease, transform .28s ease, visibility 0s; }
+  .fab .go {
+    max-width: 31.8rem; margin: 0 auto; pointer-events: auto;
+    font-size: 1rem; padding: .95rem .9rem;
+    box-shadow: 0 14px 24px -12px var(--cta-glow), 0 2px 6px rgba(24, 33, 58, .14);
+  }
+  /* Надпись «Предзапись на Прикладную эмпатию 2.0» на телефоне встаёт
+     в две строки: «Предзапись» и название практикума. На самых узких
+     экранах кегль чуть меньше, чтобы название осталось в одной строке. */
+  @media (max-width: 340px) { .fab .go { font-size: .92rem; padding-left: .5rem; padding-right: .5rem; } }
+  /* Пока плавающая кнопка в работе, у страницы снизу больше воздуха:
+     в самом конце кнопка не закрывает последний текст. */
+  .wrap.has-fab { padding-bottom: calc(7.3rem + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px))); }
+  /* Кнопка «Начать» на первом экране (правка 19.10): видна сразу, без
+     прокрутки, на любом телефоне. Прилипает к нижнему краю, пока под ней
+     ещё есть текст, и встаёт на своё место, когда человек долистал.
+     Подложка в цвет карточки, сходящая кверху на нет. */
+  .start-dock {
+    position: sticky; bottom: 0; z-index: 5;
+    margin: -.6rem -1.15rem 0;
+    padding: 1.4rem 1.15rem calc(.8rem + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)));
+    background: linear-gradient(to top, var(--surface) 0, var(--surface) 62%, rgba(255, 255, 255, 0) 100%);
+  }
+  .go:hover { filter: brightness(1.06); }
+  .go:active { transform: scale(.985); }
+  .go:disabled { opacity: .6; cursor: default; }
+
+  .ghost {
+    appearance: none; font: inherit; font-size: .95rem;
+    background: none; border: none; color: var(--ink-mute);
+    cursor: pointer; padding: .5rem 0; text-align: left;
+    align-self: flex-start;
+  }
+  .ghost:hover { color: var(--ink); }
+
+  .foot { display: flex; flex-direction: column; gap: .7rem; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* — анкета — */
+  .fields { display: flex; flex-direction: column; gap: 1.3rem; }
+  .fields label, .field-l {
+    display: flex; flex-direction: column; gap: .45rem;
+    font-weight: 700; line-height: 1.35;
+  }
+  .field-hint { font-weight: 400; font-size: .9rem; color: var(--ink-mute); line-height: 1.45; }
+  /* Слова человека из теста под подсказкой: чуть темнее самой подсказки. */
+  .field-note { color: var(--ink); overflow-wrap: anywhere; }
+  /* Вопрос и так набран жирным, поэтому выделенное слово берёт цветом. */
+  .field-l b, .fields label b { color: var(--warn); }
+  .fields input, .fields textarea {
+    font: inherit; font-weight: 400; color: var(--ink);
+    background: var(--surface-2);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: .85rem .95rem;
+    width: 100%;
+  }
+  .fields textarea { resize: vertical; min-height: 5.6rem; line-height: 1.5; }
+  .fields input:focus, .fields textarea:focus { border-color: var(--deep); outline: none; }
+  .fields .err { border-color: var(--warn); }
+
+  /* Шкала готовности 1–10: две строки по пять, чтобы в кнопку попадал палец.
+     Плитки теплеют от золота к красному, как деления шкал в результате.
+     Выбранная залита своим цветом и приподнята, плитки до неё залиты
+     посветлее: шкала читается как наполненная до выбранной цифры.
+     Цвета каждой плитки приходят из SCALE10 через --c, --m, --t, --k. */
+  .scale10 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; padding: .25rem 0; }
+  .scale10.err { outline: 2px solid var(--warn); outline-offset: 4px; border-radius: 14px; }
+  /* Пропущенный вопрос с вариантами отмечается так же, как пропущенная шкала. */
+  .chips.err { outline: 2px solid var(--warn); outline-offset: 4px; border-radius: 14px; }
+  .scale10 .chip {
+    min-height: 3.3rem; padding: .6rem .2rem;
+    font-size: 1.15rem; font-weight: 700; line-height: 1;
+    background: var(--t); border: 0; border-radius: 14px;
+    box-shadow: inset 0 -3px 0 var(--m);
+    transition: background-color .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease;
+  }
+  .scale10 .chip.pre { background: var(--m); box-shadow: inset 0 -3px 0 var(--c); }
+  .scale10 .chip.on {
+    background: var(--c); color: var(--k);
+    box-shadow: 0 10px 16px -10px var(--c), 0 0 0 3px var(--surface), 0 0 0 5px var(--c);
+    transform: translateY(-2px);
+  }
+  /* Подписи краёв шкалы: слева про единицу, справа про десятку. */
+  .scale-ends {
+    display: flex; justify-content: space-between; gap: 1rem;
+    font-weight: 400; font-size: .86rem; line-height: 1.35; color: var(--ink-mute);
+  }
+  .scale-ends span { flex: 0 1 auto; }
+  .scale-ends span:last-child { text-align: right; }
+  .chips { display: flex; flex-direction: column; gap: .5rem; }
+  .chip {
+    appearance: none; font: inherit; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink); background: var(--surface-2);
+    border: 2px solid transparent; border-radius: 14px;
+    padding: .8rem .4rem; min-height: 3rem; cursor: pointer; text-align: center;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .chips .chip { text-align: left; padding: .8rem .95rem; font-weight: 400; }
+  /* Тариф в анкете: название, цена крупно, одна строка отличия. */
+  .chips .chip.tarif { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1.05rem 1.05rem; }
+  /* Название тарифа своим цветом не выделяем: красным в вопросах отмечено
+     одно слово, а на выбранном синем варианте красный не читается. */
+  .chips .chip.tarif b { font-size: 1.05rem; font-weight: 700; color: inherit; }
+  .tarif-price { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .tarif-price i { font-style: normal; font-size: .9rem; font-weight: 500; letter-spacing: 0; margin-left: .55rem; opacity: .85; }
+  .tarif-text { font-size: .92rem; line-height: 1.4; opacity: .92; }
+  /* Что даёт предзапись, над тарифами: персиковая плашка, как метки. */
+  .perks-box { background: var(--accent-soft); border-radius: 18px; padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; gap: .8rem; }
+  .perks-box p { font-weight: 700; line-height: 1.35; }
+  .perks-box .checks { gap: .6rem; }
+  .perks-box .checks li::before { background: #FFFFFF; }
+  .perks-box .perk-sub { display: block; margin-top: .2rem; font-size: .88rem; font-weight: 400; line-height: 1.45; color: var(--ink-soft); }
+  .chip:hover { border-color: var(--deep); }
+  .chip.on { background: var(--deep); color: #FFFFFF; border-color: var(--deep); }
+
+  .consents { display: flex; flex-direction: column; gap: .8rem; }
+  .cb {
+    display: grid; grid-template-columns: 24px 1fr; gap: .6rem; align-items: start;
+    font-size: .92rem; line-height: 1.5; color: var(--ink-soft); cursor: pointer;
+  }
+  .cb input { width: 22px; height: 22px; margin: .1rem 0 0; accent-color: var(--deep); }
+  .cb.err span { color: var(--warn); }
+  .cb.err input { outline: 2px solid var(--warn); outline-offset: 2px; }
+  .fine.err { color: var(--warn); font-weight: 700; font-size: .92rem; }
+
+  /* — результат: сплошная страница, блоки отбиты воздухом — */
+  .page { display: flex; flex-direction: column; }
+  .sec { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.9rem .2rem; }
+  .sec:first-child { padding-top: .2rem; }
+  .group { display: flex; flex-direction: column; gap: .7rem; }
+
+  /* Тип человека — небо с афиши: синий градиент и круги радара поверх.
+     Это главное цветовое пятно страницы. Тот же блок открывает тест
+     на первом экране. Красной луны в углу нет (правка 03.10): красное
+     здесь одно — плашка «Ваш тип». */
+  .hero {
+    position: relative; overflow: hidden;
+    margin: 0 -.2rem;
+    background:
+      repeating-radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .09) 0 1.5px, rgba(255, 255, 255, 0) 1.5px 30px),
+      var(--sky);
+    color: var(--hero-ink);
+    border-radius: 24px;
+    padding: 1.3rem 1.25rem 1.5rem;
+    display: flex; flex-direction: column; gap: .9rem;
+  }
+  .hero .tag { background: var(--cta); color: var(--cta-ink); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5); }
+  .hero .lead { color: rgba(255, 255, 255, .94); }
+  .card > .hero { margin: -.35rem -.2rem 0; }
+  /* На 320 px «Сочувствующий» обязан помещаться в строку. */
+  .type-name { font-size: clamp(1.75rem, 10.4vw, 2.6rem); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+
+  /* Метка над важным. */
+  .tag {
+    display: inline-block; align-self: flex-start;
+    background: var(--accent-soft); color: var(--accent-text);
+    font-size: .86rem; font-weight: 700; line-height: 1.35;
+    padding: .3rem .7rem; border-radius: 999px;
+  }
+  /* Длинная метка уходит в две строки, поэтому скругление у неё меньше. */
+  .tag.deep { background: var(--deep); color: #FFFFFF; border-radius: 10px; }
+
+  /* Ответ на вопрос заголовка: название сферы. */
+  .answer { font-size: 1.7rem; line-height: 1.12; font-weight: 800; letter-spacing: -.025em; color: var(--deep); text-wrap: balance; }
+
+  /* Сфера человека: небесная подложка. Та же — у его недели в программе. */
+  .spot {
+    background: linear-gradient(160deg, #EAF2FC 0%, #D9E7F9 100%);
+    border-radius: 20px;
+    padding: 1.15rem 1.15rem 1.2rem;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+
+  /* Тёплая плашка: даты потока, слова техники. */
+  /* «Вы сами отметили в тесте»: ответы человека лежат белой карточкой,
+     как выписка из его же теста. */
+  .mine { background: var(--surface); border-radius: 18px; padding: 1.1rem 1.15rem 1.2rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .9rem; }
+  .mine-h { font-weight: 700; color: var(--accent-text); }
+  .panel { background: linear-gradient(160deg, #FFF3DE 0%, #FCDDC0 100%); border-radius: 18px; padding: 1.1rem 1.15rem; }
+  .panel b { font-weight: 700; }
+  .mantra { display: flex; flex-direction: column; gap: 1rem; line-height: 1.45; }
+  .mantra b { display: block; font-weight: 800; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; margin-bottom: .25rem; color: var(--accent-text); }
+
+  /* — что видно по ответам: пять делений и слово — */
+  .gauges { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gauge-name { font-size: 1.04rem; line-height: 1.3; font-weight: 600; }
+  /* Слово стоит в колонке одной ширины: деления у всех строк кончаются
+     на одной вертикали, какой бы длины слово ни было. */
+  .gauge-row { display: grid; grid-template-columns: 1fr 7.3rem; column-gap: .7rem; align-items: center; margin-top: .45rem; }
+  .gauge-word { font-weight: 700; color: var(--accent-text); white-space: nowrap; text-align: right; }
+  .gauge-ticks { display: flex; gap: 5px; }
+  .gauge-ticks i {
+    flex: 1; height: 10px; border-radius: 999px;
+    background: var(--line-strong);
+    transition: background-color .3s ease;
+  }
+  .gauge-ticks i.on { background: var(--accent); }
+  .gauge-ticks i.on:nth-child(1) { background: #F0B13F; }
+  .gauge-ticks i.on:nth-child(2) { background: #EC9039; }
+  .gauge-ticks i.on:nth-child(3) { background: #E66B33; }
+  .gauge-ticks i.on:nth-child(4) { background: #DD472F; }
+  .gauge-ticks i.on:nth-child(5) { background: #D22B2B; }
+
+  /* — суперспособности: три строки с галочкой — */
+  .powers { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .powers li {
+    position: relative;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: .95rem 1rem .95rem 3.1rem;
+    font-weight: 600; line-height: 1.35;
+    box-shadow: var(--shadow);
+  }
+  .powers li::before {
+    content: ""; position: absolute; left: .95rem; top: .95rem;
+    width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent);
+  }
+  .powers li::after {
+    content: ""; position: absolute; left: 1.48rem; top: 1.25rem;
+    width: .34rem; height: .66rem;
+    border: solid var(--surface); border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+
+  /* — шаги техники — */
+  .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+  .steps > li { display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .75rem; row-gap: .8rem; align-items: start; }
+  .step-n {
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--deep); color: #FFFFFF;
+    font-weight: 800; font-size: 1.1rem; line-height: 1;
+  }
+  .step-head { display: flex; flex-direction: column; gap: .25rem; min-width: 0; padding-top: .28rem; }
+  .step-head h3 { font-size: 1.15rem; }
+  .step-wide { grid-column: 1 / -1; }
+
+  /* — медитация и эфир: посты канала, как в Телеграме —
+     Аудио с дорожкой и видео с обложкой. Материал закрыт, поэтому
+     на кнопке «играть» стоит замок, а нажатие по посту ведёт в анкету. */
+  .posts { display: flex; flex-direction: column; gap: .7rem; }
+  /* Три пары «вопрос → карточка». Вопрос человека стоит справа синим
+     сообщением, как свои сообщения в Телеграме; карточка под ним — ответ
+     Виолы. Вопрос набран крупнее текста карточки. */
+  .lines span { display: block; }
+  .qas { display: flex; flex-direction: column; gap: 1.5rem; }
+  .qa { display: flex; flex-direction: column; gap: .6rem; }
+  .ask {
+    align-self: flex-end; max-width: 100%;
+    background: var(--sky); color: #FFFFFF;
+    font-size: 1.2rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em;
+    padding: .7rem 1rem .75rem;
+    border-radius: 18px 18px 6px 18px;
+    box-shadow: 0 10px 18px -12px rgba(31, 76, 151, .8);
+  }
+  .post {
+    appearance: none; display: block; width: 100%;
+    font: inherit; color: inherit; text-align: left;
+    background: var(--surface);
+    border: 0; border-radius: 18px;
+    padding: 0; overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .1s ease;
+  }
+  .post:active { transform: scale(.99); }
+  .post-body { display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem 1rem; }
+  .post-title { font-weight: 700; line-height: 1.3; }
+  .post-cap { color: var(--ink-soft); font-size: .97rem; line-height: 1.5; }
+
+  /* Круглая кнопка «играть» с замком на краю. Синяя, как в Телеграме:
+     красной на экране остаётся одна кнопка — анкета. */
+  .play {
+    position: relative; flex: none;
+    width: 3.1rem; height: 3.1rem; border-radius: 50%;
+    background: var(--sky); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 16px -8px rgba(31, 76, 151, .7);
+  }
+  .play > svg { width: 1.2rem; height: 1.2rem; margin-left: .15rem; }
+  .play-lock {
+    position: absolute; right: -.3rem; bottom: -.3rem;
+    width: 1.45rem; height: 1.45rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface); color: var(--accent-text);
+    box-shadow: 0 0 0 1px var(--line), 0 2px 5px rgba(24, 33, 58, .2);
+  }
+  .play-lock svg { width: .8rem; height: .8rem; }
+
+  /* Аудио: кнопка, название, чьё оно, дорожка и длительность. */
+  .audio { display: grid; grid-template-columns: 3.1rem 1fr; column-gap: .9rem; align-items: start; padding: 1rem 1rem .1rem; }
+  .audio-main { display: flex; flex-direction: column; gap: .12rem; min-width: 0; }
+  .audio-title { font-weight: 700; line-height: 1.25; }
+  .audio-by { font-size: .9rem; font-weight: 600; color: var(--deep); line-height: 1.3; }
+  .audio-row { display: flex; align-items: center; gap: .6rem; margin-top: .35rem; }
+  .wave { display: flex; align-items: center; gap: 2px; height: 1.5rem; flex: 1; min-width: 0; overflow: hidden; }
+  .wave i { flex: none; width: 3px; border-radius: 2px; background: var(--deep); opacity: .45; }
+  .audio-time { flex: none; font-size: .86rem; font-weight: 600; color: var(--ink-mute); white-space: nowrap; }
+
+  /* Видео: обложка 16:9, кнопка и пометка «запись» по нижним углам. */
+  .video { position: relative; display: block; aspect-ratio: 16 / 9; background: #143A85; }
+  .video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Кнопка в углу, а не по центру: по центру она закрывала бы лицо в кадре. */
+  .video .play {
+    position: absolute; left: .7rem; bottom: .7rem;
+    width: 2.9rem; height: 2.9rem;
+    background: rgba(16, 24, 48, .74); box-shadow: none;
+  }
+  .video .play > svg { width: 1.05rem; height: 1.05rem; }
+  .video-time {
+    position: absolute; right: .6rem; bottom: .7rem;
+    background: rgba(16, 24, 48, .74); color: #FFFFFF;
+    font-size: .86rem; font-weight: 600; line-height: 1.3;
+    padding: .18rem .6rem; border-radius: 999px;
+  }
+  /* Третья карточка, про цену: тот же пост, вместо плеера знак процента
+     на золотом круге, замок на краю. Знак ровный и симметричный: ценник
+     под углом в маленьком круге смотрелся криво. */
+  .perk { display: grid; grid-template-columns: 3.1rem 1fr; column-gap: .9rem; align-items: start; padding: 1rem; }
+  .perk-main { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+  .perk-title { font-weight: 700; line-height: 1.25; }
+  .play.gold {
+    background: linear-gradient(135deg, #F7CB62 0%, #EFA533 100%); color: #143A85;
+    box-shadow: 0 8px 16px -8px rgba(214, 140, 30, .85);
+  }
+  .play.gold > svg { width: 1.4rem; height: 1.4rem; margin-left: 0; }
+
+  /* Метка над кнопкой стоит по центру, как и сама кнопка. На обычном телефоне
+     она в строку не помещается, поэтому переносится после слова «Предзапись»
+     и остаётся плашкой по ширине текста. На широком экране перенос выключен. */
+  .foot > .tag { align-self: center; text-align: center; }
+  .foot > .tag br { display: none; }
+  @media (max-width: 410px) {
+    .foot > .tag { border-radius: 14px; padding: .4rem .9rem; }
+    .foot > .tag br { display: inline; }
+  }
+
+  /* — программа по неделям — */
+  .weeks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+  .weeks li {
+    display: grid; grid-template-columns: 2rem 1fr; column-gap: .75rem; align-items: start;
+    padding: .7rem .2rem;
+  }
+  .week-n {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface-2); color: var(--ink-soft);
+    font-weight: 700; font-size: .95rem; line-height: 1;
+  }
+  .week-t { font-weight: 700; line-height: 1.3; padding-top: .2rem; }
+  .week-q { margin-top: .2rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
+  /* Недели идут в порядке программы. Неделя под сферу человека выделена
+     на своём месте — той же сиреневой подложкой, что и сама сфера. */
+  .weeks li.mine { background: linear-gradient(160deg, #EAF2FC 0%, #D9E7F9 100%); border-radius: 20px; padding: 1rem 1rem 1.1rem; margin: .3rem -.2rem; }
+  .weeks li.mine .week-n { background: var(--deep); color: #FFFFFF; }
+  .weeks li.mine .week-q { color: var(--ink); }
+  .weeks li .tag { grid-column: 1 / -1; justify-self: start; margin-bottom: .75rem; }
+
+  /* Вторая кнопка анкеты, после программы: блок неба, как у названия типа. */
+  .offer-card {
+    background: var(--sky);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 1.4rem 1.2rem 1.3rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .offer-card .fine { color: rgba(255, 255, 255, .9); }
+  .offer-card h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.015em; }
+  /* Итог: три пункта на тёмных плитках, значок на золотом круге. Плитка
+     темнее неба, поэтому белый текст на ней читается лучше, чем на фоне. */
+  .total { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .total li {
+    display: grid; grid-template-columns: 2.6rem 1fr; column-gap: .85rem; align-items: center;
+    background: rgba(9, 26, 68, .34); border-radius: 16px; padding: .8rem .9rem;
+  }
+  .total-ic {
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #F7CB62 0%, #EFA533 100%); color: #143A85;
+  }
+  .total-ic svg { width: 1.3rem; height: 1.3rem; }
+  .total-main { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+  .total-main b { font-weight: 700; line-height: 1.25; }
+  .total-main span { font-size: .92rem; line-height: 1.35; color: rgba(255, 255, 255, .88); }
+
+  .reviews { display: flex; flex-direction: column; gap: .7rem; }
+  .review { background: var(--surface); border-radius: 18px; padding: 1.05rem 1.1rem; box-shadow: var(--shadow); }
+  .review small { display: block; margin-top: .45rem; color: var(--ink-mute); font-size: .86rem; }
+
+  /* Вопросы: список в одной карточке, как настройки в телефоне. */
+  .faq { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .faq details { padding: .95rem 1rem; border-top: 1px solid var(--line); }
+  .faq details:first-child { border-top: 0; }
+  .faq summary {
+    cursor: pointer; list-style: none; position: relative; padding-right: 1.8rem;
+    font-weight: 600; line-height: 1.35;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; position: absolute; right: .3rem; top: .32em;
+    width: .5rem; height: .5rem;
+    border: solid var(--ink-mute); border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); top: .55em; }
+  .faq details p { margin-top: .6rem; color: var(--ink-soft); }
+
+  .tail { display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem .2rem 0; }
+
+  /* — приглашение под результатом (правка 16.10) —
+     Белая карточка: фото Виолы кругом рядом с заголовком, короткие абзацы,
+     одна большая кнопка. Сфера человека синим, как в результате. */
+  .invite {
+    background: var(--surface); border-radius: 24px; box-shadow: var(--shadow);
+    padding: 1.35rem 1.2rem 1.4rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    font-size: 1.04rem; line-height: 1.5;
+  }
+  .invite-head { display: flex; align-items: center; gap: 1rem; }
+  .invite-head h2 { font-size: 1.75rem; line-height: 1.15; }
+  .invite-foto {
+    width: 84px; height: 84px; flex: none; border-radius: 50%; object-fit: cover;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent-soft);
+  }
+  .invite-sf { color: var(--deep); }
+  /* «Приглашаю вас на мой практикум…» — заголовком, красным, как название
+     практикума на сайте. Текст под ним прижат ближе. */
+  .invite-offer { margin-top: .5rem; font-size: 1.45rem; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; color: var(--accent-text); }
+  .invite-offer + p { margin-top: -.4rem; }
+  .invite-get { margin-top: .3rem; font-size: 1.2rem; line-height: 1.25; }
+  /* Старт и «последний поток» — тёплой плашкой, красным и жирно. */
+  .invite-start {
+    margin-top: .3rem; padding: .9rem 1rem; border-radius: 16px;
+    background: var(--accent-soft); color: var(--accent-text);
+    font-weight: 800; font-size: 1.1rem; line-height: 1.35;
+  }
+
+  /* Заявка уже оставлена: голубая плашка с двумя кнопками — отличается
+     от тёплой плашки со стартом, которая стоит прямо над ней. */
+  .sent-box {
+    margin-top: .3rem; padding: 1.1rem 1.05rem 1.15rem; border-radius: 18px;
+    background: var(--deep-soft);
+    display: flex; flex-direction: column; gap: .8rem;
+  }
+  .sent-box h3 { font-size: 1.3rem; line-height: 1.2; color: var(--deep); }
+  .sent-box .go { font-size: 1.04rem; padding: 1.05rem .5rem; text-wrap: balance; }
+  .sent-box .go.quiet { background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
+
+  /* — экран программы (правка 16.10) — */
+  .back-res { font-size: 1.05rem; font-weight: 600; color: var(--deep); padding: .3rem 0 .6rem; min-height: 2.75rem; }
+  .tail .ghost { font-size: 1.02rem; min-height: 2.75rem; }
+  .prog .site-wrap { padding-top: 0; padding-bottom: 0; }
+  .fab .go { font-size: 1.12rem; padding: 1.1rem .9rem; }
+  .posle { margin: 0; background: var(--accent-soft); border-radius: 18px; padding: 1rem 1.1rem; line-height: 1.5; }
+  .prog .go { font-size: 1.12rem; padding: 1.15rem 1rem; }
+
+  .fade { animation: fade .18s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fade { animation: none; }
+    .bar i, .gauge-ticks i, .go, .post, .faq summary::after { transition: none; }
+    .fab, .fab.on { transition: none; transform: none; }
+    .scale10 .chip, .scale10 .chip.on { transition: none; transform: none; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <div class="brand">
+      <span class="brand-who"><img class="ava" id="brand-ava" alt="" width="36" height="36"><span>Виола Маро</span></span>
+      <span id="counter"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
+  </header>
+  <main id="screen"></main>
+</div>
+
+
+<script>
+"use strict";
+
+/* Тест 2.0: «Какой вы эмпат и какая сфера забирает у вас больше всего».
+   Вторая версия теста «Эмпат ли вы» (miniapps/test/). Вопросы первого теста,
+   подсчёт и семь типов перенесены без изменений; поверх добавлены блок сфер,
+   новый экран результата и анкета предзаписи внутри приложения.
+   Что откуда взято и что ждёт визирования — miniapps/test2/README.md. */
+
+/* ——— настройки ——— */
+const CONFIG = {
+  /* Приёмник — тот же скрипт таблицы, что у первого теста и «Колеса»
+     (integrations/google-sheets/Скрипт-таблицы-целиком.gs). Тест 2.0 он
+     понимает начиная с версии «2026-10-03 test2»: до её развёртывания
+     прохождения и анкеты отсюда приёмник честно отклоняет, и они ждут
+     в буфере браузера. Пусто — тест работает, но никуда ничего не шлёт. */
+  sheetUrl: "https://script.google.com/macros/s/AKfycbxzJaSclK7FTBSK0X7cAIJcscvwt9qyAGSsYGCrFHehtTvYPPEzTloDjCgsDj7v77n9jQ/exec",
+  /* Закрытый канал Прикладной эмпатии 2.0 и чат с Дарьей — кнопки экрана
+     «Заявка у Дарьи». Открываются через openTelegramLink. */
+  cabinetUrl: "https://t.me/+ot1pJz8KHlo2YTky",
+  dashaUrl: "https://t.me/m/z-NyuTteZmVi",
+  /* Правовые страницы живут на сайте оплаты — тексты и редакции там одни на всё. */
+  docs: {
+    consent: "https://violamaro.ru/consent/",
+    privacy: "https://violamaro.ru/privacy/",
+    ads:     "https://violamaro.ru/consent-ads/"
+  },
+  /* Редакция согласия на момент акцепта — та же, что на сайте. Меняется вместе с текстом. */
+  docVersionConsent: "2026-08-10",
+  /* Выключатели блоков результата: любой снимается одним словом false. */
+  blocks: { ryadom: true, vecher: true }
+};
+
+/* ——— вопросы блока А: профиль ———
+   24 утверждения первого теста, дословно. s: шкала · inv: обратный вопрос ·
+   ctrl: контрольный, в баллы не идёт · note: реплика над утверждением ·
+   re: реплика Виолы на следующем экране, если человек ответил «да» или «часто». */
+const Q = [
+  { t: "Вы понимаете, что человек чувствует, раньше, чем он это скажет.", s: "A" },
+  { t: "Вы слышите, когда человек говорит «всё хорошо», а внутри у него другое.", s: "A" },
+  { t: "Вы заходите к людям и сразу чувствуете, что здесь только что был тяжёлый разговор.", s: "A" },
+  { t: "Когда рядом человек расстроен, вам это не мешает спокойно заниматься своими делами.", s: "P", inv: true },
+  { t: "Вы почти всегда точно знаете, о чём человек думает.", s: "K", ctrl: true },
+  { t: "Вы легко говорите «нет» и потом об этом не думаете.", s: "P", inv: true },
+  { t: "Чужие эмоции вы видите, но они остаются чужими и в вас не переходят.", s: "P", inv: true,
+    note: "Вот. Дальше будет про то, во что вам это обходится." },
+  { t: "Было время, когда вы жили чужой жизнью и почти не помнили, чего хотите сами.", s: "I" },
+  { t: "Вы видели красные флажки — двойное дно, ложь на лице — и всё равно закрывали глаза и оставались.", s: "I",
+    re: "Отчаянно хотелось верить." },
+  { t: "Раньше вы могли неделю носить в себе один чужой разговор.", s: "I" },
+  { t: "Чужая беда отзывается в вас как своя — иногда сильнее, чем у самого человека.", s: "B" },
+  { t: "Рядом с тяжёлым человеком отзывается тело: сжимается в груди, тяжелеет голова, крутит живот.", s: "B",
+    re: "Тело понимает раньше головы." },
+  { t: "После разговора, где вы кого-то поддерживали, вы выжаты, будто работали физически.", s: "B" },
+  { t: "Малознакомые люди быстро начинают рассказывать вам свою жизнь.", s: "C" },
+  { t: "Ваши радары настроены на всех, кроме себя: что нужно вам — вопрос, который ставит в тупик.", s: "C",
+    re: "Радары можно развернуть на себя." },
+  { t: "Вам трудно отказать, даже когда у вас самих сил не осталось.", s: "C" },
+  { t: "Вы отдаёте своё время, помощь, знания даром — и потом об этом жалеете.", s: "C" },
+  { t: "Обмануть вас невозможно: ложь вы видите всегда.", s: "K", ctrl: true },
+  { t: "У вас есть свой способ восстанавливаться, и вы им пользуетесь заранее, а не когда уже накрыло.", s: "G", inv: true,
+    note: "Половину прошли. Это про то, откуда берётся усталость." },
+  { t: "Бывает, что хочется просто выключить приёмник — тишиной, сериалом, едой, бокалом, лишь бы не чувствовать.", s: "G",
+    re: "Это не лень и не слабость, это усталость." },
+  { t: "Ваше состояние зависит от того, кто именно рядом: с одним человеком легко, после другого вы разбиты.", s: "L" },
+  { t: "Когда рядом никого нет, вы приходите в себя: в тишине и одиночестве голова проясняется.", s: "L" },
+  { t: "Вас перегружает сама обстановка — шум, свет, слишком много всего вокруг, — даже когда людей рядом нет.", s: "F" },
+  { t: "Дела рассыпаются сами по себе: трудно начать, трудно закончить, теряется время и вещи — и так с детства.", s: "F" }
+];
+
+/* ——— шесть сфер = шесть недель программы ———
+   t — имя сферы на экране. line — что там происходит: формулировки из разбора
+   сфер в «Колесе эмпата», кроме первой. week — неделя программы под сферу. */
+const SPHERES = [
+  { k: "ya",    t: "Я сама",                  week: 1, line: "Всё держится на вас, а на себя сил уже не остаётся." },
+  { k: "otn",   t: "Отношения с людьми",      week: 2, line: "Вы подстраиваетесь, молчите и сглаживаете, и в этих отношениях вас самих почти не осталось." },
+  { k: "semya", t: "Родители и дети",         week: 3, line: "В семье вы дежурный взрослый. Врачи, документы, деньги, чужое настроение, всё идёт через вас." },
+  { k: "telo",  t: "Тело и здоровье",         week: 4, line: "Вы идёте на нуле и называете это словом «надо». Тело всё это считает и однажды предъявит счёт." },
+  { k: "delo",  t: "Дело и работа",           week: 5, line: "На вас держится больше, чем написано в вашей должности, а своё вы двигаете в последнюю очередь." },
+  { k: "dengi", t: "Деньги и своя ценность",  week: 6, line: "Вы много делаете и мало получаете. Попросить своё вам труднее, чем сделать саму работу." }
+];
+const SPHERE = {};
+SPHERES.forEach(s => { SPHERE[s.k] = s; });
+
+/* ——— вопросы блока Б: сфера ———
+   По два утверждения на сферу, двумя кругами, чтобы утверждения одной сферы
+   не стояли рядом. Шкала ответов та же. Сфера с самой большой суммой и есть
+   «самая просевшая». */
+const SQ = [
+  { sf: "ya",    t: "Всё держится на вас, и к вечеру на себя сил уже не остаётся.",
+    note: "Какой вы эмпат, уже видно. Теперь шесть сфер жизни: посмотрим, какая забирает у вас больше всего." },
+  { sf: "otn",   t: "Прежде чем сказать что-то близкому, вы заранее продумываете слова, чтобы он не расстроился." },
+  { sf: "semya", t: "Врачи, документы, поездки, подарки. Семейные дела почему-то всегда оказываются на вас." },
+  { sf: "telo",  t: "У вас часто что-то болит, а врачи ничего не находят." },
+  { sf: "delo",  t: "На работе вам достаётся больше, чем остальным. Потому что вы точно доведёте до конца и не подведёте." },
+  { sf: "dengi", t: "Разговор про деньги даётся вам тяжело. Попросить прибавку, напомнить про долг, обсудить оплату вы откладываете." },
+
+  { sf: "ya",    t: "Вам кажется, что с вами что-то не так: слишком близко всё принимаете." },
+  { sf: "otn",   t: "Вашей добротой пользуются, а отказать и не чувствовать потом вину не получается." },
+  { sf: "semya", t: "Для родных вы опора, а жить при этом свою жизнь не получается." },
+  { sf: "telo",  t: "Вы держитесь до последнего, и отдых начинается только тогда, когда сил не осталось совсем." },
+  { sf: "delo",  t: "Вы не можете найти своё место: внутри богато, а снаружи всё слишком грубо." },
+  { sf: "dengi", t: "Вы не можете удержать деньги и не знаете, сколько стоит то, что вы делаете." }
+];
+
+/* Все утверждения подряд: сначала профиль, потом сферы. Ответы лежат одним
+   массивом в том же порядке. */
+const ALL = Q.concat(SQ);
+
+const SCALE = ["Да, прямо про меня", "Часто", "Редко", "Нет, это не про меня"];
+
+/* вилка — в баллы не идёт, уходит в таблицу и в блок «Кто рядом» */
+const FORKS = [
+  { k: "bol", q: "Где вас съедает сильнее всего?",
+    a: [["Близкие и семья", "semya"], ["Партнёр", "partner"], ["Работа и коллеги", "rabota"],
+        ["Клиенты и чужие люди", "chuzhie"], ["Везде понемногу", "vezde"]] }
+];
+/* При равных баллах сфер вперёд идёт та, которую человек сам назвал в вилке. */
+const BOL_TO_SPHERE = { semya: "semya", partner: "otn", rabota: "delo", chuzhie: "otn" };
+/* Если и это не развело — сфера, о которой говорит сам тип: донор отдаёт даром,
+   у эмпата без фильтра платит тело, спящий выжат, проснувшийся ищет, куда
+   девать силу. Без этого при равенстве всегда побеждала бы первая по списку. */
+const TYPE_SPHERE = { donor: "dengi", filter: "telo", sleeping: "ya", awake: "delo" };
+
+/* блок Г: возраст. В баллы не идёт, нужен для проверки портрета аудитории. */
+const AGES = ["до 35", "35–44", "45–54", "55–64", "65 и старше"];
+
+const EMPATH = ["donor", "filter", "sleeping", "awake"];
+
+/* Семь типов первого теста. Тексты без изменений, кроме одной правки по решению
+   про женский род: «никакая и никакой» → «никакая». */
+const RESULTS = {
+  donor: {
+    name: "Эмпат-донор",
+    body: [
+      "Вы всё знаете про всех. Кому сегодня тяжело, кого лучше не трогать, кому надо бы позвонить. Вот это у вас работает без выходных.",
+      "А про себя не знаете, и если спросить вас, чего хотите вы, — задумаетесь надолго.",
+      "Вы отдаёте время, силы, знания. Отдаёте даром. Потом на это же обижаетесь, и правильно обижаетесь.",
+      "Дар у вас есть. Только работает он на всех вокруг, а до вашей жизни не доходит."
+    ]
+  },
+  filter: {
+    name: "Эмпат без фильтра",
+    body: [
+      "Вы считываете человека раньше, чем он рот открыл, и это не воображение. Это правда так.",
+      "И вот за это платит тело. Голова тяжёлая, в груди сжимается, к вечеру вы уже никакая.",
+      "Вы устаёте от людей. Вот именно от людей, а не от дел, и усталости это совершенно разные.",
+      "Приёмник вам выдали. Инструкцию к нему не приложили."
+    ]
+  },
+  sleeping: {
+    name: "Спящий эмпат",
+    body: [
+      "Вы давно научились себя выключать. Тишина, сериал, что-нибудь съесть, бокал вечером. Лишь бы не чувствовать.",
+      "Это не лень и не слабость, это усталость. Вы годами всё видели и делали вид, что не видите.",
+      "Только вот приёмник от этого не выключился: он работает в фоне и тянет из вас силы. А вы уже и не помните, на что."
+    ]
+  },
+  awake: {
+    name: "Проснувшийся эмпат",
+    body: [
+      "Вы через это уже прошли.",
+      "Было время, когда вы жили чужой жизнью. Видели красные флажки, видели двойное дно — и всё равно оставались. Отчаянно хотелось верить.",
+      "Сейчас нет. Видите вы так же ясно, только внутрь больше не пускаете кого попало. С рождения такое не даётся, до этого доходят — и обычно дорого.",
+      "И вот теперь вопрос у вас другой. Куда девать силу, которая освободилась."
+    ]
+  },
+  reader: {
+    name: "Считывающий",
+    body: [
+      "Людей вы читаете лучше многих: видите, когда врут, слышите настроение, понимаете, кто чего от вас хочет.",
+      "А внутрь себя это не пускаете. И, судя по ответам, никогда не пускали — чужое у вас так и остаётся чужим.",
+      "А эмпат — это вот про другое: когда чужое заходит внутрь и живёт там до вечера. У вас так не устроено, и это не хуже. Там, где эмпат выжат досуха, вы спокойно идёте домой.",
+      "И здесь вы не случайно. Людей вы понимаете лучше, чем они сами себя."
+    ]
+  },
+  caring: {
+    name: "Сочувствующий",
+    body: [
+      "Людей вы чувствуете нормально. Сочувствуете, замечаете, поддерживаете. Так живёт большинство, и с этим всё в порядке.",
+      "Эмпат — это вот про другую громкость, когда чужое состояние заходит внутрь и остаётся там до вечера.",
+      "Если вы здесь из-за близкого человека, у которого именно так, — вы по адресу. Просто с другой стороны."
+    ]
+  },
+  other: {
+    name: "Другая настройка",
+    body: [
+      "Вас выбивают не люди, а сама обстановка: шум, свет, слишком много всего сразу. Устаёте вы от количества, а не от человека рядом.",
+      "Такое часто описывают как СДВГ. Может быть и не так — по тесту это не решается, и заочно вам этого никто не скажет. Мешает жить — сходите очно к специалисту.",
+      "Одно сказать можно точно. Чувствуете вы больше среднего. Это не диагноз и не приговор."
+    ]
+  }
+};
+
+const FON_NOTE = "Отдельно: часть того, что вас грузит, идёт не от людей, а от общего фона — шум, свет, слишком много всего. Это не про эмпатию, и в тесте оно не решается.";
+const DISCLAIM = "Это не диагностика и не диагноз. Это способ посмотреть на себя со стороны.";
+
+/* ——— почему пользуются именно вами ———
+   Блок под конверсию (правка 03.10, заменяет все прежние версии блока
+   «Кто оказывается рядом с вами и почему?»). Человек видит свои же ответы:
+   до трёх утверждений теста, на которые он ответил «Да, прямо про меня»
+   (3 балла) или «Часто» (2 балла). Утверждения стоят дословно, с маленькой
+   буквы и без точки: текст берётся из Q, здесь только номера.
+   pick — порядок выбора; i — номер утверждения в Q, key — короткое имя для
+   таблицы. Сначала идут ответы с 3 баллами. Если подходящих ответов меньше
+   min, блока на экране нет. От Виолы одна цитата, дословно. */
+const RYADOM = {
+  title: "Почему пользуются именно вами?",
+  lead: "Вы сами отметили в тесте:",
+  pick: [
+    { i: 15, key: "отказать" },         // Вам трудно отказать, даже когда у вас самих сил не осталось
+    { i: 8,  key: "красные флажки" },   // Вы видели красные флажки… и всё равно… оставались
+    { i: 16, key: "даром" },            // Вы отдаёте своё время, помощь, знания даром…
+    { i: 13, key: "малознакомые" },     // Малознакомые люди быстро начинают рассказывать вам свою жизнь
+    { i: 14, key: "радары" },           // Ваши радары настроены на всех, кроме себя…
+    { i: 7,  key: "чужая жизнь" }       // Было время, когда вы жили чужой жизнью…
+  ],
+  min: 2, max: 3,
+  text: "Это и замечают те, кто привык брать. Они выбирают не слабых. Они выбирают тех, кто не откажет.",
+  quote: "Ваша доброта воспринимается ими как инструкция по взлому.",
+  /* Финал. Первая фраза стоит полужирным. */
+  out: ["Доброту менять не нужно.", "Ей нужна защита. Первый шаг ниже."]
+};
+
+/* ——— состояние ——— */
+let stage = "intro";      // intro | q | fork | words | age | result | program | form | done
+let idx = 0;
+const answers = [];        // баллы 3..0 по каждому утверждению: 24 профиля, потом 12 сфер
+const forks = {};
+let words = "";            // блок В: свои слова
+let age = "";              // блок Г
+let startedAt = 0;         // засекаем на первом вопросе — чтобы отличить честное прохождение от прокликанного
+/* Посчитанный результат храним отдельно: если пороги когда-нибудь поменяются,
+   человек при возврате должен увидеть тот же тип, что и в первый раз. */
+let lastResult = null;
+/* Номер прохождения. По нему приёмник находит строку, чтобы дописать в неё,
+   до какого блока человек долистал и нажал ли кнопку анкеты. */
+let pid = "";
+/* Метка источника на старте теста. Нужна, когда прохождение досылается позже
+   (см. recheck_): тогда человек открыл тест другой кнопкой, и текущая метка
+   уже не та, по которой он пришёл. */
+let src0 = "";
+const form = {};           // ответы анкеты
+let formStep = 0;
+let leadSent = false;
+
+const screen = document.getElementById("screen");
+const counter = document.getElementById("counter");
+const barFill = document.getElementById("bar-fill");
+/* Не «top»: это имя в окне браузера занято и переопределить его нельзя. */
+const topBar = document.getElementById("top");
+
+/* Шапка: полоса и счётчик видны, пока идут утверждения. На результате
+   и в анкете они ничего не сообщают, и там их нет. */
+function paintDial() {
+  barFill.style.width = (stage === "q" ? Math.round(idx / ALL.length * 100) : 0) + "%";
+  counter.textContent = stage === "q" ? (idx + 1) + " из " + ALL.length : "";
+  topBar.className = stage === "q" ? "top" : "top quiet";
+}
+
+/* ——— Телеграм ——— */
+function tgApp() { return window.Telegram && window.Telegram.WebApp; }
+/* Скрипт Телеграма грузится и в обычном браузере, и его openTelegramLink там
+   просто меняет адрес страницы: человек после анкеты улетал на t.me и экрана
+   «Вы в предзаписи» не видел. Настоящий мини-апп отличаем по initData. */
+function inTg_() {
+  const tg = tgApp();
+  return !!(tg && tg.initData);
+}
+/* Тест всегда светлый. В Телеграме с ночной темой шапка окна и поля вокруг
+   страницы остались бы тёмными, поэтому красим их в цвет нашего фона. */
+function syncTheme_() {
+  const tg = tgApp();
+  if (!inTg_()) return;
+  try {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--ground").trim();
+    if (bg && tg.setHeaderColor) tg.setHeaderColor(bg);
+    if (bg && tg.setBackgroundColor) tg.setBackgroundColor(bg);
+  } catch (e) {}
+}
+window.__syncTheme = syncTheme_;
+
+function tgUser() {
+  const tg = tgApp();
+  return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+}
+
+/* ——— подсчёт ——— */
+function inv(v) { return 3 - v; }
+
+/* Самая просевшая сфера. Сумма двух ответов, от 0 до 6. Меньше трёх у лучшей
+   из сфер — значит, не проседает ничего, и сферу не называем: выдуманный
+   результат хуже, чем его отсутствие. */
+function pickSphere(v, type) {
+  const sums = {}, strong = {};
+  SPHERES.forEach(s => { sums[s.k] = 0; strong[s.k] = 0; });
+  SQ.forEach((q, i) => {
+    const a = v[Q.length + i] || 0;
+    sums[q.sf] += a;
+    if (a === 3) strong[q.sf]++;
+  });
+  const keys = SPHERES.map(s => s.k);
+  const max = Math.max.apply(null, keys.map(k => sums[k]));
+  if (max < 3) return { key: "", sums: sums };
+  let tied = keys.filter(k => sums[k] === max);
+  if (tied.length > 1) {
+    const named = BOL_TO_SPHERE[forks.bol];
+    if (named && tied.indexOf(named) !== -1) tied = [named];
+  }
+  if (tied.length > 1) {
+    const top = Math.max.apply(null, tied.map(k => strong[k]));
+    tied = tied.filter(k => strong[k] === top);
+  }
+  if (tied.length > 1 && tied.indexOf(TYPE_SPHERE[type]) !== -1) tied = [TYPE_SPHERE[type]];
+  return { key: tied[0], sums: sums };
+}
+
+function score() {
+  const v = answers;
+  const A = v[0] + v[1] + v[2];
+  const P = inv(v[3]) + inv(v[5]) + inv(v[6]);
+  const I = v[7] + v[8] + v[9];
+  const B = v[10] + v[11] + v[12];
+  const C = v[13] + v[14] + v[15] + v[16];
+  const G = inv(v[18]) + v[19];
+  const L = v[20] + v[21];
+  const F = v[22] + v[23];
+  const K = (v[4] === 3 ? 1 : 0) + (v[17] === 3 ? 1 : 0);
+
+  const dar = A / 9;
+  const prox = Math.max(P, I) / 9;
+  const price = Math.max(B / 9, C / 12, I / 9);
+  let pct = Math.round(dar * 40 + prox * 30 + price * 30);
+  if (K === 2) pct -= 10;
+  pct = Math.max(20, Math.min(97, pct));
+
+  /* Условия и их порядок перенесены из первого теста без изменений: тип там
+     и здесь обязан получаться один и тот же. Почему порядок именно такой —
+     в miniapps/test/index.html. */
+  let key;
+  if (F >= 5 && L <= 1 && A <= 5) key = "other";
+  else if (A <= 3 && C <= 4) key = "caring";
+  else if (A >= 6 && P <= 3 && I <= 4 && B <= 3) key = "reader";
+  else if (I >= 6 && (I - C) >= 1 && G <= 4 && K < 2) key = "awake";
+  else {
+    const b = B / 9, c = C / 12, g = G / 6;
+    key = (c >= b && c >= g) ? "donor" : (b >= g ? "filter" : "sleeping");
+  }
+
+  const empath = EMPATH.indexOf(key) !== -1;
+  const sp = pickSphere(v, key);
+  return { key, pct, fon: empath && F >= 4, scales: { A, P, I, B, C, G, L, F, K },
+           sphere: sp.key, spheres: sp.sums };
+}
+
+/* Какие утверждения показать в блоке «Почему пользуются именно вами?»:
+   ответы «да» и «часто» из списка RYADOM.pick, сначала с 3 баллами, внутри
+   одного балла в порядке списка, не больше max. Если набралось меньше min,
+   список пустой и блока нет. */
+function ryadomList() {
+  const hit = RYADOM.pick.filter(x => answers[x.i] >= 2);
+  const list = hit.filter(x => answers[x.i] === 3).concat(hit.filter(x => answers[x.i] === 2)).slice(0, RYADOM.max);
+  return list.length >= RYADOM.min ? list : [];
+}
+/* Утверждение теста для списка: дословно, с маленькой буквы и без точки. */
+function stmt_(i) {
+  const t = Q[i].t.replace(/\.$/, "");
+  return t.charAt(0).toLowerCase() + t.slice(1);
+}
+
+/* Ближайший поток: первое число следующего месяца по Москве. */
+const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня",
+                "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+function stream() {
+  const msk = new Date(Date.now() + 3 * 3600e3);   // Москва, UTC+3 круглый год
+  const y = msk.getUTCFullYear(), m = msk.getUTCMonth();
+  const start = new Date(Date.UTC(y, m + 1, 1));
+  const close = new Date(Date.UTC(y, m + 1, 0));
+  return {
+    start: "1 " + MONTHS[start.getUTCMonth()],
+    close: close.getUTCDate() + " " + MONTHS[close.getUTCMonth()]
+  };
+}
+
+/* ——— экраны ——— */
+function el(html) {
+  const d = document.createElement("div");
+  d.className = "fade";
+  d.innerHTML = html;
+  typograf_(d);
+  return d;
+}
+
+/* Неразрывные пробелы: тире не начинает строку, а предлог, союз или число
+   не остаётся в её конце. На узком экране без этого каждая третья строка
+   кончалась на «и», «в» или «не». Поля ввода не трогаем. */
+const SHORT_WORD = /(^|[\s«(\u00A0])([А-Яа-яЁё]{1,2}|\d+)[ \t\n]+(?=\S)/g;
+function typograf_(root) {
+  if (!document.createTreeWalker) return;
+  const walker = document.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    const tag = node.parentNode && node.parentNode.nodeName;
+    if (tag === "TEXTAREA" || tag === "SCRIPT" || tag === "STYLE") continue;
+    let t = node.nodeValue, was;
+    if (!/\S/.test(t)) continue;
+    t = t.replace(/ — /g, "\u00A0— ");
+    t = t.replace(/ (\d[\d.,]*)(?=[.,!?»)]*(\s|$))/g, "\u00A0$1");
+    do { was = t; t = t.replace(SHORT_WORD, "$1$2\u00A0"); } while (t !== was);
+    if (t !== node.nodeValue) node.nodeValue = t;
+  }
+}
+
+/* Имя из Телеграма и свои слова подставляются в разметку. Кавычка в имени
+   рвала атрибут value и оставляла поле пустым — а такие имена встречаются. */
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ESC[c]);
+}
+function lower1(s) { s = String(s || ""); return s.charAt(0).toLowerCase() + s.slice(1); }
+
+/* Без replaceChildren: на неподновлённых Android его нет — падал весь скрипт. */
+function render(node) {
+  while (screen.firstChild) screen.removeChild(screen.firstChild);
+  linksThroughTelegram_(node);
+  screen.appendChild(node);
+  paintDial();
+  toTop();
+}
+
+/* Правовые страницы открываем средствами Телеграма: обычный target=_blank
+   внутри мини-аппа на части клиентов просто не срабатывает. Ссылки на t.me
+   не трогаем: их уводит openTelegramLink, и у них свои обработчики. */
+function linksThroughTelegram_(node) {
+  node.querySelectorAll("a").forEach(a => a.addEventListener("click", (e) => {
+    const href = a.getAttribute("href");
+    if (!href || href.indexOf("http") !== 0) return;
+    if (href.indexOf("https://t.me/") === 0) return;
+    const tg = tgApp();
+    if (inTg_() && tg.openLink) { e.preventDefault(); tg.openLink(href); }
+  }));
+}
+
+/* Каждый новый экран показываем с начала — иначе человек попадает
+   на середину длинного текста и не понимает, что сменилось. */
+function toTop() {
+  try {
+    window.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  } catch (e) {}
+}
+
+function newPid_() {
+  return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+/* Слова Виолы — сообщением: аватарка, имя, пузырь. */
+function viola_(html) {
+  return `
+    <div class="msg">
+      <img class="ava" src="${IMG.avatar}" alt="" width="36" height="36">
+      <div class="bubble"><div class="who">Виола Маро</div><p>${html}</p></div>
+    </div>`;
+}
+
+const ICON = {
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>',
+  film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
+  percent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+
+function intro() {
+  stage = "intro";
+  const n = el(`
+    <div class="card">
+      <div class="hero">
+        <h1>Какой вы эмпат?</h1>
+        <p class="lead">Узнаете, какой вы эмпат и какая сфера жизни забирает у вас больше всего.</p>
+      </div>
+      <ul class="checks">
+        <li>Эмпат ли вы?</li>
+        <li>Какой у вас тип и что видно по вашим ответам?</li>
+        <li>Где у вас уходит больше всего сил?</li>
+        <li>Что можно сделать уже сегодня вечером?</li>
+      </ul>
+      <div class="copy soft">
+        <p>Тут тридцать шесть утверждений, это <span class="nw hl">3–5 минут</span>. Отвечайте сразу, первым, что придёт в голову. Начнёте примерять каждое слово — получится про кого-то другого.</p>
+        <p>Правильных ответов тут нет, оценивать вас никто не будет.</p>
+      </div>
+      <div class="start-dock"><button class="go" id="start">Начать</button></div>
+      <div class="fine-print">
+        <p>${DISCLAIM}</p>
+        <p>Нажимая «Начать», вы соглашаетесь с <a href="${CONFIG.docs.privacy}" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.</p>
+      </div>
+    </div>`);
+  n.querySelector("#start").addEventListener("click", () => {
+    idx = 0; startedAt = Date.now(); pid = newPid_(); src0 = istochnik_();
+    pingStart_(); stage = "q"; saveState(); question();
+  });
+  render(n);
+}
+
+function question() {
+  stage = "q";
+  const q = ALL[idx];
+  /* Реплика Виолы на ответ: только если на прошлое утверждение человек сказал
+     «да» или «часто». На «редко» и «нет» ей отвечать нечем. */
+  const prev = idx > 0 ? ALL[idx - 1] : null;
+  const react = prev && prev.re && answers[idx - 1] >= 2 ? prev.re : "";
+  const voice = [react, q.note].filter(Boolean).join(" ");
+  /* Номера утверждения в карточке нет: он уже стоит в шапке, над полосой. */
+  const n = el(`
+    <div class="card">
+      ${voice ? viola_(voice) : ""}
+      <h2 class="q-text">${q.t}</h2>
+      <div class="answers">
+        ${SCALE.map((s, i) => `<button class="ans" data-v="${3 - i}">${s}</button>`).join("")}
+      </div>
+      ${idx > 0 ? `<button class="ghost" id="back">← Назад</button>` : ""}
+    </div>`);
+
+  n.querySelectorAll(".ans").forEach(b => b.addEventListener("click", () => {
+    answers[idx] = Number(b.dataset.v);
+    answers.length = idx + 1;
+    idx++;
+    if (idx < ALL.length) { saveState(); question(); } else { idx = 0; saveState(); fork(); }
+  }));
+  const back = n.querySelector("#back");
+  if (back) back.addEventListener("click", () => { idx--; answers.length = idx; saveState(); question(); });
+  render(n);
+}
+
+function leftWord_(nLeft) { return nLeft === 1 ? "Последний вопрос" : "Ещё " + nLeft + " вопроса"; }
+
+function fork() {
+  stage = "fork";
+  const f = FORKS[idx];
+  const n = el(`
+    <div class="card">
+      <div class="head">
+        <div class="eyebrow">${leftWord_(FORKS.length - idx + 2)}</div>
+        <h2 class="q-text">${f.q}</h2>
+      </div>
+      <div class="answers">
+        ${f.a.map((o, i) => `<button class="ans" data-i="${i}">${o[0]}</button>`).join("")}
+      </div>
+      <button class="ghost" id="back">← Назад</button>
+    </div>`);
+  n.querySelectorAll(".ans").forEach(b => b.addEventListener("click", () => {
+    const pick = f.a[Number(b.dataset.i)]; forks[f.k] = pick[1]; forks[f.k + "_text"] = pick[0];
+    idx++;
+    saveState();
+    if (idx < FORKS.length) fork(); else wordsScreen();
+  }));
+  n.querySelector("#back").addEventListener("click", () => {
+    if (idx > 0) { idx--; saveState(); fork(); return; }
+    idx = ALL.length - 1; answers.length = idx; saveState(); question();
+  });
+  render(n);
+}
+
+/* Блок В: свои слова. Ответ уходит в таблицу и подставляется в анкету —
+   с него Дарья начинает разговор. Пропустить можно: человек в шаге от
+   результата, и терять его на обязательном поле незачем. */
+function wordsScreen() {
+  stage = "words";
+  const n = el(`
+    <div class="card">
+      <div class="head">
+        <div class="eyebrow">${leftWord_(2)}</div>
+        <h2 class="q-text">Что вы хотите изменить в первую очередь?</h2>
+      </div>
+      <p class="soft">Своими словами, как сказали бы подруге. Одной фразы хватит.</p>
+      <div class="fields">
+        <textarea id="w" rows="3" maxlength="400" aria-label="Что вы хотите изменить в первую очередь">${esc(words)}</textarea>
+      </div>
+      <div class="foot">
+        <button class="go" id="next">Дальше</button>
+        <button class="ghost" id="skip">Пропустить</button>
+        <button class="ghost" id="back">← Назад</button>
+      </div>
+    </div>`);
+  const w = n.querySelector("#w");
+  w.addEventListener("input", () => { words = w.value; saveState(); });
+  n.querySelector("#next").addEventListener("click", () => { words = (w.value || "").trim(); saveState(); ageScreen(); });
+  n.querySelector("#skip").addEventListener("click", () => { words = (w.value || "").trim(); saveState(); ageScreen(); });
+  n.querySelector("#back").addEventListener("click", () => { idx = FORKS.length - 1; saveState(); fork(); });
+  render(n);
+}
+
+function ageScreen() {
+  stage = "age";
+  const n = el(`
+    <div class="card">
+      <div class="head">
+        <div class="eyebrow">${leftWord_(1)}</div>
+        <h2 class="q-text">Сколько вам лет?</h2>
+      </div>
+      <div class="answers">
+        ${AGES.map((a, i) => `<button class="ans" data-i="${i}">${a}</button>`).join("")}
+      </div>
+      <p class="fine">На результат не влияет.</p>
+      <button class="ghost" id="back">← Назад</button>
+    </div>`);
+  n.querySelectorAll(".ans").forEach(b => b.addEventListener("click", () => {
+    age = AGES[Number(b.dataset.i)];
+    saveState();
+    result();
+  }));
+  n.querySelector("#back").addEventListener("click", () => { saveState(); wordsScreen(); });
+  render(n);
+}
+
+/* ——— после теста: результат ждёт в боте (правка 19.10) ———
+   Экрана результата, программы и формы заявки в приложении больше нет.
+   После последнего вопроса прохождение записывается в таблицу (тип и
+   passed = 1 для запроса статуса бота), и только потом появляется кнопка
+   в бот. Не записалось — запись остаётся в очереди viola2-pending, а на
+   экране предлагаем повторить. */
+const BOT_URL = "https://t.me/viola_maro_bot?start=t2_done";
+
+function result(prev) {
+  const r = prev || score();
+  lastResult = r;
+  stage = "ready";
+  saveState();
+  if (prev) {
+    /* Результат с этого устройства уже отправлялся. Если он так и лежит
+       в очереди, досылаем его до кнопки. */
+    if (pendingResult_()) { saving_(pendingResult_()); return; }
+    recheck_(r);
+    return;
+  }
+  saving_(resultPayload_(r));
+}
+
+/* Телефон помнит «тест пройден», а бот смотрит в таблицу. Строку могли
+   удалить, или прохождение ушло без ID в Телеграме. Тогда тест говорил
+   «результат готов», бот отвечал «тест ещё не закончен», и человек ходил
+   по кругу (19.10). Поэтому перед кнопкой спрашиваем таблицу тем же
+   запросом статуса, что у бота. Не видит или не ответила — досылаем
+   прохождение из сохранённых ответов, уже под ID этого человека.
+   Без ID проверять нечем — как раньше, сразу экран «готово». */
+function recheck_(r) {
+  if (!CONFIG.sheetUrl || !inTg_() || !tgUser().id) { readyScreen(); return; }
+  render(el(`<div class="card"><p class="soft center">Открываю…</p></div>`));
+  status_().then(st => {
+    if (st && String(st.passed) === "1") { readyScreen(); return; }
+    const p = resultPayload_(r);
+    p.seconds = 0;               // время с первого прохождения — не время теста
+    p.fast = false;
+    if (src0) p.istochnik = src0;
+    saving_(p);
+  });
+}
+
+/* Запись прохождения, которая ещё не подтверждена приёмником. */
+function pendingResult_() {
+  try {
+    const all = JSON.parse(localStorage.getItem(BUFFER_KEY) || "[]");
+    return all.filter(x => x.type === "t2_result" && x.pid === pid)[0] || null;
+  } catch (e) { return null; }
+}
+
+function saving_(p) {
+  render(el(`<div class="card"><p class="soft center">Сохраняю ваш результат…</p></div>`));
+  saveResult_(p).then(ok => {
+    if (ok) { readyScreen(); return; }
+    const n = el(`
+      <div class="card">
+        <h2>Не получилось сохранить результат</h2>
+        <p class="lead">Проверьте интернет и нажмите кнопку ещё раз.</p>
+        <div class="foot"><button class="go" id="retry">Сохранить ещё раз</button></div>
+      </div>`);
+    n.querySelector("#retry").addEventListener("click", () => saving_(p));
+    render(n);
+  });
+}
+
+/* Шлём прохождение и ждём {"ok":true}. До подтверждения запись лежит
+   в очереди: закроют приложение — уйдёт при следующем открытии. */
+function saveResult_(p) {
+  if (!CONFIG.sheetUrl) return Promise.resolve(true);
+  buffer(p);
+  let tries = 0;
+  return new Promise(resolve => {
+    const attempt = () => {
+      tries++;
+      const slow = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000));
+      Promise.race([send_(p).then(res => res.text()), slow])
+        .then(txt => {
+          if (!/"ok"\s*:\s*true/.test(String(txt))) throw new Error("not ok");
+          unbuffer(p);
+          resolve(true);
+        })
+        .catch(() => { if (tries < 3) setTimeout(attempt, 1500); else resolve(false); });
+    };
+    attempt();
+  });
+}
+
+function readyScreen() {
+  stage = "ready";
+  saveState();
+  const n = el(`
+    <div class="card">
+      <h2>Ваш результат готов ✨</h2>
+      <p class="lead">Я уже отправила его вам в бот, возвращайтесь, там всё ждёт</p>
+      <div class="foot">
+        <a class="go" id="to-bot" href="${BOT_URL}" target="_blank" rel="noopener">Получить результат в боте</a>
+      </div>
+    </div>`);
+  n.querySelector("#to-bot").addEventListener("click", (e) => {
+    const tg = tgApp();
+    if (inTg_() && tg.openTelegramLink) {
+      e.preventDefault();
+      try { tg.openTelegramLink(BOT_URL); } catch (err) { window.location.href = BOT_URL; return; }
+      /* Новые клиенты Телеграма после перехода оставляют приложение открытым —
+         закрываем сами. Старые закрывают его при переходе. */
+      setTimeout(() => { try { tg.close(); } catch (err) {} }, 300);
+    }
+  });
+  render(n);
+}
+
+/* ——— откуда человек пришёл ———
+   В Телеграме метка приходит в start_param: ?startapp=src_reels даёт «reels».
+   Ссылка из напоминания бота, startapp=anketa_d1, открывает экран программы,
+   и сама метка идёт в «Источник» целиком: видно, какое напоминание сработало.
+   В обычном браузере метка берётся из ?src=…, так приходят по пересылке. */
+function startParam_() {
+  const tg = tgApp();
+  let p = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
+  if (!p) { try { p = new URLSearchParams(location.search).get("startapp") || ""; } catch (e) {} }
+  return String(p);
+}
+function istochnik_() {
+  const p = startParam_();
+  let s = "";
+  if (p.indexOf("src_") === 0) s = p.slice(4);
+  else if (p.indexOf("anketa") === 0 || p === "zayavka" || p === "rezultat" || p === "programma" || p === "reset") s = p;
+  else if (p.indexOf("new_") === 0) s = p.slice(4);   // new_baza: тест заново, источник «baza»
+  else { try { s = new URLSearchParams(location.search).get("src") || ""; } catch (e) {} }
+  return String(s).replace(/[^\w\-]/g, "").slice(0, 40);
+}
+
+/* ——— тест открыли не в Телеграме (правка 19.10) ———
+   Результат приходит только в бот, а бот находит человека по ID в Телеграме.
+   В обычном браузере ID нет: прохождение ложилось в таблицу без него, бот
+   отвечал «тест ещё не закончен», и тест приходилось проходить второй раз.
+   Поэтому в браузере вместо вопросов одна кнопка: открыть тест в Телеграме
+   с той же меткой источника. Локальный просмотр (localhost, файл) — как раньше. */
+const APP_URL = "https://t.me/viola_maro_bot/test2";
+
+function plainBrowser_() {
+  try {
+    if (inTg_()) return false;
+    if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return false;
+    /* Скрипт Телеграма мог не успеть загрузиться. Внутри Телеграма адрес всё
+       равно несёт tgWebApp…, а в приложениях есть свой мост. Хоть один признак —
+       считаем, что это Телеграм, и не мешаем. */
+    if (/tgWebApp/.test(String(location.hash) + String(location.search))) return false;
+    if (window.TelegramWebviewProxy) return false;
+    if (window.parent && window.parent !== window) return false;   // web.telegram.org держит приложение во фрейме
+    if (sessionStorage.getItem("__telegram__initParams")) return false;
+    return true;
+  } catch (e) { return false; }
+}
+
+function appLink_() {
+  let p = startParam_();
+  if (!p) { const s = istochnik_(); if (s) p = "src_" + s; }
+  p = String(p).replace(/[^\w\-]/g, "").slice(0, 64);
+  return APP_URL + (p ? "?startapp=" + p : "");
+}
+
+function browserScreen_() {
+  stage = "browser";
+  render(el(`
+    <div class="card">
+      <h2>Тест открывается в Telegram</h2>
+      <p class="lead">Результат я пришлю вам в бот, поэтому проходить тест нужно в Telegram. Нажмите кнопку, и тест откроется там 👇</p>
+      <div class="foot">
+        <a class="go" id="to-app" href="${esc(appLink_())}" rel="noopener">Открыть в Telegram</a>
+      </div>
+    </div>`));
+}
+
+/* ——— отправка в таблицу ———
+   Все записи теста 2.0 идут с test: "empat2" и form: "test2". Вторая метка —
+   страховка: приёмник старой версии, который теста 2.0 ещё не знает, запись
+   с неизвестной формой честно отклоняет, а не кладёт её в лист первого теста. */
+const BUFFER_KEY = "viola2-pending";
+
+function base_(type) {
+  const u = tgUser();
+  return {
+    type: type, form: "test2", test: "empat2", pid: pid,
+    userId: u.id || "",
+    userLogin: u.username ? "@" + u.username : "",
+    userName: [u.first_name, u.last_name].filter(Boolean).join(" "),
+    istochnik: istochnik_()
+  };
+}
+
+/* Пинг «открыл первый вопрос». Бот по нему отличает «не открывал тест»
+   от «начал и бросил». Один раз за жизнь страницы и мимо буфера:
+   потеряется — не страшно, это не лид. */
+let pinged = false;
+function pingStart_() {
+  if (pinged || !CONFIG.sheetUrl) return;
+  pinged = true;
+  const u = tgUser();
+  try {
+    send_({ type: "start", test: "empat2", pid: pid, userId: u.id || "", istochnik: istochnik_() }).catch(() => {});
+  } catch (e) {}
+}
+
+/* Данные уходят обычным GET с параметром: POST на веб-приложение Apps Script
+   у анонимных запросов упирается в редирект и не доходит. Проверено на первом тесте. */
+function send_(payload) {
+  return fetch(CONFIG.sheetUrl + "?payload=" + encodeURIComponent(JSON.stringify(payload)), {
+    keepalive: true
+  });
+}
+
+/* Кладём в буфер и пробуем отправить. Не дошло — полежит и уйдёт
+   при следующем открытии страницы. Иначе обрыв связи = потерянный лид. */
+function queue(item) {
+  buffer(item);
+  flush();
+}
+
+function event_(name, block) {
+  if (!CONFIG.sheetUrl || !pid) return;
+  const e = base_("t2_event");
+  e.event = name;
+  e.block = block || "";
+  e.t = Date.now();
+  queue(e);
+}
+
+function resultPayload_(r) {
+  const seconds = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
+  const same = answers.length && answers.every(x => x === answers[0]);
+  const p = base_("t2_result");
+  p.seconds = seconds;
+  p.fast = seconds > 0 && seconds < 40;   // 36 утверждений быстрее 40 секунд — читать человек не успевал
+  p.monotone = same;                      // одна и та же кнопка на всё
+  p.rank = r.key;
+  p.percent = r.pct;
+  p.scales = r.scales;
+  p.sphere = r.sphere;
+  p.spheres = r.spheres;
+  p.age = age;
+  p.words = words;
+  p.forks = forks;
+  p.answers = answers.slice();
+  /* Блок «Почему пользуются именно вами?»: сколько утверждений человек
+     увидел и какие (короткие имена из RYADOM.pick). Блока нет — ноль. */
+  const shown = EMPATH.indexOf(r.key) !== -1 && CONFIG.blocks.ryadom ? ryadomList() : [];
+  p.ryadom_n = shown.length;
+  p.ryadom_list = shown.map(x => x.key).join(", ");
+  window.__result = p;
+  return p;
+}
+
+function buffer(item) {
+  try {
+    const all = JSON.parse(localStorage.getItem(BUFFER_KEY) || "[]");
+    all.push(item);
+    localStorage.setItem(BUFFER_KEY, JSON.stringify(all));
+  } catch (e) {}
+}
+
+/* Вынимаем из буфера ровно одну запись — ту, что подтвердил приёмник. */
+function unbuffer(item) {
+  try {
+    const s = JSON.stringify(item);
+    const all = JSON.parse(localStorage.getItem(BUFFER_KEY) || "[]");
+    const i = all.findIndex(x => JSON.stringify(x) === s);
+    if (i !== -1) {
+      all.splice(i, 1);
+      localStorage.setItem(BUFFER_KEY, JSON.stringify(all));
+    }
+  } catch (e) {}
+}
+
+const inFlight = new Set();
+
+/* Буфер чистим ТОЛЬКО после подтверждения от приёмника: дубль в таблице
+   пережить можно, потерю контакта — нет. Отметки о прокрутке — не контакт:
+   если приёмник их отклонил, второй раз не шлём, чтобы буфер не рос. */
+function flush() {
+  if (!CONFIG.sheetUrl) return;
+  let all = [];
+  try { all = JSON.parse(localStorage.getItem(BUFFER_KEY) || "[]"); } catch (e) { return; }
+  if (!all.length) return;
+  /* Обёртка не про сеть, а про сам вызов: fetch есть не в каждом вебвью. */
+  try {
+    all.forEach(item => {
+      const key = JSON.stringify(item);
+      if (inFlight.has(key)) return;     // тот же элемент уже летит — второй раз не шлём
+      inFlight.add(key);
+      send_(item)
+        .then(res => res.text())
+        .then(txt => {
+          /* Приёмник отвечает {"ok":true}. Страница входа Google или отказ
+             значат, что запись НЕ сохранилась: оставляем её до следующего раза. */
+          if (txt.indexOf('"ok":true') !== -1 || item.type === "t2_event") unbuffer(item);
+        })
+        .catch(() => {})
+        .then(() => { inFlight.delete(key); });
+    });
+  } catch (e) {}
+}
+
+/* ——— сохранение прогресса ———
+   Мини-апп внутри Телеграма может перезагрузиться сам: свернули и вернулись,
+   система выгрузила вкладку. Держим ответы в памяти браузера и возвращаем
+   человека на то же место. */
+const STATE_KEY = "viola2-state";
+const TTL_MID = 24 * 3600e3;        // недопройденный тест живёт сутки
+/* Готовый результат — 35 дней: бот напоминает про анкету через день, через три
+   и в последние три дня месяца. Кнопка из напоминания должна привести человека
+   к его результату, а не в начало теста. */
+const TTL_DONE = 35 * 24 * 3600e3;
+
+function saveState() {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify({
+      v: 2, t: Date.now(), stage: stage, idx: idx,
+      answers: answers.slice(), forks: forks, words: words, age: age,
+      startedAt: startedAt, res: lastResult, pid: pid, src: src0,
+      form: form, formStep: formStep, leadSent: leadSent
+    }));
+  } catch (e) {}
+}
+
+function clearState() {
+  /* Контакт и отметку об анкете оставляем: тот, кто проходит тест заново,
+     уже в предзаписи, и второй раз анкету ему заполнять не нужно. */
+  try {
+    if (leadSent || form.name || form.contact) {
+      localStorage.setItem(STATE_KEY, JSON.stringify({
+        v: 2, t: Date.now(), stage: "intro", idx: 0, answers: [], forks: {},
+        form: form, formStep: 0, leadSent: leadSent
+      }));
+    } else {
+      localStorage.removeItem(STATE_KEY);
+    }
+  } catch (e) {}
+}
+
+/* Шкалы, без которых экран результата не построить. */
+const SCALES_NEEDED = ["A", "P", "I", "B", "C", "G", "L"];
+
+/* Сохранённое прохождение могло остаться от прежней версии теста. Не сошлось —
+   молча начинаем заново: потерять полтора экрана ответов не так дорого,
+   как сутки видеть экран «тест не открылся». */
+function stateOk_(s) {
+  if (s.v !== 2) return false;
+  const a = s.answers;
+  if (!Array.isArray(a) || a.length > ALL.length) return false;
+  if (!a.every(v => typeof v === "number" && v >= 0 && v <= 3)) return false;
+  if (s.res) {
+    if (!RESULTS[s.res.key]) return false;
+    const sc = s.res.scales;
+    if (!sc || typeof sc !== "object") return false;
+    if (!SCALES_NEEDED.every(k => typeof sc[k] === "number")) return false;
+    if (s.res.sphere && !SPHERE[s.res.sphere]) return false;
+  }
+  if (s.form && typeof s.form !== "object") return false;
+  return true;
+}
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+    if (!s || !s.t) return null;
+    const finished = (s.answers || []).length === ALL.length || s.leadSent;
+    if (Date.now() - s.t > (finished ? TTL_DONE : TTL_MID)) { localStorage.removeItem(STATE_KEY); return null; }
+    if (!stateOk_(s)) { localStorage.removeItem(STATE_KEY); return null; }
+    return s;
+  } catch (e) { return null; }
+}
+
+function boot() {
+  const tg = tgApp();
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    /* Экран результата длинный. Пока листаешь его вниз, Телеграм может принять
+       прокрутку за жест «свернуть» и утащить приложение. Bot API 7.7+ */
+    if (tg.disableVerticalSwipes) { try { tg.disableVerticalSwipes(); } catch (e) {} }
+  }
+
+  syncTheme_();
+  if (tg && tg.onEvent) { try { tg.onEvent("themeChanged", syncTheme_); } catch (e) {} }
+  const ava = document.getElementById("brand-ava");
+  if (ava) ava.src = IMG.avatar;
+
+  const sp = startParam_();
+
+  /* Обычный браузер: проходить тест здесь бесполезно, результат до бота
+     не дойдёт. Неотправленное с прошлых раз всё же досылаем. */
+  if (plainBrowser_()) { flush(); browserScreen_(); return; }
+
+  /* Сброс для проверок команды (правка 19.10). Ссылка t2_reset в боте снимает
+     с человека метки и присылает кнопку с startapp=reset: тест забывает
+     прохождение на этом устройстве и начинается с первого экрана.
+     Обычным людям эта кнопка не приходит. */
+  if (sp === "reset") {
+    try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(BUFFER_KEY); } catch (e) {}
+    intro();
+    return;
+  }
+
+  flush();   // всё, что не ушло в прошлый раз, отправляем при каждом открытии
+
+  /* Прежние кнопки бота «Мой результат» и «Посмотреть программу»
+     (startapp=rezultat, programma, zayavka, anketa_*) ведут на экран
+     «Ваш результат готов», а если теста ещё не было — к его началу. */
+  const fromBot = sp === "rezultat" || sp === "programma" || sp === "zayavka" || sp.indexOf("anketa") === 0;
+  let s = loadState();
+
+  /* Пройти тест заново (правка 20.10). Ссылка startapp=new_<метка>, например
+     new_baza из рассылки по базе: кто тест уже прошёл, начинает с первого
+     экрана, а не видит «Ваш результат готов». Начатое и не законченное
+     продолжается с того же места: иначе повторное открытие той же кнопки
+     стирало бы ответы. Метка идёт в «Источник» без new_. */
+  if (sp.indexOf("new_") === 0 && s &&
+      (s.res || ((s.answers || []).length === ALL.length && s.age))) {
+    clearState();
+    intro();
+    return;
+  }
+
+  if (s) {
+    (s.answers || []).forEach(v => answers.push(v));
+    Object.keys(s.forks || {}).forEach(k => { forks[k] = s.forks[k]; });
+    words = s.words || "";
+    age = s.age || "";
+    startedAt = s.startedAt || 0;
+    pid = s.pid || "";
+    src0 = typeof s.src === "string" ? s.src : "";
+    lastResult = s.res || null;
+  }
+  const finished = !!lastResult || (answers.length === ALL.length && !!age);
+
+  if (fromBot) {
+    if (finished) { result(lastResult); return; }
+    entry_();
+    return;
+  }
+
+  if (!s) { intro(); return; }
+
+  if (answers.length === ALL.length) {
+    if (s.stage === "fork") { idx = Math.min(s.idx || 0, FORKS.length - 1); fork(); return; }
+    if (s.stage === "words") { wordsScreen(); return; }
+    if (s.stage === "age") { ageScreen(); return; }
+    /* Аргумент обязателен: без него result() отправит прохождение в таблицу второй раз.
+       Вердикта нет только у того, кто закрыл тест на вопросе про возраст. */
+    if (lastResult) { result(lastResult); return; }
+    if (age) { result(); return; }
+    idx = 0; fork();
+    return;
+  }
+  if (s.stage === "q" && answers.length) { idx = Math.min(s.idx || 0, answers.length, ALL.length - 1); question(); return; }
+
+  answers.length = 0;
+  intro();
+}
+
+/* ——— вход по кнопке бота без результата на этом устройстве ———
+   Тест мог быть пройден на другом устройстве: спрашиваем таблицу тем же
+   запросом статуса, что у бота. Пройден — экран «Ваш результат готов»,
+   нет — начало теста. */
+function status_() {
+  const u = tgUser();
+  if (!CONFIG.sheetUrl || !u.id) return Promise.resolve(null);
+  const url = CONFIG.sheetUrl + "?action=status&test=empat2&tg=" + encodeURIComponent(u.id) +
+              (u.username ? "&login=" + encodeURIComponent(u.username) : "");
+  const req = fetch(url).then(r => r.json()).catch(() => null);
+  const slow = new Promise(res => setTimeout(() => res(null), 6000));
+  return Promise.race([req, slow]);
+}
+
+function entry_() {
+  render(el(`<div class="card"><p class="soft center">Открываю…</p></div>`));
+  status_().then(st => {
+    if (st && String(st.passed) === "1") { readyScreen(); return; }
+    intro();
+  });
+}
+
+/* ——— картинки ———
+   Вшиты в файл: внешних запросов у теста нет. avatar — из портрета с сайта
+   (source/assets/viola-hero.png), efir — кадр из записи эфира, foto — фото
+   Виолы с сайта (site/…/assets/img/viola.webp) для приглашения под результатом. */
+const IMG = {
+  foto: "data:image/jpeg;base64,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",
+  avatar: "data:image/jpeg;base64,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",
+  efir: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wgARCAGVAtADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAQIAAwQFBgf/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIDBAX/2gAMAwEAAhADEAAAAdbZLMa0Ghy01EsNZHiRHKRXiwaLBihGKEaKYJL42WBxpmDZsMJJl4+s9I+fx6e9816DgRi7XM72aoi8txq2mrHR8bIdAFWUK6qIt9myCa88wbcWnOUTXTn5NWT0ecI6Wemtpv4ddOvJruT4j2/it5zyTckhIy2xbrbo41xdnZmbi1WjF0So5q4m5W84KyO+ACKUEG91k1fZlZNT5Xs0Ghi6VEtNRLIhseIRosh4rzTOr40zK2aWV5S9PITr8fnN0y8BsTHsyHt/P+h8/jVHb4naxpVDc9yytpq1kmdWrJCvWbWWCaR1e520g74rzjTqqGptx49eP0eeIyWel05NfDro15NdyfHex8juYZJvMkhr6/njL6i3y3S53tNxHzeucHLXr8fKN46+PdzTMINyCAgs1y3C2TVRshUbAKYKdqpZcaDZcaWS00xbmptysdHzXdHmmdHlPJ6/j7CK7OmLLa7BjDJVk2Y19z5/0PCxcfa5PSztXU89iqyrph2pqNrc95raKBLptw6ufRkK50sE1Gy6Mu8BHq1MuDfz+3AqRrPotmLdw636suqxvJ+r8tvPMIm8mCBkg3S5u+MNlRO1xupy4kmtehxvQ87GuVOzoXh9DfVz2WExuiPPVwSNISPCsWArW0FItREhSneu2W22q0exHh2DSl1eVvHey8ZrKdDD6LeM+DucWCVNV5dWSX3XC7nBxaujz902yUZjbMb1eimKqr1VbazF5qvi1q359EME2+Lbj6c0Rq6q5u/B24QEax3+hzenw7Xasuqw+a9L53eeJJOmIRJWgI29OnjXAnbbOqs/XpxqW1Hn000X5YcimasFbWKFlWRp6fMseQkcCCwW1hxFS3IUpdXbLFsiyyuxHsRx3VpWdXhvF+28TrOjvcDtazZx9mAYqarzaM8vuOP2OdjSVvTpmosyalrc95d4ptzqGquNRzPLe9LS77+dszpq3TO3y7ce+dQsSqOZ0ed24wEax3OryOx5+1urLqsPn/Q8HefOuvb1OOe9OXTkdN5nT2025qETOr6LKbGKPF1Iz2uyCW0IArBWmGd/PIYCGCxoVhwVrYpSliKXDj2JYM6uM6vDWJZB8T7fw+8nfzde8AoyvFgubRnl91x+vwcW/JpxdJnpZbKF0FqqrS01jtvkVM8zS6tF+7maca2owm7cmzHcLW1dtfN6fM68YCusdrs8TueftZqzarG4nb4+8+X7PG7BpapuHcMjSvbmtuaoTNX59Gax7M95mIqtuCSC1MoSV2daE9OIhIsaQsYCB1EVwUpYtsdXR3V1d1cZ1aHdXkPh/c+F6ZGvFs3lGr1lM14QUW1Z17rj9jn5Uc/oU9s5a9FOetQcZ2hMVYwhYwAytMm2kp0zd0ssi7OTc15zXOic3p8zpyikax1u95/0Hn7W6suuw8vq83ePIdHm9DV1W1Hz93UQe2hhTflNNKJVmvHclWd1UgLY6VmiAE7xBvOEFZDEWEKFYIgYFKstpdWHdLEexHHZXGsR4Phfd+D3hdePbvNO7BrLMWzFQrevOvd4dvOzYti9sYM+rLj0KrTOlhkoDAUMqAwwFdLjqd7yfTnPRh1Y50RZU0/K6XN3yisu8dH0fmfTeftbrya0bDvybx4fdg17bWobh3eVwYqq2imWW1xE3Z667LFAGrZaD1SxzSqeogMhkMSSAkgAQKCCgMqsyvTWJYjsrjOrjsrQfCe78H0welzvTaxR2DzJMXKavVWtkzv3vN6fGjRXZT2mfNux47VSTHSAiCQtjCu0UOJEDxKOxxN0nQyXZ7GpNatzt+DXMKy6zs9R5T1fn63a8mux8+irefn99Fu5rlc59GKFZFYDLEgQhlcssRAXLStlooFl60hPZEHnuGSCJCQQgIVQwSgSKXVqexHR3SwdlcZ1dB4L33gOmRuw7tYtVNUc8d6Z152u+ivfef8AQeZOpXbR0uSiujHTUc2hoi2vOqKHouYM1156NXG6c6XyTIOYrqVuBFljc/ZjuEBFzd63yHruHa/bi2oyuOmPnkavc0itc6uNClxzg0pRLLVSDABJICAgkkBJK9iQePQwGDBCSRRIEggKCpVmVqsdLEaxLB2V7HZXQeG9z5HUq7NGnOia2hklcvBptp68/f8AmfTeZrqczonbylXo+UqLddnpsy6sedjPpMZbLTVVjSUGGR1ZB0ZN8oK1Rsr1XIBCN6/x/ruHXVuw7qaGdOfz/Nsx7kBkAEEIimSJAQSSEECkQoJbaZJ0LTtmTh1JEowGICCKQAEVQQVZlYsdLEeyuyyx0sRnV7E8f7Dxum67K2NbTTTZZXUq82m2rePoHlvVeTs1dDgeg3ceTbVjtm11Xk5m3LNV2VrnWh8ekat0A6vIa7s1znSDp5wCoJAQED+q8n6nh139Dn9BHkPXHhOf2uRqILbUyjo3HInc0Hm29RZZ5ez0zHnLe+ycS3rQ59myGVr4UmyFUB8/okkDBIIgICCIyFZEpnR1ssrsR7arbHsSy5dlbUr8V7Xw2pqaiTW7NQE0rStlFbVn0PyfrfH2ZvS+W7du7BpwZ9FenCkvWyRKrVjnVUek1TPfD2V2s9XznTz9PDzx177rgL6m+zyD+xevH2+uZPLd/ZqxvLpaZ0DJVOXXTvnkl41mo2BEjRVjSVI5iuWlaZoMuWazLim0y4TtEvJknLqYDEkhAQQEVK7KorINNZXYWOjllldty9iPqO6vrNPg/eeA1LAksYCUZJIld7Z37vx3s/N3PE3TZqXc/pYefqy7MytbsdGzWco2Lm4lsealivk27F2dct41z1fOWNKWPJaxbJqqXNNV3Q42DJnYkMtdWiWZpfEoNwWsvJVMmbAREBiyCRFYABBBIcgg51JIsIJBJEEBKrahCDTWV2FlldiWWVW6ljo+s2Oj6zR4P6HTrPgrvY2az5PZ6M3PF1dA2Z9BsldWWaqFg3zz8L03Nz288Lpw9bczrZNudZec7WMMi6PI/R5uxj0ejl6+vl1EHpiGRRCJZIZRCJZJFkgzZBASQkBgAiWSQgkWSCJJCAiACASQ5EkmjBIMBJBCCCWVWVUCIPZXYWuj2PbVZZa9dmsWsrbyRJYrNNZUmVJDLGWSsqjNcV1retTWczn9vyLfSzasue1Yi52ViwzVtJZbQ0npLa7HK27MTbZzTqdIYjqbBmKaBSatiNZBIQESySAkkCSSyQEkEskkAiBEgAYLJDkRZNNBIMkICpBApptpIVYayuwtsre5e2qzUtsqt1ix623lipsJBJIFJKyhAOezEMojgDHL25cTxfU5vPv6LRx+hbKb6c7UgwxWSsoCesuybJyhMzao1K6DTZKSCSSAIiWPRNTbMurriAiyAiWAiJIAiSWAyBJCSAkgBIDjQSaaCQwECIFkEJTbSEqR7K7C10e5eyuzWbLKrNZtZG3hyhpipscQzRrNOdRZZz2DFIK9W8rxd/nF4CWvjuWKmpQQMhWwEwseHe6XG7N4yA5rVWDNocSrCjDRTBggVgDpyTeehBN4IgWSSIJFgIiSCCJCSQggICDiRTNHFp4W8aFzLvO+/k2HUTHiNSYekt2nnNHas4kXt18VrOoOStz16+ZmN2HnbF0+m4Ms9Xr8X6VO2Va5Sq1OfUNWuNFFerI3O1nNwexwcds5Im7CTQc2FKaUiOCGu/Mdjuef9BriQRhIDKoaKpMskADAo6rCAA6TZtG8mAIYIsgkSSEEkSQKYIhAhJAcEpJrJhur9HBBuqz1ztm075JytWc6eljYivWAMBCoADWJj1ZM6p7fI7wistje08f7pBYjotdmfl1FceaF5TeM/O14efSrg9XlugrsSatam9Q6irkouQ254ro1Um71Xj/X74tJOZGDSpGAZJQVlpVKICkHZSrY9HntTpLw1s7w4AO3VyQnVPJVfQbPINJ9Bt8p6qUwCDBArAvnlhrB09Gd0o5Onm47HRj1er59Jq1V0VZblVaQlWnFNPEawVvUU49GTOuh1KdOs0zfs59l9Lj1a5Oxqsrqaceouk3h8WnnzWdKjjpy8diTqAYJbRerKTY9bjpySEc+0rKJd7Xwvt9cbpJghklAMoiCIsgFYFIdbCCFPO3mzyQarWZEIyhRkmcWIU63vfA+8zoxZKYIEAHD31M9Cc7Zzs6y8/dzbmbOdr9XgzdXk+tzrLd1asd8yzl8u+bk7ef04dPRnt7eaVFDJb2+/wAfRi1Snn6GolWenpbGX1/L01siCtlx0ljYkTBfg59Rnu511SIM9ZJCuPRZoemwYpFZYhW8ZK/beI9jrltIGJEYyqYKIIgAwCupWlldQGAsVzzXN9D5/eAJVT1gIlViAKFO97Lx/rcdHCzNaLAxRXPpDT0jHoynP5nUvvPhdbvdXpyw6np59kx24Z0oxW0ZYM1tXfydJre3rHn/AEVuvn6JUU59Uosyyqs016oQ+v5bhq5a3OXG5msqx0r830uFOnW5r1XTxTKYJKRJZTLVA1bSq5ljMjlXqPM97XPuqZnKMBmvXbVTqZCwgKstJXYgskh3rsrN473Xi9ZzIV1mIKhkiggY3+l8jpl9bq8XozfYzmb86eJJeMwrvobPZ6KzDrlcmkpBKLKraeV1uPNUUaenJ5bv9+vXOzNfXnoNGTSV1tWU576pqvq8v0HTl0LEt9Hzgkz56Ksbn0oy6fNzeSmyrPWuyiyy01srwQMEIICMjBBULIw3V5Wy59aQZzVLK86uqMQgGgCsMslVQRFEEpsqNXec7/Ps8nWybwFYIqvAALV1lRla3O8dv0PkPW8+jRZnWCi/bvtm6mLXY9dTQaLM6pUmOUrV1bOjoiyCi9JqgOis1Kj1VrY6Iiv6Xznq+nnuDZu3kFR0c9rn0cuaxcN15+harqlzMh1l7KrZWIKyEADKKyEcQgYEYihPfPn0OQR1zpbaGLa7KkggoMssrhEIAVkhCjk8FXsxdOcBUClLJBC4rIJUy6/XeO9bjpfFnPd9UnTrk7MhhxyS2LJqVZpM6zdyRNwkuEqklCSLWkk0tEggks6HqZO/iSiS83ukrB52Tj6OaZM9hVImQyXL2yK5kUyQVJBDIlhkCZFmWRPXdaS8oJMaqSQMkDJLFkiBJCoyLJJBaSvLceTpiLIiJJYskHkgzSS3+tk57uknPp//xAAtEAABAwMCBQQCAwEBAQAAAAABAAIDBBAREjEgITAyMwUTIkE0QBQjUEJDJP/aAAgBAQABBQLKz+tjoy1TWKCqZLau/IiZ7j44GMGyAvvYbP7WdqPAByGwVS69R3W+2dii3tL5OKI4NbzqGwSOTaJ5TKAJlNE1ANaMoEuVZUGMk54g5ZWVn9MDoSztYpJnPT+2An3IfHXfkUnmWVnTYWC0/F/Y3t4IxlHbKypYhgi1RwReNR72n83C1pcmQBthqTspuSnZAbhycdLWVHuS1zsz8eUCsrKys9YdCSVkalqXPu/tpvLB4q78il8uSLbr7+z8Ss5TuxnbY2BKGcPcWr3WgPeXEolVG9vuDxKPe1V+RwQxa00xxoFrlgLmECmkNeTlS1TWKWZ0ioPLVHM/SysrKz+m97YxLWErOULv7aXyweOu/IpvMs5TRzxz+97u7WdtjZpwveWVIPlss5X3PwU3hUe9q38nhymnnLI6NwrHJtUppHsElQ94t6ePnP5uBrHOQpj0MrKys2ysrKys9Ges0lzy4oIXf2Uvlg8dd+RT+UAmwJFtSysrUsrOFlM4MrnmbvzYqo2vS+FM3tX/AJPEFUc4kx2l3uGWG/p6ecus2J7kymaEQAMdTKysrKygh0JvLYcD+2l8sPjrR/fAP7Nrfb0G2JWpB6yslByacgoI2n3tnKqO29J4Uy/qH5HHL+PanH/zoDKbTuKgi0Rfx2r+MxNia0onl/znrZsEEOhN5VDDqTo/6heTtpfLD460/wB8LvnYuWparEBFgWhDUEHlZsHcEnb92qOy9H4k2/qXm45/Dal8LKclNa1thyjtm2Ee4cv0Ah0ZvK0ZLW6QRlHez+yl8sPjrfyIWHUSnOwtRXNcuMHCDhwv8f24oqftvRdibf1PycUdOSJI2lnsMXssUQABKzhfZ5M+1zC5kHbtRd1TcIdGXy0wDpByTs6TvZ/bS+WHx1Dc1ITk5F2FqWte6FrJXyXyWSsrKBTLGzvDbPKbsvQ9qbf1TdYK0uWlyZC5yjiaxBPQ5HGEOTEcWls42O5WyPPqm46AtL5IGOcXkhSTjF39tL5YfHN5U8pxRRygE1y1oyhe8veQkBWRZrsLexK/8XZvL23oLNv6psoce0ju3GW8luZLbphOhYwmZKkd8soYxusrVlal9dQ8AQ6EvkY4sMcjscD+2l8sPjnfifOVIU56Lk7khlZysFaStIWBYLJQcozmxRz7OrnnCKkHwvQbpt/VPGoOca3Wy2s/s+k3xYWUxP3B5G+cL7PPqu4B0ZPIm+Hgf20vlh8dT+Q3kJN9C0rSsLCwtKxxRnmij4URZ/Zeg701C3qfhVO7EWcndHARWeWcsHJowufsNK2TPiz6ys25rVkZR6ruAdD6k8i/8eB/bS+aHxzfku5AjJwj1GHms4QBdH7bGB7tTuSdzF6HyJqFvUvx1T82LZFEoklMytitX9QNnu0sJyisrdE4s7rO6n1J3r/xVM3XLVt0yp3bS+aHxyD++RaUerlUoEg9qJqc5rWyP1IrfhofKmoW9Q/FVNtzRKDsoIJpIMpblxC1IpnN05+eUSsYRKKx13dT6f3r/wAVSP0S1T9cqd203mh8bvKd0/qlURy4kNFT8rO3R2vR+ZNQtXfiqmKzzQWpZWpbtCNqfue/U65WV9LPVd1Ds/vR8Cp2uMkkEgs7tpvNB2PP96Kej1CqeQskLtRqTg5RttwUnmTULVf46hPJA23WbZtlFZ+KBws8GeWVnqu6h2f3NY5yEMjoYqLCDAG1dQXFO7aXzQdjvOinI9VvcOaq/MjzRW3BTeVNQtP4VFusrnb7Jtm+eDKLlm+eq7fpntd3RvdG6nnEjdlLU6pXdydtS+an7Hn/AOkrCcncRcFnPE8c43EKY6n5RRySUd7Qd6ahaXxqPu4AVlZvm+VqWpFyz+gd+me13co/BTyO9yN2ah24BJk5Kl80HZUOxU7hwITnlF3C4rZGVCVNmBPAOEp29ou5NQs7td3N3zxalqWpaln9Y9R3a7dQ846cH3oITrMbctaGqfek80HbVfks7ZXJ0oCMrUHKNwcSMIooqTkY2scva+UeccZWU7uszcbNQsVL5AsrUtS1LP8AhDid2iMvTKc5haGpnd/0/vJwp96XzU/bU/ks7Koua2CKSd2NMuPjun8wbEcw1aAscA4TZ3dZqZ2sQvUeb/IHC/splnmzvb5P/V3cplS+an7Kk/8A0xHLHsDg6Mxgx89KjbkzchbCwsLHD9orUFrRejzu1R9jEL1fKp/QwUInlCnehSuQpf1Bwv7ILNdgu5SjzkrKlVN5qfsq/wAilfZxRBK0KMKYfHgxwCxWo9Bqg8TE29f+V0MOQikKFPIhSuQpEKRqFM1CEL21oWlaVjqHbjHDJ44VlZUx56+ZKypVTean7Kv8iE4kKcLZUbsqXI4A9ByzcLCft0AqbwsTb+oxP/kaHL23oU7yhSuQpEKRqFK1CAL2l7YWgLSsLH6Z24BccMvjjKytSe8GLKyiVJtTeam7Kv8AIB5xnUx+zinFUxGmb5WJQRCa5Zu1U4wn78GCvbehTyFCkem0TlBBpjDMIXenNC0BaAtKx18LSeo7bgFxwy+JqysrKytS1p/bTeam7Kv8hUbvg8pxTk0JvIFYuQmm7VO9zYvbD0KJyFCEKJiFKwIQNXtNWgLAQHE/pYWkrQVoK9te2tAWkLA67tri4Q4ZvECtSys8D+2m81N2Vf5CpD/Y9OtHHkO+KLgvcC1EpznBMcXIXp26pJYWyMhgbF0W78LlpK0rQtC0LQFpCwP2XcAuEOGfw8ZaSKaCT3YBhlTRzOm/iTKGmkYeZa8IoyvaGv1kQRlNZCxOmaEcvWEL0WNXDhaVpWlaQsf47uMIWF6jwYWklCGQptHIU2gKbQMTaWMIRNCa0XNpGamvCKYOZYCHDBQHCFTHmxwWP9B3ALhCw4HRswImBaRxDhwqiJPamBFOC0jjpz8wmvwhz/z3b3FwhYcOFhYWOjlbqeFBPR6ETsSIIHCEiD2/5rt7i4QsOrmxKzeZ+htRVaJM5aegDzbtwZWorWV7i9xe4FrC1D/FO9xcIWHTys2zwbCvn0sfkmlfqhKdxg/OPt4M9EOK1rf/AATvcIWCFh+jhSuVc8vl3MJ0ND8rUieL7pzmK5Fgek04P+Ad7jgHSFieHKbu44E8mlr+a0r/AIYejRHMPA4WHRKY7P8AiDgFghbPAbE3AsVuQpnqrf8AB21sIG4N8L/j07w/oRnD/wBeWo0E1L1/KkTasr+U1fyGp9TgGsev5EhUc7kJ2IELUF7rAv5LEatfzV/OcjWSKStkRqZHLMqpq5gi/nQqCdkp+0eJoUjsCZyrN/r6sLYQ3vIvTOz9AIHI/Ve7S08zhYQCxaZyhbqOnCwSgwDhJtlPfhEkmmj539LZ8PtFbWJs0ZJOFI5HmZTqksLC4v2I7enb9QrNwoj+tUOvhf8AScVI7nTNxEQgEeIop9o26WXpG6KZtyjbCHIPKfvIdLLfYuODViztvT3YqP0PprsJ9fhfz3r+c9Cvej6g9GulK/lzL+VKv5kqbXyBM9QYVHI2QdF5y5Rw5UzsKHm4nAcS5BuXAYHQKKeohmS8Tdch5NbYlEooBNHJ5TitzVu+NnbNOeAn5cDt6P8AJHAEekETyaqtmiXPQLsIPXp0uJeg4/FjS9wibGHuUhUCcU5UwzJwngKcU5UbeZv6fCfechY2aMo8lsHlSOQVScyXbcpjNXCeapjpqG7cB6gVezVFxkolAqjP93Q0a0GtjEjk8qban2TyqPtuASnt0guCzcpyKgbojDHOQpnJrGxik7XIJ5sG5WcJoT3JxR5lxwDwbOuHHFysJvlZtYrfonheNTDyJ4cpxsFQjM/G1upAaQ8qQpym2g2+nqlGIsZQheUIA1PkDBO/Kyo9kU5OVNC+WRlOAuTUXJzlS8oDusCxcmtyicBzk85QU7sDgcEHcRR5oLZ0R+N9uieKtZpm4SeD0wZqOPtRKKfu9TbQo813Op6XSzS1gLlI9POVOfi3eO55qnoMpoaxpNibM5Rt7it05NGVnCe7KcpnaUFM7L+FwTeYvm29nKnOY/0vUG/BE9D0p2JuMlFBSp6lUSjp5J1T0sdO0pxTinlOcpymbt2WCVS0wjBNiU4olN7vpljyWMonCJRRU0muTVhnGRha+TXZGbboWcqE5htlBHjPHO3VEeAnhppNEgqyhVNTZWO4XuwRzClRGSPT3yKCgiiQGAUU4p5TinAKbdqp4XyltLGxNxlGzkTanbrlcm7LdE4W6daslwFI749HSgOF23px/qsUOgbG4vVN0T2J4m76ihIU16pZdYu7mgUSgx8roYWxAXJWecifZxTYZJ30/poagA0PUYxcpyNvTm5lcm7InCJsVK8Ma9xc4rOT1zt6aedjYL74TxA29TZh3DhYsLtKo34kubZyQ0NaVlAo25AvITzzDS8x0K0hgyspyHMlFFG/p4/rdunHCNsJxVTJrcnIfofVA7E/AEeI9Cvbqp+I2F2qE4fcoqGE6i/nlEIclJKvcT3oyJjDK+CEQhFG4sSs8FGMQInCK3QbhPcqqXSLOQsOvTnTUN2sULEcR45BqYeR4xcJiZ2WKjYBG2X5Oatayspyc7CdKUXr04Em54C5ErKLkCsZTRpZsNyeZa1SHlI/S17i91nXHRHFnS6F2pljYFZR4Tb74atuio4hwtUXjs/mndrW/IbTBBxCzYp60hUXiseA2KIvS/KX7ejswWkKrXnVd1x0RxPVA7MFj0Tb74fUx/d02qHx2//EACQRAAICAQQDAAMBAQAAAAAAAAABAhEQEiAwMQMhQARBURMy/9oACAEDAQE/Aa40tlljIre8LEu+BGkrDfLWyy8sjlYWGUJYl3seyzUWXsUb5XsQyPWHIUjUahPDzPvCw99Gli8bFBc0tiGRL3Rlsn3hdDHs0mhihhfA9iHiyyy8rZPvC6GMSs/zFDKwvglsQy8UaSsp7J94j0MZHvLwh/DLYiQhLfrFbxPEehjI95YvjexEsR3M02R6xPEeh4j2Xiyy8Xiy+V7IkhEdzEIsliBLCLLLLxZZZZfK8UaREhCLwzULCHh4gSzZZZZZfxVldkuxHtn6I9FFFZZY8QJcl/BYuyXYhEiPWxjfrbAnssss1Flll89llkSXZEiSIvYyU6kaka0azWRmXeJbaKZpNJpNPNZeIj7NVEHZITo1fzPkfobxRpNIlmjSUV8L2ajUWxXhnhlXov0RyyRLxlfW9lFFGk0mgaSIMjseKRoNBpZpK+tbGdsSxfHQ/qjmRBFcz5JM1Go1s1Go1movY1hZSsjvffyS7IeFskqdb0PDxEZ2IjvffC+OHirsfpEu9ji1lHbI+GTJqpUI6GRWFshFp+8y751srE36H2KDZH8f+kYRiebseI+K+yMFHEncmRwvYhcE+dbpi8YlQhnk9sj43Ij4tOZP1hCViEhcE+J7r4EMXj/Yh587qGEsR98UhcL3x4Vt/Jl6oRdEfYlXExfBHciW/wDI/wCiI+zx4fC+N7oY/8QAIREAAgICAwEBAQEBAAAAAAAAAAECERAgEjAxA0ATIUH/2gAIAQIBAT8BvrctErOJE+j0Q9FiPmkdGzmW8RWl9N6UccxPp7loXo8rMfNI5aHE4iiKIvcuSWl9MdGRPp7hRKOJxGtY+DH7iO9o5If1Q/o3vZe0B5ZEmcdmtI+DH7iOjkj+qHP8UBiwyJRRRRRWHpHD9xEk6P6Dm3q0UV3Q0ZErdrSAyXoiJPzKysUUV2w0kQ6KKzHEvRCJ+bVmu6GkiGH0PEcT9IiJeFFFFFFFZrthpIhh9DwsT9IixRRWKxRRRXbHFo5kvCHmazQ9Vj6Ec0UUUV+JF4ofhHwoeHi+j6EP0/8ACiiiXhHzDIktUtfoQ2oooor8FFFEiPmGRJbUcTicSUBKsLWy0cjkcjl3VmRHzDIjRWYelZssebORbL/LRRWk0L0esfp+1a2WcjmJtjHqzk0f0P6I5o5Iv8yFs3hHhez3UmJ3+RC1lmJJ7tdEeyMTicTgjicDgcDiVq8v/Oh/kj4OaQt2LSQkedP/ADpXXKWF5per+iQv9Q/D0RJ7SarP/O97R9F4XQ/qOTZDLmOTeEh4f+dSH3PaJzHmI5pEp3mPuWPqQ8LdatFD6KOWvy9w32IfSt5d3yQz0fWh/gnsxbw8GLwfY/wTx//EAC8QAAECBQIFBQACAQUAAAAAAAEAAhARICEwMXESIjJAUQNBUGGBYJEjUmJyobH/2gAIAQEABj8C7+65bqWhgVwryaNVeJw3UleoUu3rCt4VmlXIC5nLp/tWACtdbFFjff3+F8lXKKCaigrQnUUKZGiZdeIobtS/eqwU3n8UwBDVWcpl2imQr2CDR0o/B3N/CtYRKCajXKJruIWupxFDaX703MgpWkuUrSO8JNuVzaQf8DNxUmWpKCaihGVRrsEEVOIobS7AOE2IVwFZt0H8CloInZP3psFzHui1n9qZNRQTUUFbsBSKBScHpmAK9QmhxRjYLmM1Jqv3Tt6ygmooKfYjZSiMP5g9OPqwsr2TrrUr3Vh3zt4AnRbUFBNRxWOFkLw/cI2welH1R9LmsFJogfgXboBSClQYNRUz2TcBpbtXM2TJ+FoulOlQFaiXeO3UirohvvQUE1HBaa98N1+xujQ6lkNFoVoV4WkzBoUlqnUCGsL967dTb7IDVcLKDBqNNldWC1xjeg0OpZAUXVk1Xg6a1gPgnbqbTJOebmkoIIiv7jc03o/aDQ6lu8BC6sIgxK0UoF3wLt4HekoJqKurdj+wmYGg7UjemUZVExl37t4ftJQTUezElxOurwNH5T+wNAVlJGEogV6927eDd4ALeBQTU49lop6UHC6Brn5QiFLxHXvzvBu8NNUZxCandiQrpmAUvgcfEfZE/AlGDd4CQKmWxCCI7GYVymj6wNpftAwvhl8EUVyglBvAZzU/VP4paBFrbNgUEE/sRD8wNpftAwt8WUVNpU9ID02aTujAoIJ2/ZBF3nA3el23x5i/dATt4QP3CyIQQTt8V1aEsw3pKPxx2j6g+kEHOsiOELlCcggn7oQuY8PvUZiy5VfMKXb/ABx2RkuZcIHsgpIwcggn7oIq1h5XCXSU1ZA9qKX7/HHZOgEN1L7Rg5BBP3jyFTMR2rdqX79joV0wuVr3LtkYBftDkEE/dcPdtpfh0K6Yaq5K910rTvnbIxa7yET5iU1BepuhVLtW0lwaZFdJXTDVXJWi6Vp8M7ahnkUFNQXqbwBomfKnid6n+kKfmnRdJWkNUB8m7bAU2HqbwI8Z+G4adU1rFcq60Wgo07LSvTvH7YWw9T/lisFcLSgItK+/Pzr9sFghylXTy1swSuhTQJEeUL/JMLqXspNCvSfn37Q0XTC5V1otMdsBV/n+kLTLxD+NzbjbRf8AhgA/cQ/uvWOn8FP/AEplCfthCH8NkiPYZG/w0lEnI3+GmAxO+KkBNey9lzNWhWhVgrQ5xHVar3VmroVmiHUV1ldZ/tAeqeYLUqTMck1sBiknD7+In2vFQ5+OaJx/7v8AyDuyl20qJUDKBQ0YycfL/cSPrsprlaukL2VwCukK0l1rrK61eRXM2SmwzxGE3WCk1OiGhSyChrfJUsYGAVDs/o4NYy84pBeTExn4yl1HE4WGTbAAaZpvZz8Y2b4ZLlFZNFlzHAArBXICtqiarKfZt37MhSxM3wW08q2PnM1y2wDhbZc5Voj7xy85ZwCHZ74hgtg4W3KHGrDFxetp4UmiQpaPrDKG1U8TduzDvGLfPy2HlWHN5xWE1xOu6oYpqeC0JxvQ3s3DE0heyuFY4bLmPCtOI/athtp5XNzKTRW0YeEQa34VwyyOtcgF5PnFyNmp+sZ/Sk0SGEu8DBNTPZuHaNf5yiqSkMMmqfqn8UmiQxk4Jew7SXntD9ZQag52ilRajhC8nzlFchqe1b2hCllFHGdYTCvR0rpVgE5zszW/VRJUz2oKB7Rwyt2oliO+Vs6+H27dvaA/WVu0f//EACoQAAIBBAIDAAICAgMBAQAAAAABERAhMUFRYSBxoTCBQJFQscHR4fDx/9oACAEBAAE/IaEkkkkk/nkTPIlAhCqhwlLQhY8/I8mKufKiARxOy0F2sQllKJJe9HqEMmA1FK8sJmws2FmMItrAnoQlXCEX7EnyglUdicKMh3ZOM8UdDz6RUFRIV2823VpLiGUP9kqQ0CXvpDjcWABiTSdCgK6BzS2PwdFFBCSSSSSSSSSSSSSaSSZ8RVRZ16EP9HCPgEoS/wBR8qLjaDkT7C2GxtbFNDgj7xSStk3G4Mk3xYUzQL7ji0kbRkkovYUKYhL9mVLNl5FSVFhXkfw5ixPeiFGbfLdxbJfwhzZwiS52kiRZ2aEg9FC5WS8sUpwjzyejqPNMVKiqySSSSSfGSSRBCqhCFn9QWP0kTNPiLi+A+VFiPouWnobe1BO2BFXhFxXIyJtEkzRcOSRPY6wYYg01kd12H7oeWMTJ/QrtIqxkUdF3rF4Cx47JQnsQJH2pkNANuULGXC0KaTRFYhXCna1tiX/xB/d0SNvCJ93A6usEUTYgqCEkkkkkkkk0QhCFVEMSJuz52N2luXQqfMfEfEfOhQbNOBj5ODkYoQbm2zYsST/UOFKsTYwHe4hpdxrEXCcM2oeSNE4dh3loktDUyeKzN0C8BI9vinQ1IOLgBtzsa3sDCQi92XA6ETSZ3Af+yPwyOy0jXSIIIIIpNCqJ8gJiEIQqIgHdWbEmTfYqip8p8R8R86pmEQk0YjI3GRvNhNtluxG9RIooQ3aH5eR4P2N8DgkJ3Dshon0O26ILfQl7smmy4FSVLfSvPI/V4pAOUyCiUKqEzYSJBy65l9s3E4EiwujHkQQQQQQQQRSfwAEIQhUSPriFQq/OfEfMSv6Q1BLnLoiYoSxNcbguEVsRyJXgYMWUIyiCKZY6sSkNLdtBtRLJKhuY9j2YJ9U12f7hGQqL8/NH3VY2aijHhJdKOykTMEpqWxJko25wYCUExZkv7IIIIIIIIIIHSaJ8AhCEIQj6Yhy5RibNq/B8Z8R8w1L6QyCqlDnmlwxo7Y2TBhYyJhO+B7yPBZ5JvYe5GUN3QrobvZki68Fse72IzQqJDuV80SSuprersXxwRJCSI2P7TMuw5SJNXUF44HPIiVzsZLOCCCCCCCCCBoaGhqiEoQhCEIQj6Z3Yx6cCID0i5CcYmvymH0fMfCjiJECppC7YkmW2JqjHS1AyJI0PA12MpOyLnoVlq5Ykyfg+8RmhUW75FckzASSS1BChWRdhJJZYlAl2Gjq5dyTGuCIBy7IfYxwk3DehoS4cMoJ00QQQQQQQQQNDQ0JYgSqIQhCohH2znBg90VshtwWMuK/MfEfEXbiwiShFqM6DuyK2dpoP6k8RPaj3RAQXqxseFY1cXrAd44RduWOUP08V9QjNCot33ROww1f9QnOPkZSwwPYYl5bLvQN/yyEG2yQmEJRNi5CuJS0sIdWrgmW4EZsJcrciJJgWtdjunJFZj8DVWhoxoqEIQhCFRo+uLbYl/RBEM8wIXnDZJJJ8xh9HxGUKtTglcCG5ToJhLLbI8CTihJmCBzkxsy+y8NE0Ih3PZfF4NZRGSFRb/bozdJHPIjMDpZJSbFkCbmswJQXG2MGI7bJvDsLjah8EFNm6sDnjZA0oUYT0cmx6LoSQxuIN+ceDGYiEhVEIQhCFg+uX4Akw0XJltipJ8R8R8JI2DixQuQSqEWuyC5bjAbci5hCRYQpoSsMnESBu7GlYLU8o7yYzxJB6PBrHQjIVEv0TQSLzD0NJoaxPKE9lZ8jaaTTGnEG24XY3LtcSERdj5XEIuJppZgxE5FO4ROIMKERN2WOi7ecDNrP9/jdMBCFQhCEIQjTPsCPgi8PiPiPgFk0NFtIbO5NGV6VSgRIIFRDEFAyMYdx6sOCUz5fEkZVKfYrJFzIGlY7ogwuM4gSJJRdoQZ0QKRwZobMM2WSUBodg0Mx+xtFKkcHg9R/wujpgKioQhCEIRsfYELDsoRgkb+qg+AWR3blwpQZBBH4Gq4U6L1hbpllwJInHhpGWR4EeDXhGVSZ8JSwMhy4aghrkjCsamBRER5N+Byk5G5cGLmZ08jl7ZESyIYnI5XTuKUEJkTkjyM5fhBHhAx1IQhCEIQhCHl6PqCH9AiVsK7FvjF1HoD5BHIElxQsDH4R5TRD23K0LNk+yYLIcIa064GnI7uB49KOjWevEWegY0byMnzgx7ciNLludkHIs3n2PIjVhKQssPDkVqTkh4UIzg1C9hjVjBcKzImlm431+JjIMqIQhCohCEPL0feo/qpC5QgZZLWtTJSfIb3IkhozH5PzRpwffux4aWk2WSOW1Bc3jUZVJPppCv9y3sTCGSkswKN7jVoTSlmBuhxMjJllLQzLExuWTyPwy9RAuxYhH42My8EIQhCEI+I+2n0qPd5J3ZLuRTNS/HSzz+FP8CQyS8OX8STZPLG+ROD3YeatHs8RJXQpJJtKdxjfAbj0K6+ixtQSkrULsluBnYtSXsk9oayZGhu1S/wAvIQhCEIQhCEfEfWfLQXLsxcJ3UUESVpDW4be6PQPzmY+aXimXiiCCCCKNWIL3DqI2HCIRBrmDbzQ8uv0eIso70ePQTceob2ckp7uXDGxS86MLj91Nomi1GDlSVyNV+YQhCEIQhCEfIz7BYiMmS9OHJCk27MQ68gefZ4Z/ERpeBYZSxLGXjIlsThRR1YrSRcMWIeqGTdARqxkoxo8ZJPtjyNRNyUMhLhVOFJLdjpSEif4MhCEIQhCEfIzJ7pL1oyZmeUmTWomZa67IkksRqzKo/kJKMD6LwiXgS3gnw0IcXCDAl4JgsxOatTQ8RSyZi5y2Za2mRmYCFlHTFhPDY8KXDbExu1E+xpyRGWxMn8K/JlRCEIQhCEI+sZRCNMuX0wF7/wBCVkJ4LgFzDCZ99H8wwMrotDqAZYnTJMtoSrmJOSbYmK6m5BmoWXHHYiVEiKNl5GuXGarwr7PmMzGpI9ssZEhRIbE/y3mqEKhCFRH3h08bEFiuhQ0Eg6xCdvYlYWyJKHn20/xCB+AhZNsaEsGRPmy7E2ll4vNDS+WrjCpksacMSC8LdxxCGLIr/VM1GZl3rRkY1sR3/wAC8VQhCFQhCEfSMguAinTmxgBPFkPKp3I3lGfsMPyEQY5jUnsxmsOcRt9mEaNZagsRcR4qRRCoY6TyPkIpQjoGlNGZDTSMarB/MkknoT8f1GCYZ0kaCJ2z/E6PFUIQhUIQqfcHhmeRTHDp2a2G2y8WKtfkG/tm4NwMvDY8FyEwKfqMQhKhofgeE2Nmxjo/E0+syMKMSPb5STROx/UYBhjMIayUi4LfsX0E8J/QlEolIcEfyZKoQhCoQhU+gPCOZwLM0sTrYSKMqo+Q+qT3sSVTaGiJkIZjYaHYbY5OGSDDdbbCTbLXqx+OY39ZkYVnZXJSP/xBMwxokhrJXsG8zFNBDT+hIhUCBDiiCCCCCCPwP8EqEKhCFT6xFI5OhBciZfWNQHxD/wB2k9JViNF9roMrInBeGb0TGh1Kj980SbNtNZpJhhOwH/ZRnhGx/RDHd4HsJCqlxjSOs6SHFEEEEfiglwdP5hUVCFQhCEfbHodTFDlUDGfdpLNu1YYZrDMBYOtEDJ/YxWYhGZPqZXLZyENBvGxTI/6yENCRoSdUlzAl45DGqx4QyXB2DpO5HsQ5px6OoQuP4EqkKohCEW+6QDEyXhkPqMZ9SjFFYartCpBVkTMjX2biIZBLLghBCI4IKjsQWu+RBBBHivkVvB0EyfJ7keaPWdCLcfyMaqhCqIQhH3fwPyYS21OR6kJgoNMa3DZE9pYIbJNl0SBuUiLXPbEDz/ZkGz7EzuhmSVBUIQqMeYt4QyGTJHuJaSRY/wAPrRCEIVRUIVAlwxYTGNYzSgaBDkaeYpRDSErDFEibW1g66ZBfiFtwIXBMJUQqoeSCQhf4F/mzqqEKoqEId1DGP+GYBRIwkQQQQQJRjRFGttsgdi+PAp6OgiqESYnI8H6gySV/khUIVRUKrv4aBC8XSRqNwh4IZTK4Ehib8LpInT2xiHGYMcsJGuhNPD/C/wDAPyFQhVFQvxt0SQDdiOkSL2WYOWGimsNCjJJGxCJFNW00hcgqyLsIyNPtUuhibsXISP8Aiv8AG/KVCFUVC/Bn1RwHQxkSHaxa4Ofm7sLiy2QnKyhGhtksSpJJE79DT4EiCfnLEj1E0kr/AAOSqqKoqF5u7ijGMkgglJwO4tNCUFGYh8iFnZ3FEk0kk0Jh0Lwt0p/DbXh/y58xUVCEKhCF5LEmM0iGzIlRwFbkybYp/pDdwxInZGq4ZC4JHReEZ6Uks6o2KpgYTJ8t0LWNr/APNVQhCoQ1E8kOaoxgWCLAzJASMaBIRJ6P3ThCXCUy6ErQOFyZDGyakUNQzqBp9H4saovCSSSRux+4/hT5IbMI10h/8kaV+hPJOwVw/sGngLCj+ibq5Q24loaUpqBJ0HmKNOJMh/7Sa0/sbcL2c9L0YbV6GsfUWWAOfYJV5F/4w3sbavgdR5FZjY2Nkd2WBF2A1pq40JNECkDKxQkdDa6yN6VTFRkfgY2NsiX/ABpAXjeWOhKWWWRWRagnnpCRBswrI7l0bglsViI9jgRCZEkmFggSSpE1twiZqNVc0Bal29C93ECwuqIpRoSiG4BmY8L6XgvGB0kYQbHgxLTqn+DJJJCkDLnCPiJXkjRNBF2Zd6ECqdzA2bGHJmzkSPDnpqWZN8jpmMbEEvMlY46sVce5hVjQiSKxlyo5yBfB+G/J0ZNEx3EoHddCWj+1k+BfGUhtFJlifobP/FCSHZjVUyF2RByn4JJJlR5VE0pIaQ+S8HVoTdLbyRHCjqx0dDDEX7HX0AFgmkaLqkSoNRyDQWibpEjt13cUirCiSSaSXIonqmwqzChK0+DGMkkY1KJ59iFJZHT9n7Yy3Y7bDdpoZHa38EkDMhzdkgjsY8nkfPs5DEkOCj8Gq6xydjVlUlNh9XUmb0rdsY9xsexoVCdmosRbliyrUobUJRSTAVAZWTErismhonb24Gmp5MFyprwYx0Qxrkcqu4lCGTRskmlfov8A1PKaITOlstsjEHZaJCSaBr/Z2RK5dznR0aQjZhBPgQ2JGrUdLwXM5UyxzDnSxYyeTL+exrowILIuxrEFgSOREoI1LGuku+B5bfPh/WzGaNSheDUtYY7tvwZFrehj8Eh+Dq/AxEs7ReNpjE0ZIxKNUQKqSSSSRT2+wVBQT2oa8cNh5IDsTYKTSx7L16CIBD0Go2J27uloYYeRLMaO70XT9CLEKkqwkv2Llo8jHGjQiRLFFMz9YYiQfhMrZQprhidJq0GoYXG5XDJGdVeRpiReLH4kIkmsXjIo2NjBkiJbxckkkkkkkhQViQmB5pNZjF4kZp0NNCWzSHJvELAsBV2UXFCxDY2I7FdsdG0KUsjSpN0HdidYhcgxDyLFCJVxohIGmwtFsxybjFnlE4DKRCZJI4De3g5NQQLsmQQ6vzY/BEEvPQOg3RjGMTExPSCSSSSSSSQZjTkdJ2RNnYsZa15WIhNs4xap3xCJEvApkO9BGSv9NBuk0cM/2DsnoW7Y7saAncUsItjSRSbZbWFgv3Jlz5Ma0lqmbVx04UnEwZZdpyqxpJDLC4SwvwHmqp2yiywxk0GxsYh2ZJnGYe0GJySSSaAwPIwyJJfBGNKEE32QuJElwqWrMjzRPakZkSWNmwXOTdiQIJdUYY1b2rXdkSuKSw3IYZca7yM+sYmSST4tJ5RCIVkJVU6k8OGKiFjHii/EMIaOC5lUdBujMiRaOBiGWbUx7XyhJJJcGJQPSJQvZOvaL3SaTnAwsXPI0kQDpP20OlNcSOjgQrbLicmEMcaiGTkGZhMkSxIxuh7ZjFmdF6xP8Ek+KqTWKk7lyHbzJGPwpIk0hjY3SB0QRNMjdP2KxJJIkDbEyeTFpAooMmQ9rDXNAzNJF6WxcqQuAodo0qjDuEaw1VodiLluBJRGFBCtkYyYyxSLOBmFKYmL8CoxCGJngFirsxxZFR1wN0fgmTzbyMfiwjCrHtIm1VEHrYl45MVogxbwIXqyiZ5LJrkXcrIaruQ2XiEjclo2KQ5joz29yLkidjcl2IksmfReagzCiaELyYn4IeCc9+JYV6DtR1y8kT/tCytpj8GxiMPA10NLeqz4ExEsSKm9k5JJixnUZRGoFMrBKrZ+hEytZQNjuYGGNEtUJCKOIa3DFIktnWFA3coIskIVqQ17qMwYql5vxKnqjEINrwMjMR5o650b8CGe4p8GMmiSaIe6GBNETQ0h30C433QXkYRI2ZLLmIPgFiAOjDYxsaiVmLB5CUhiwKyPAyRxeKaswYq0LwYx0LxyHTuI8DonRD8TomiohcqpjHRCJuIRl4J//9oADAMBAAIAAwAAABAtr6peaBSmnkQEOD0gJ5ATabbmRA/BzjK8f/8Ar0RV2XZBwVGhCCCRZ/4ZHLrIOJS5J8JLhAj2oTJEORS73Mhzunb/APh0otnADOwPf6qgmrM5Y2Z7/vLOf8sIXmlEnpjl9ccXTJafADqBGI8QjNdKBNdSZTxlcAfHIj+iPiw3DKMdvAEAhD5oule58Do4On5Zd91vaS7iffUJQzpcoMZQaZoAYrDFaDbQRxlgiIOICkiPKCII/lMHYswrIf3XnW/IR+cio4OmYwhbGyIcCEop0oLVFJs5TrCPP2e4rJsO/Io6Z3l+p1RseLoPkwfB76AYPazDGZUZJ2/lOfV9keshcot+xl1HPsmFo6qQ4k+tL3UQaQQ9mMUcFoawx3p+KXnsfKdAlwJ1ARVmE6Yy/wBf5BieHFm0DEqSXoiMStM/MMTn0fwehXRJxX/Sb9ufFJlCe7arzD43ikOZRGJl1YiBhvydmUIOyjdil534sb8lJewNetAUnHKQlVvFRRAUvoD1ypLWir/uG3kbL767A6uqh3MrEhttOr4hQpbZ8XyqzkS3g5+2Wt7MrlVhRU5MhJWW1uiM5LvUGGhbQoJZBf2k5uDPatwcZdnXoW9LvMrTe2hOLhivQApdA5L9mtaho7LWst1W4/a10p6LW+Ll667G4CUvQAKj0velyASr+n0/mkKgWIIZ9Y6bxgnMpI0MdLZIcnYRt+slanmuWaq4Lqk0cFWwhvKORuyyv5WulZ1U3LWAHvPk6gDfVHVZc17qoa6dxNtKOv3bPPrca1Qojip2jYfBPbmg6BAjFEk9aNhSdPL9crcruMwUhS3WB3cmw7i8J0VEvch4cHKYz1064eA7lvYN/wDmRSUmhkptxKwGVbjISVhd68asDkH2zKAdd84WIPkb9Dxe9fB2MSfzIAbtmLgFDwrfrgTJAhfBi+JaKRSdm8amHCvzdor6tjOD53JJV9GLK+f/ALimabNJTz3wq3zhH8k1CcGVEsrMlgQO7AU12HN2rn9vbgOYjZSseZ3AnW/7JErdxz8tnQ4c8rD86NKHyy8kmXyp5brwBTfdpoCoqmwe2KX+SvkUzbK+u2QAwTxQmgdujJLC728yS/F4LuvOivIg7Za3OWvxvQZ1hDHovofIff3v/YQnwgoX/P3IPAwwI4AAvvf3/PgPAvXvfAwf/8QAHxEBAQEAAwEBAQEBAQAAAAAAAQARECExIDBBQFFh/9oACAEDAQE/EJlln2G8IZywigzgILRiJ4bN65iPJn4GliBbnyJZZZZZ8ECDhE6mOHmIl13MNLMu5aPS/rPER5PwGKBkym/nKcssskssgiInk/RbYOSWoUad8DSPJ5PE3j7Gw0j2F7AH1lkFnB+A6EzCCyy7JE7/AAx55DYTxB/YAP8AF7z7vVuHAoLFvDnyOY5ni2ZAgLMePTN1LbZ/VcHHuXDIbCtwZbZMukW8RdvgRy29Mottt5yz8223v4IOMsklySE149x81HA6vEGT2zbbb/gl74F4g+EhCVki8DmsuDeRm98F4P7K2xep98H1HC228B03U7mPYvHBuj8hvI/nnlZ8Ch3u98VkXZNrckvswyXcM4bxw2/vwt27VvO8n08bLZrYODzkFkCbZna7cGYicLvgtOHzbbbbedtt+T8szMOMvVu3Q4lwkzqDkc+QRSrycPXC22LFmx85r+LM2298jPXB/wARhplgZyz6ug5pPFpfDWzt3xjaihw/02WbeTZGzmOxCNtMPu0+I3+8MPJF7gYUKFZEcJbFmDYWH5nyZZZi5a0Z8g7KtSGf+rbZQ0hey6sEEHB/leCyzYsRThDeTKncuHjxwt7J/lri1/y0cHB/gZmZeRsP/ILJYWUAZGkLl8n2PpDDOD/AzMzxtuELzhdZYxMs5Z9h+NtlhvB8584wrZaWuZ3MHbC6gDjzZLlo1h3ZZ8N6RzsW28J+aWA69QJCW223krZR7CWW6hkOvgd+M+j6bbDxnGL0Rd/U4WtnzgF8hOyzl3gXu9W9DraCS939rIYTw+TV4N1hw/T8bbefgJ5FhO86MizVeIS3F6g1mjyi3DbYSyHrWCoZHX8B3HDH0+8vHmyyzkaZdusQ6lLJQt1F3feCwbPa8EgwuqOfB8eYiY/OMQ7s4XOMg4PqBdRzgRaEW0YQiYRH2evyDr4IbbuWWz7wZZOnCy0ZLyG6sOyBH02aYY+/N4/Fk+T4secvHBwcZLpeOIHIj4efEex8nLyfp//EAB8RAQEBAQEBAQEBAQEBAAAAAAEAERAxISBBMFFAYf/aAAgBAgEBPxCbbbb+lzguzxYjIfZxw4zer1w6PeD5PvPPVsHZX8lv7Yr9tXGDPw22387MVmYbAIny9dkk5e+FiI4M+/npLvyWSsBD9Q2IMPFlmeAWzJ54vbDZloSbEicdiII5eP2X2SJL1gnYHl4Eq+2/jei9ZvU8h3ni9w1+R8XlvGwYTyI/Mi9dXI0x/wA5Vfs2RZ/kzN6jsM54vV7j4mt1KkjB9jnmeRerHsv/AJEZHnE+QfgA5ttvN/LMPu2WWXmOvBLKTJJwCyy8fgvUdiWQsk+Qk3of+EHyH2yZ5vGZ7kDnmY8ffB4SWcBZwE/+B4hBe57nVyH2Dl6PcNj+YHALIj/qY1YLzHt6nf7DYIz2+p8/AzjOD/cHiEm+uBfku8JBYgHcsjN6j8g+2fP0DPxn6z85ZLDZbP29cjDVjIft8sPG7w9gsgyb1eYPvc5nMssss6x+ThBJ0H1wNOfV7ss6m2WcYXmyCyyy1b/Myf8AAiCCz51IfnMneob+CIdq3yTD455sLOadSLEnnP8AAiCLImcHyGTFijK04c4B+4FspILMtZOCLU0u1lZ/b06REEFqLgnIjIE0hkUvGHL+DbstsvXr1/b+yIQRC2sxNmedIPDx6PBD/sV/94b+2OJ+d/0OHQ4S4Sf96DW0N9Nsz+DZZZZawLNx4z/hnM/Bx6juay6LRtht/Incksgvjjx/eW3tmy2FmxyAgHB/8iGOdg1kDDpP4+gnhxLLIh062fsZPmS03mWdbxCyy/k/5aWA2XWeHEsma2QfpfnJM/B7K/CPrCBxwgPnW+B9vIlgyyYqAfL+Vnf7EgB0K8P0e/5FmHAn6b/le9byPJbLy9iDWwAjtn8JAvWf1vPEIif0OlnA57tt63wz8YSWb2OHAT4OhRxZZLbyeb3LPzKff0+nAZN8NvMnrEXmT99s4kNv9sr6z85ln5znu9cOe2czj+8Y48P23h5ZsluR94l9h5lgrKzU8+Euxx/fq9/p6e/l/I/Zk8PxT28P0cY/U48I8/Dzxz//xAAoEAEAAgICAgEFAQADAQEAAAABABEhMRBBUWFxIIGRobHwMMHR8eH/2gAIAQEAAT8QJIDD3+kBln0XL4uDLJcuXHwjF4EIYOAg4IIlgDawoIHbBDQ3mlw/eMoiIz/K8RbcfigJEJUuHnOPMdsT6g7VKFUQFB2AKm6rVvPcFscY3DWLd9zVJQGJfP8AaOqMHfmUKaHJLrWDXuNrhZ2taj+B2LGIqhXUCa2UEqGLy+JeJY0EtpArDdxZS9BjqaQaCS5+Tx3fHL0V/aPJwQbFhUvErfrwTtqEjSexX9g4+cyqQYQVdNRwpHSrZWiZoAiGwV+vzDzaIFm/iFoDLbIVFCFdrFGMeAO2A9z2yzuHvxJJ+cJF9b5aXwIBgCBCHEJUEt395g+YysOuqJzxa1G+plncf7XiEAtWOftHbBb3KjjN0kKAayLgJUjupVldiVUBZVPqEyJQkEFQdkBeFUEdDZv7Q7Ro38w7FKucQS12VBNKA8dy6RbY9kMtmnazGjYXE2Vk0EFZwvPfxLgXTWWBOgEYfEwcTTirfkQT+XL1c+K+gC99EsaxvpfeB62Ok+0QIKCsQqVVtV0nv3GTtMJl8QeSWNniZyAyzd/JHmwU19iWR8TtSbHgP0jmLGMYxSMT2TFxBhBxEGfMMuXLhlwE6luWHgahBBBbF9T0TMtPnTL94rJgQ/lQUfTBUAzf6qI8MmG4jRl6wDpYq1xOql6OKZWlk0sUuPabAGjHuURhWid+9d/MWOFGOu63cHILvsiF8pbgNS1l6QCBp06mxoH0Wh5lvxPeFiZbXB4EoKhTEVur6lUWqThYhC+AeGI+IancqH+4lSpXFtZGVowm/C86/cVSz07m3q4cZhYFg+c2IXmIHlRR2Rph2Y1Gz46s1A+2npEVCt2sRgCtXqLhYosd8bEFIKefhPbgOMk4gw8YeUpLmUP0Q1AhZXC9HbKUe3tH6k2vIEH50/aQ3Jo/6qMiJgd/EarC02RbEYZL7g4F6EDNY8eILpajhWW5y9sUQLYazFY0dSoluE16W/cYKauOgt6iQYL7qJssGhlbMdXMkn9SFlFJY3cC5nQ7mIlcaCYwOwgDZb9TEA2Wy4oyr+KuGiGpufIbfqMuXwpi0lvMZhdxvwBFkuUaXqujBqdwULT9vMSQ12KuYwI29vzFsG4CdVAV8QWYsW45inzLWCZy5+SfHj8Z8OAJBEEcJeA8yvAgpDzlbln04Mw1wasWegfUfrXajtgggqBP3E/YcMP8nUDabp/kuVhVvxCnWm5aKoaSKLUXTCNIFMG7ZdMglZiWlEfZr3KBzPtKN7xEr0NEoEVr+owDzXzMgdlQFQZDLFqYhENfyUePuWUHyO3C51j+GpDMBFZCDD7SDfNy+HhKd3meEIDaBhVm9BHUHEUyZGST2ev7jKto34imAfAR0WTpgJREXQhY1Edz489ZWfCMMW6lzCHtAQFShCzLLBRNIWDPDeGZmn+r547wICiDriQn7yD8jin6l/hFIHTBQMU0ZVeniN4TBCNmKCOkIrZYKyImAOzPHoimw8kZ0b8O4lVeKgUl4mIaCX0C1OpRR2UKcm1QqlAVGInCJInCw1mYPD46eJKk+U/sGpcuVDjeJL0pScG4O0pn+I+IVf4gjJgHzlgDUrA6TEWQVnvEBcRPbtWXNpfwDUpdguFeonGGunuWAiYZqfDkqSnFlllpBFSXISXeXT/gQ/5vl47XCJ6qUxw5fu8TDcIT9pP3HAAnR/CMVjeY5qzEsF8RPCrB6JSqvHqLcTbH7jdUfTLQvwxrKJ6mGZ94joilhCQ2t+oC/V+IUY4O3uNA0cTtZQvxTDKjofMa4RTUEguCDBuymPtw8LA8Pj+9w6n+mGfoGEJvArxbpwRJC1qPOImGotBzDkEbP/Zgr9IQKVwLLaMmKxVsLdvSCmOXsqJTGjuZApMBKpBdofUEwwxh5GohuHiEPHrwEEEOp/m+WetAjJ9RB0yC/wBy5dyT4hLjg/dcBV7F/hK0quo88A4oyxTtuHYQmYc9TojFPEB4fzAeyFeZa3UsWZPENBafcdbcAoLCNHOZQXj6hN6kRwYFo7Y0mzuWpotmRqEZ3My8SJ+9yq8pHF/QFUCsLerJmbohD1cIlbe5TEBUBWAiGKZzWpbpOgrcaFLFPiULMlL0ubblFwX3CtX8rLc0Xlole2dXAklfcsRq+BwfDkZZfoAZkOEIYMQwwwQIYJl/hywg1Iy8JG2FthDcfMMStCENbFVnfOrH7TiLtoP4gsKCNh2LlgKjfnxKX2QrCIh3+xEts+IvzX81D/8AdAdg/JBQPEkR3EDa63B0lxXMpyyOQgzw0y/EKzmjL5YLsCepgIG8vcytylF8M7I7L0g+gKvWP84LFd6ogAtXyggXPVo/dRaVy/iN5KNcFsaLxAEe8bIpIvGIbphsKx3a11iKsNiJipeYmaBz7grxizEWhdWykCzVQNVpG4C7K7iHW5UEWhQjoifeBAlSpUqVwJE5AZQMwwQy8MPC0tBqBl8RX/hywcaBW8+0trtmDXbFIWSx1DtDgUX7aOEAcy1EpaVMIKVLrSENMsVY+9x6pb4GBwGvJEDIDwS5+wM8a+7ERuCpsRDuQE5+0wWh6SWDIWWWqusywnG7E6KqczAEEvfiA5BR1cQNfPDGfijymsqW+AE7ly0PbzNHBNCZTGTb1MBBXTe2MlVHN5jqlpge5UwjV9xBaPnuIkQ4Ueo7XaCZES9XF14CEhALavZBUAUojWW3gsJhPeYtIeXqdgYxbMBNHcMlI3WYVWtywJUJXFcEiRIIIYHAYIIYeAhhxNnxF/g7ltXkJlJQemcxbm1tigykcS/M4azOFVMXfylFt63CFAPscRIU2pfyRl7uDSGGLNkjHIPvDhYvoh/RMA8V8S03ZCQCmGt9amALYwZkadaf4iKBV8wFkDqpUsEezqFSd8GPU+SBm8GEOIE+PV/U7hp4F5+8G0qF23cuyoXEtQV4bqo5WjIx2QLKgJHhUNqgyviGnZGHyN+YiASO4XSstY6mTLmx6qHCJUuYQFQw6xzuLRgCJ7oOiYSFW8RWCAyV3BJs2uoQ4qVKlRIlRIIkMCCGDEOIYIMww6glfin+N544J5/kxYgy5ccX7afpI1M7JaYF5qJiwdkYQzc7jewzKeJkwRLueueqVNEIECGFQcRWq81cQ0F+5bKd4LBVpMKFtJFFdQmBy6QjFiwef+0GYMJocXt4P8eDNbrQztey4mWUddRBUA3T1FMOAyObgkln6IhxaPUSbl2JSkMmJSUMnedxIBfMAorYaXRGpsXKI0nLcUllS6hWDLLHNwNzKoOq8SkL8PMwwn1KWi9auVAlSpUqVECC4kESHCCBDNOcQQQ64fwYv83fFV/sxFFeo2qSnkJfhZ+pmkDk/kCzbDPVQUyzEBA8QcNuFSokqEIKGCEUVLS8hNxYAPDLQtvqiCQkYOl9eYlDuUGgmxOncXZqcw1GMqDyuVpCXvyX9juVyKnHqF6BYLgCm5Hc22vcS1daKsqVZ7YNAX07lObLWYY0yGb6l6LnI/MDIrpUQ5oHplCA1/X/ANgtXzgYTmb8TYGFJULL0blIFrBBwxiaFu6hp+R4CByVKiRgQRm4QQZg4mGDkOYJh8qf4HmKP70lK4K32iUro6kWfip+izL4Mwpdqid2pialxIYMypWZXCox4GYTTWZV8GmDLIs07iBbUDFuIFRYKIV1QrqXwgPENfM5O5gvLIbm80IEtPkP7m0dQKvUtRgvo6hpbyAl3lQzNar2ojAGH+REcTa4TYED4uIJ924hG1FHqL7B1HXsJkCaEcqleo6WK7uEBaeTxEaV+RFmssu5xdrbqCnhCEPpYkEEYGFwIM/SZ1Nptz/vv5P9TzDc/wBn1CE2zQh5Y8gaxWYlz9WU+yz9TED9IsGY2CnxfpGYx4OFThSOKVyuFSoGfJeISwRanyxAsrUq1bxqFVgBBiOxzHbGO469t/zlaHFEq6L+yLllGcHcLALV+EheVqskMY2Ob8zPlVG2GGyVysFYr3DgiSQKQDT26mN68MEKtfmGrjcXuC4loPE7Kr5nZRSZZIllnuaCnuHC0QR5Y/A4IQ39D9ATX8QIGYEMMPDf6H+4/kzT3/sJtf7xBljxwGAgTI2qZo4VfHH+Bi/Hmld3NrEA3M14PDyIkr6C1cBNTVVFzMvOJpIEr5jWeIQqYdEuHKVgHJRNnzHUZ94v5Dc3JoQOGDFcpdalTJHp8TUT6QGhYHBHoC/xAslH8xsAWdRoYxcFFq3ee5kbArBLwE91MEW19pdumEm8npll1FDZO4lHjMcHMGERs4ISuUjGJGPGMQQQw8+0PHWfvf5Ffzf7GXG7rdQRUJoVQ9w+xb/9WZOZOioubRGPuiz8RF+6foJTdVUi3qOlLMzDSncCJjgXKRMcoy0lSxTImmKJZbiiVroV+IihzUI7UBLoGGjyQRKNtYl1ndsdRjp57m5DggT/AHBjgBJdwByR8w7rz8zGABEFFPKD8MpFVLKuzoQtTJlApDBoUmeKINKj4kbu3MqMJr4CINywMsa9ZrMwhD6GMY6jH6QHiYYYOX/G8R/kRWxb8PzDKhpLCp1LVmWFdTquQ911Lx5UWP8AFKIemaPpCtVnYRUWvtCyRtgixMdeXXAQm1FxXDREDdxSpSpUqFUu52ugtw+NiH9Ew9RKwN1uYk8agXSGrPMZpLl6f2DmbE1IShef4sNI8Mq+QzTECUxC2AC5YaY0C5mRrEwdzA7giqi5xKBayrxBdMathmJ0qPmi3uWxYMIQ4uWRjHUdxmyG+U/V4Yhhy/6qP8qBbHQGn/q4oX1sEaFjGFqhou4b50oIcmgnjNGfrM/VSjtkq+eCwASiEQ2CZ8hgHUCMdSryQ5K/UewNEcXYTZcDJZq9MMbhwSLINEvW2pgwRUYtYIvKVabtqO/nYx1Fa8D+xWD6iwmqCe4i/U9WL9y4EXCirxA7l9RjjuHWcIUoE8izJgiop3FeWLLjH6dIQhv6WOo8ZOHDrx15zBBDiY/4MT9tijKFqKPSVP8AE9o1+VOzG50TqJ2q2hLF+7T+uG/jSwfeLKM0ldBqo9BfiUoX8ReSfUMJf20xkBSSg4GkthpMQKJaPEtqBZbkl2aNx2gAghBTUKMvGZXrcFWqKJSIr6gS0rMY6nqIMdp5H84xhDEFieSVL/NsdCyjTKI+JFbzUV3FsuZ5ZfDw/SQ+l1wx1Hjf8whOvHX6FvDj/meIqFnkWWJC9K7iSgtbe4HwmrqUEMn/AHlZNh5uIIW9y5HamP3J+sjD+0KhceIwIXN5gUZlk5WKrMQZCIo1hgraGEiDKD90x1AZuZyFCxvKV7JTUr4CDMEOOA4ZIbiFV3WYvMXSJVNsQQXyRKr5jwVH5isef5cWiHAx1V/SXL4X/geTh+k4PpdxjGKlFtYa+l9+Qc2P+zEFm+pQRoBVsqiwcPmUKCOD+Zeux/sAbFWEFbMH7mbmrShfmfoYi+rQPBYiTuFMXLaEO5kDNw3CwOiIIUO4KQYqKGIwqUdIHoJ8I04MNSkS9s6RVhUEytWMyWQ6vby7ISDw/k2mqBiMvL6Lvk+hjFqMMCjZz4UoPycTZ/IYrQ+Cfz8QZcOL5YxcbPiEPpfeacOkMCY/4sQ7LtIWETeyEfYLFr8a+6MV9Z16JuDmovA5WK8t2zD5Z+qlEwVWyike0xwhmQKwVyhgBqH0q4NEdMR3CYElHEGCyahCdE3TqJXKvzBHUy4uLO8unH0SppNf2X9HFcPDFIK6F+CbXfdBrAeWa98zNRHwR2UfBUFv5kUf7iI4cD0B8EH5g+oeFxViXB+lix4dIeIQ4dPo+nE64Edf5sS8+yFiOPcKjaF4QfnX/Uv9kJ+dxaxBHMyM+2fvR/iRwFvcQHoYg2agBmZBhMRWr9zUVLDEKpUsnmZKEtJYwmWI2lDQFxOVTdJ3FjyMYsYqwl3A9EIlxoBwXDVRBr8qn/Tmbax5YZiPguK2HoqD2HtiYg/M0gnoT13xB7gbgIH0fiHiSnghWfHgw05B4ISvpMYsoQYM6fQ+kEPAgr/ViVfdignUs4SHpz/ExUvSC1LvSSx47+aZfAlEJgo5MwCG7FwAiUWEZcy/GK7jt4naQQwhdviCt0JUs2QRtphYxBmXBjXtu0r1G8XYsxixhy4GG+PtN6PtNJX5VK+277y0My6hDbDDXKVMT4itrPlIu3WAaMD0JQ6leSkSVK5SVKlSz0wdwvxLO/03LZceGMwgm0OOnP04bnAT/Q8SgfmFdRY41Cnc2LzDuhax20dfNP0SK/8AVmCjZL46A9MdKuVLmWEyhpsOmFW47EoLZuUW3cacCzMdGUWWLiLJ5YuCHv8AgR7sm90e5vE+CG/8KUlL8s0cGjB8HANYYFofiGkIqAlSpXGp9QcFSoxUqJLND+IPpv2g/wD4QTYPvBthBuz+IdzYBsX7w0D95Rr8Eo0D7TUf+FjGaITaE6TXm6fTmQ/xUC5PDFtRfuWu36WH6JH/AJO5eZ3WVy5cVrLJ6kg1IPmDWMwxa9R68+InGUXTuEGt5gOeG8sMsu2AktoGmLE1KQlfEpCGElcVNzxPXHXDBSkuhfwTyCe/4w70w8T+YBIWpUNCX64ZXLuO+HUdcHB9Tw6iwhDfDpNebpx35VEd8nBKYjAp0TB+ckag+U1E6Ag7GWJHuNaa2LzM4SCJWSUsIsfBCHMzzSCyz8zACm6EskV2rl9DohiG6X4IABomnA2kamsUJmVK9ME6YN1LeotPeO0yjtgND6mPDwy4/Q8PLwx1H6D6WP1h1mv/AASL4TvG3/qjFO+Cf1OTT/3SqazwShWr3Kxu+S5p78ERKL7QIxZY2wDqEId0VronUBkqG9mIXBQbhaKX1KnEWMGu5SSoYIaRZ9vCBzzW4ksyQCY6lf8AD1Hhjw8uvpeHXLrhmn0EPpYy8S48IQ5DwU68OnIBAEdjGg5t4zQf7TUL7QJoOBA/EHeovZDBN5cQcFGBuLU69xldJkMXDqO5EbtIE1iJyUMKlS8EVxqG31BC2SmVKZUSBK8/Sxaly+F5fq6lvFR1wx1E5JcuXLlxYsuXHh8Qg/TW0eop04hwaVBsr5ge4eCUdQrogQ1MTaKShuCloAopGPdNqNk6upp6SuI7lxReULKO+KZFksA8TaBKYAee5Q5s+ZoB+HhMwixZfKjn6GEWosvm5c6jCLUXhjHjr62KLLiuBhxU14bcM514jyS/oKqXFj7QSwNpiCFXdsVXoNwzN8EYxlB4IgViT7zwamDGkZz1LMVQjuPx6HMqjyQhogxcQRENI+GD0oLaM6Cynf7QbYTtB8xOjAOk+tceblx46jwtx4eDwPN/Qv0FnCG+XWbzbg+QYcEONZYW7/8AqUBCwiMGVFG4lrZlwQYjb3FWqgNwQi6j3HcGWrHZWVohuZ0LlqWTJmGOXwfn8pfvJCFsTEWOZay76rgWlnb2e4Wq/wAJeCzhjwx5eWd/SxjxcGDDlYx5Uj6s2m0cUcGDwahDLLgPvNYjwx2xSzqFoQgbLAQzOGA6lgC1B7jg8BUPbhQAH2IiqEQtEDMpdcFXO/wyyNpguag3LiyNkdDC0G4cvFwZnzo+/DHl+l+tjHv6Bgy+Fy4sXhZPuKHFTrw34KPEcIMGXLmDUGzbGFgZeHKheJUMNTpUQ0N9RCdlfM7ibmayQFN2/wAigmWS5Zlcep3wWt5I9TEYNcCbhklDZBtyJF/QtS48o6bij9D9Cxh9TGPfFwZcGXLlxfEtly4rcIPNqRxzSbcCxKG1fMOgfmXcHzMmOiHLDQPBKlZMvdu5SqJQtiDct+JkBqB4wIAacJdm1+yWypJWfCpnxYBsm/3FUUzLVcFoQTfdf3lb7z9x1wblzIzM8CooQZfKw5cSnvWEWXLl8LLly4suLLl8XFio8XBl3O5Gm8EW2B4qVPaDtI9uprPwxX+GE1Ou5QAJ8R/ZcEYeONhALudpiEkl3c3n54F+lMafCCBsvzBOf2ELghT4yPv5IqE266ByieWy5Vl1gweYghDiNhpiG7OiL0cLNDcYRXyzEwyX4nuDPMTuK28u4NlYbfLLl8Qt5ApgaxG0UcRb1ETUdYFwKhagLXASjwfsmc+SGpUwiiwDwqoLBlxZhxw6mBmSmye7yXL5XEv6Ll9c3LgxxHi+CfdGPmWzJLZRFMFafmUqFqGSrLHrL/vNSLir2jFrT2Mc4trxKWIsxCC+3ueRAovZgGCtsdJalgd4LeYl2ToAgz/yRRuFo8Tq5lqALduotZmGjcU7lVeie59EyrRrLUdJswPgmlQCR2hwRincpELQbXizgLXqHgpZrw/9hBO9sMVcpmEY5ipqOuavgKYtcKdTyss7m6bGWo6ycLXC5d/Q8dy5cqXL4YtPAhk7Bl4C4MjVfEEwdbZkKWatVL5LZg6sqXHzAoitlQ0ZYgmLEc3Zti9S5ywaAG5dxWR+eHLmFXFcK+4mD5QONRWrcTquJcWIVCiOjGaeeoS/o+YFqvcSVZa1oHmONkMcKlpgMBZca5tmSyfEu23KypAXfUvJIIJBsjKiVBkjhgwMcCMSajYi08IdJYSzUaGR3HybGv8A5To77sH0faW/8CIyH95jBfNY3az4BKt2fMzY/IMRKe4V/IgHkksnnkAbPn6HheRHdBdHFF5ynbENM8GWLtmBCZaIghfkYUGEVAO0KiEeMRMyoqIs3LiimK5erLLLM37QhqMY4nR+0BqABNvDZjuB7oi5mSiMwQecrIETFP1MEbyaftDUZYoPLEzq1NYmJ94iqpmBGLhhLfbs0sxREQcLmZDgm0pADMwOkNcLymiyNmEYPU1uxFiohzX/AO9FwKI7LjXliq4X5mTf5Irdv5gUy/lO4CU1P0ZflalforHvqXLiy+HUvh8VQBcTL4hajtLXxKb49sXAn2lojtQk7HiJz0eJ42/ZwoxjglrLi8FUoGK9yh2PyJtGKqCroJRQQptin4sEwtZfZ4rX1EIKGG+pa1qUFdsIJBdLD8pUSXB5gIBGKBuDNIqbMDFzjklLVuyRZcDO4Mqq8y+2LH3lQ8iMqaU0B0S4ti2R3wzIM8LEdyqG29V9MxUdRtBA4GGaDc6jEYRhzK5fuLLlxi4o3Cr8RH9p2tsbxI7bVljVVPnmEFtuGyreiCxM8O0SWJj4I9/g3LG8mXBWQ1ceIoYiajdy8Cn+Rlhb5DBFIgd5tgSvvK2G7NAS4vcFfKe9dxOhZkmCNXFkbYwnG2EyRWWuoa7pcu3KrYkqJiWjl0tSlVg+IFywPMP6xJqiWUMrcSJHWO3qdo2TGuv7RX8BDi1WbIEHmYSuGKEZpBmMNcNoI7cS56lhlMFLijNRcSwRXMFMQLxiy5pyOEYICA32fEGhRAzEtaOhWff5k/MqTOtNT2WMUyegmYSXyqFZg9BEpB42j3WwcwcosSi2KHBEGKnxLVHK8D5hBY/HBKRdEStz2xWN2hUvZHEMuVfMVMKI0GyFT+Yl0rEtnGCqytHKz8RXGO4ZiX7Fks60YRcrLoOIRdypQthQJ305GFO57noNf3AI7DCCTwdxizTLO4iMY6lQQQESWxVm0VEEtRV+e4LeC13D8zxxgxtzCOIAYLwPAQwrhiIwAJrXMqLFS4Y7l5lqzjxMFx5R+70BcxyhjuVA/btlF4hA2x3VhBm2GxMGe2XMcAUUB3FWu4O35YAfKBqI8RVuYweYfh1+oPurlBLl6Rkh7NJVvEZI+DuWry0e4dA/mEZYKRZcq5UqOY/NQQ+NV3OngQY3DTO6obGGQFBWO4YSivCV32PoLspgogZiYjGVEuGocR4qHMMJTBm98MRKNRXuJbuYkzm8WeFhVbj1H3+mHDhehbTUpIpiQxg5r1E1XlKWupWfDUfaFwMY1q+vHDXjKhzDVmKOZsG2C4VAirARMtALzE+MvOvUiMeITSIjuIJXJ/sxHQZ8EIUCHSblxfOZ29jKV3HhrQAXbEsM9QhRox8y7La2y/ouAbl20eyIoBoe4qAAagHRbFr3G8GevhnQmlY7gyR1Dcj6ZU04NlJKCzhKmbIkTkyrhpRYOYZWJ5+WpZKwm4rm0YDhuijzEgoO4pyD1ibi9huGlh8d8Xj+UGgh2pHSpgBa5gJzuBtjKQzVWwJAN/8AlAh1oKCKsSmXXBpgRIz3D6II6MNLHSwgo32IiLltCp1yK5Yxbcw63CV+CIGjxUxT5ZotBW6R0UGPYuJdgdT2n/l7EXcxR6hiOBwXBixmvGJ5Nl0M94+4gaJfFdkEfK8mkrMvlwqZSmZrmO48E1lw9x3BqUR3LhHTHFK/COYrPaEa3GY3FUcpTMR8QDbEAxxBFiaRleM2L2S175b3yio0ozL6HlYCYcF2GviOBGhMjLIQ0ounSXmYVm4JZLNKHyw1xZtwfLARloKJXBaldbIhZHbKBm2K2KalAOo+/EQZi/ZDqWYyNygntKR1GPbHftJj8RTnwcA+4MuXLly4wZQcRiwYm5mo4h7GauBiUQyCKGWJidxjuDHiOWIrOFy5SRvACYRvZBDEd7iRgXqN3cA2xDqKoe8x7lXcod9+H5S3mImA7hWaQIaYoy+WLV1NvB3RPJEbtUpjDAPUIQIww3rEcQDPn+WFSZgaIpdwwqZYe0CaUSZDDLIlTCWf1op3coEdECiDtqwtUbjWxUEc4O4yPm/LBibPiKl5FXCHKxl0xWcbTbhshMO0jscOYIIOJcGXDM74LmDMoXKLFyKcQ1GAX+8jHha4lxMWUMUpqiwCE7JcuVzJUKsdRbgrh7ShmWjFxVsn7UQ7NuIJGOqoZQMivRF6nQtyiKuIpFDNBhNJZMauZ1NTPLEqEXMDz2UNOGaxPmEwKpVE1C7OXwYEu8Cr4IC5YIc/iLLwWfqHceGCDHcrkZFowY7HPlBHMrFOTUzS74DmXZMHGO/ocEdY5GC0oJwYxa4lfIYx0kyV9k98F5dLVXxDwCsXRA8JI6ttcwzxnmNC1cvEYl0MyAl9yyPtEthp5gUJON53yCG0DMqzxS/6j13EVrO4xY6SRM6VRDO6h+YoC9EdE4l6j7QSO0sgj40COPlYPByP4oty5m8CVK4SoxRS4cCOmWH639xDLoeRc3limAgVB5XOzjI5qUJkSktNX3ixixcGFmFSM3HKoWfE4XMYA6qUhaJQEtSnwqHA9S2gp8zfA8MBvU7LjsuDbLtwXuH/AFFLjES4o0aOdwE1CHDxg2QzFhf5hLfRHqp0O5WXlipRzuabiz2wOX603eNppwCViV9SiVAjriadyBxpDEiVFvmeMwjqboMtLYm5eILN3v54eCjiscSxRCm81RX8bi5//9k="
+};
+
+/* Стартуем не сразу: страховка наверху дождётся Телеграма — или того, что его
+   не будет, — и позовёт сама. Прямой вызов оставлен на случай, если верхний
+   блок почему-то не отработал: без запуска тест не оставляем ни при каких условиях. */
+function run() {
+  try {
+    boot();
+  } catch (e) {
+    if (window.__fallback) window.__fallback(e && e.message ? e.message : e);
+  }
+}
+
+if (window.__appStart) window.__appStart(run); else run();
+</script>
+</html>

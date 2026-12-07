@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2150">
+<title>Новогодняя Алхимия: 4 дня внутренней трансформации с Виолой Маро</title>
+<meta name="description" content="25–28 декабря. Глубокий психологический маршрут из «свинца» усталости и чужих ожиданий в «золото» внутренней опоры, ценности и целостности.">
+<meta property="og:title" content="Новогодняя Алхимия: 4 дня внутренней трансформации">
+<meta property="og:description" content="Программа Виолы Маро, 25–28 декабря">
+<meta property="og:image" content="https://violamaro.github.io/viola-maro-site/alhimiya/img/ekran-1-v3.jpg">
+<link rel="preload" as="image" href="img/ekran-1-v3.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* Три блока и подвал. Только телефон; на компьютере та же колонка по центру.
+   Текст: site/alhimiya-tekst-3-bloka.md. Полная версия: alhimiya-polnyj-tekst.html.bak */
+:root{
+  --navy:#0f2150; --sky:#2a4a82; --ink:#2a2022; --wine:#7a1220;
+  --paper:#f5ecdc; --gold:#dcb04a; --gold-deep:#b98a2a; --cream:#fcefcd;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --text:"PT Serif",Georgia,serif;
+  --shadow:0 14px 24px -14px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.45 var(--text);color:var(--ink);background:#0b1736;overflow-x:clip}
+.phone{max-width:430px;margin:0 auto;container-type:inline-size;overflow:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- экран 1: картинка ekran-1-v3.jpg, дата, название, имя и надпись кнопки нарисованы в ней ---------- */
+.ekran1{position:relative;background:var(--paper)}
+.ekran1>img{width:100%;height:auto}
+.ekran1>:not(img){position:absolute;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;color:#000;background:#fff}
+/* пока картинка грузится, текст лежит на своей подложке и читается */
+.e-essence{left:7%;right:7%;top:66.3%;height:19.5%;display:flex;flex-direction:column;justify-content:center;
+  text-align:center;font-size:min(3.75cqw,16px);line-height:1.3}
+.e-essence>*{display:block;text-wrap:balance}
+/* на узких телефонах строки идут подряд, иначе текст не помещается на бумажку */
+@container (max-width:380px){.e-essence>*{display:inline}.e-essence{left:6%;right:6%;display:block;padding-top:3px}.e-essence .lead{font-size:1.1em}.sub{font-size:15px}}
+.e-essence .lead{font-size:1.2em;line-height:1;color:var(--wine)}
+.e-essence span b{color:var(--wine)}
+/* невидимая ссылка поверх нарисованной кнопки */
+.e-btn{left:12.5%;right:12.5%;top:87.8%;height:6.4%;border-radius:999px}
+.e-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.lead{font:italic 700 1.55em/1.1 var(--display);color:var(--wine)}
+
+/* ---------- блок 2: дни. Картинки ekran-2a и ekran-2b: заголовок, даты, «День N» и кнопка нарисованы ---------- */
+.screen{position:relative;margin-top:-7cqw}
+/* верх каждой картинки растворяется в низ предыдущей: без шва */
+.screen>img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 7cqw);mask-image:linear-gradient(to bottom,transparent,#000 7cqw)}
+.screen>img{width:100%;height:auto}
+.screen>:not(img){position:absolute;margin:0}
+.sub{left:6%;right:6%;top:15.2%;height:6.6%;display:grid;place-items:center;text-align:center;font-size:16px;line-height:1.3;text-wrap:balance}
+.txt{left:45%;right:5%;display:flex;flex-direction:column;justify-content:flex-start}
+.txt .theme{font:italic 700 18px/1.12 var(--display);color:var(--wine);text-wrap:balance}
+.txt .how{margin-top:4px;font-size:16px;line-height:1.3;text-wrap:pretty}
+.t1{top:34.8%;height:19.8%}
+.t2{top:68.4%;height:21.6%}
+.t3{top:15.4%;height:25.2%;left:46%}
+.t4{top:56.8%;height:27%;left:46%}
+.go{left:13.3%;right:13.4%;top:87.8%;height:8.2%;border-radius:999px}
+.go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* ---------- блок 3: оплата. Картинка ekran-3: пустая бумага и кнопка «Участвовать» нарисованы ---------- */
+.card{left:9%;right:9%;top:11%;height:65%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.card h2{color:var(--navy);font-size:28px;line-height:1.1}
+.sum{font:700 27cqw/1 var(--display);color:var(--wine);margin-top:8px}
+.alt{font:700 26px/1.15 var(--display);color:var(--navy)}
+.when{margin-top:14px;font:italic 700 27px/1.1 var(--display);color:var(--wine)}
+.where{margin-top:8px;max-width:19em;line-height:1.35;text-wrap:balance}
+.access{margin-top:8px}
+.agree{margin-top:14px;font-size:14px;line-height:1.35;color:#4a3f40;text-wrap:balance}
+.pay{left:11.5%;right:11.5%;top:84.5%;height:8.6%;border-radius:999px;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pay:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ask{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:0 30px;border:2px solid var(--wine);border-radius:999px;color:var(--wine);font:700 19px/1.3 var(--display);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ask:hover,.ask:active{background:var(--wine);color:#fff}
+.ask:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* ---------- подвал. Картинка podval: пустая бумага, тянется по высоте под текст ---------- */
+.podval{display:grid}
+.podval>img{grid-area:1/1;height:100%;min-height:0;object-fit:fill}
+.podval>.foot{grid-area:1/1;position:relative;padding:15cqw 13cqw 13cqw;display:flex;flex-direction:column;justify-content:center;
+  text-align:center;font-size:14px;line-height:1.5}
+.foot p+p{margin-top:14px}
+.foot b{font:700 17px/1.3 var(--display);color:var(--wine)}
+.foot a{display:inline-block;padding:3px 0}
+
+/* ---------- окно оплаты ---------- */
+.win{width:min(92vw,400px);max-height:92dvh;padding:28px 22px 22px;border:2px solid var(--gold-deep);border-radius:18px;
+  background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);overflow-y:auto;overscroll-behavior:contain}
+.win::backdrop{background:rgba(8,16,40,.72)}
+.win-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--ink);cursor:pointer;border-radius:50%}
+.win-h{margin:0 36px 4px 0;font-size:30px;line-height:1.05;color:var(--navy)}
+.win-sub{margin-bottom:16px;font-style:italic;color:var(--wine)}
+.way{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;margin-top:10px;padding:14px 18px;
+  border:1.5px solid var(--gold-deep);border-radius:14px;background:#fffaf0;color:var(--ink);font:700 16px/1.25 var(--text);text-align:left;cursor:pointer}
+.way:hover,.way:focus-visible{background:#fff3d6;outline:none;box-shadow:0 0 0 3px rgba(185,138,42,.35)}
+.way-p{flex:none;font:700 24px/1 var(--display);color:var(--wine)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f{display:block;margin-top:12px;font-size:15px;font-weight:700}
+.f input[type=text],.f input[type=tel],.f input[type=email]{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1.5px solid #c9b48c;border-radius:10px;
+  background:#fffdf8;color:var(--ink);font:400 16px/1.3 var(--text)}
+.f input:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(122,18,32,.18)}
+.cb input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--wine)}
+.cb{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:14px;line-height:1.4;cursor:pointer}
+.cb input{margin-top:1px}
+.cb [hidden]{display:none}
+.err{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fbe3e3;color:#7a1220;font-size:14px}
+.go-pay{display:block;width:100%;min-height:58px;margin-top:16px;border:1px solid #a87a1e;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,#fbe39a 0%,#e6b752 48%,#c38f2c 100%);color:var(--wine);font:700 24px/1 var(--display);
+  box-shadow:0 8px 18px -10px rgba(120,70,0,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.go-pay:disabled{opacity:.7;cursor:progress}
+.go-pay:focus-visible,.back:focus-visible,.win-x:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.back{display:block;margin:10px auto 0;min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--navy);font:400 15px/1 var(--text);text-decoration:underline;cursor:pointer}
+.note{margin-top:4px;text-align:center;font-size:14px;color:#4a3f40}
+body:has(.win[open]){overflow:hidden}
+
+/* текст поверх нарисованной бумаги: белая подложка в режиме multiply не видна на картинке,
+   но держит контраст, если картинка не загрузилась */
+.e-essence,.sub,.txt,.card,.foot{background:#fff;mix-blend-mode:multiply}
+.card,.foot{padding:6px 8px}
+
+/* ровные цифры: сокращение font сбрасывает это свойство */
+body *{font-variant-numeric:lining-nums !important}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<header class="ekran1">
+  <img src="img/ekran-1-v3.jpg" width="852" height="1846" onload="this.parentNode.classList.add('ready')" alt="Виола Маро" fetchpriority="high">
+  <h1 class="sr">Новогодняя Алхимия: 4 дня внутренней трансформации</h1>
+  <p class="sr">25–28 декабря</p>
+  <p class="e-essence"><span><b class="lead">Суть программы:</b> Это <b>глубокий психологический маршрут</b> </span><span>из вашей текущей точки А — туда, где накопилась усталость, тяжесть неэффективных сценариев и чужих ожиданий (<b>«свинец»</b>) —</span> <span>в состояние вашей <b>внутренней опоры, ценности и целостности</b> (<b>«золото»</b>).</span></p>
+  <a class="e-btn" href="#price"><span class="sr">Участвовать</span></a>
+</header>
+
+<section class="dni" id="program">
+  <h2 class="sr">Программа по дням</h2>
+  <div class="screen">
+    <img src="img/ekran-2a.jpg" width="941" height="1672" loading="lazy" alt="">
+    <p class="sub">Каждый день подкасты, аудиосообщения, специальные практики и медитации</p>
+    <div class="txt t1"><h3 class="sr">25 декабря. День 1. Нигредо</h3><p class="theme">Честная ревизия и встреча с Тенью</p><p class="how">Как распознать сценарии, которые забирают вашу энергию.</p></div>
+    <div class="txt t2"><h3 class="sr">26 декабря. День 2. Альбедо</h3><p class="theme">Очищение и обретение ясности</p><p class="how">Как отделить себя от своих ошибок и навязанного чувства вины.</p></div>
+  </div>
+  <div class="screen">
+    <img src="img/ekran-2b.jpg" width="941" height="1672" loading="lazy" alt="">
+    <div class="txt t3"><h3 class="sr">27 декабря. День 3. Цитринитас</h3><p class="theme">Пробуждение смыслов и мягкое принятие</p><p class="how">Как превратить прошлый опыт в ресурс и разбудить здоровое «хочу».</p></div>
+    <div class="txt t4"><h3 class="sr">28 декабря. День 4. Рубедо</h3><p class="theme">Целостность и фиксация состояния «Золота»</p><p class="how">Как удерживать внутреннюю целостность и не откатываться в старые сценарии.</p></div>
+    <a class="go" href="#price"><span class="sr">Участвовать</span></a>
+  </div>
+</section>
+
+<section class="price screen" id="price">
+  <img src="img/ekran-3.jpg" width="941" height="1672" loading="lazy" alt="">
+  <div class="card">
+    <h2>Участие в «Новогодней Алхимии»</h2>
+    <p class="sum">44 €</p>
+    <p class="alt">4 000 ₽</p>
+    <p class="alt">50 $</p>
+    <p class="when">25–28 декабря</p>
+    <p class="where">Все материалы в закрытом канале в Telegram</p>
+    <p class="access">Доступ придёт после оплаты</p>
+    <a class="ask" href="https://t.me/violamaroteam" target="_blank" rel="noopener">Задать вопрос</a>
+  </div>
+  <!-- кнопка открывает окно: способ оплаты → данные → таблица → ссылка оплаты -->
+  <button type="button" class="pay" data-pay-open><span class="sr">Участвовать</span></button>
+</section>
+
+<footer class="screen podval">
+  <img src="img/podval.jpg" width="1254" height="1254" loading="lazy" alt="">
+  <div class="foot">
+    <p><b>Оплата в евро</b><br>
+       <a href="https://violamaro.com/oferta" target="_blank" rel="noopener">Договор оферты</a><br>
+       <a href="https://violamaro.com/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+    <p><b>Оплата в рублях</b><br>
+       <a href="../bf/oferta/" target="_blank" rel="noopener">Публичная оферта</a><br>
+       <a href="../bf/politika/" target="_blank" rel="noopener">Политика обработки данных</a></p>
+    <p><a href="mailto:violamaropsy@gmail.com">violamaropsy@gmail.com</a></p>
+    <p>Образовательная услуга, не является медицинской или психиатрической помощью.</p>
+  </div>
+</footer>
+</div>
+
+<dialog class="win" id="pay" aria-labelledby="pay-h">
+  <button type="button" class="win-x" data-pay-close aria-label="Закрыть">✕</button>
+
+  <div class="step" id="step-way">
+    <h2 class="win-h" id="pay-h">Как удобнее оплатить?</h2>
+    <p class="win-sub">Новогодняя Алхимия, 25–28 декабря</p>
+    <button type="button" class="way" data-way="rub"><span class="way-t">Картой российского банка</span><span class="way-p">4 000 ₽</span></button>
+    <button type="button" class="way" data-way="eur"><span class="way-t">Картой иностранного банка</span><span class="way-p">44 €</span></button>
+  </div>
+
+  <form class="step" id="step-form" novalidate hidden>
+    <h2 class="win-h">Данные для доступа</h2>
+    <p class="win-sub" id="form-sub"></p>
+    <label class="hp" aria-hidden="true">Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="f">Имя
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label class="f">Телефон
+      <input type="tel" name="contact" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required>
+    </label>
+    <label class="f">Почта
+      <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="name@mail.ru" required>
+    </label>
+    <label class="cb"><input type="checkbox" name="accept_offer">
+      <span data-docs="rub">Принимаю условия <a href="../bf/oferta/" target="_blank" rel="noopener">публичной оферты</a></span>
+      <span data-docs="eur">Принимаю условия <a href="https://violamaro.com/oferta" target="_blank" rel="noopener">публичной оферты</a></span>
+    </label>
+    <label class="cb"><input type="checkbox" name="accept_pd">
+      <span data-docs="rub">Даю <a href="../bf/soglasie/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span>
+      <span data-docs="eur">Соглашаюсь с <a href="https://violamaro.com/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+    </label>
+    <p class="err" id="form-err" role="alert" hidden></p>
+    <button type="submit" class="go-pay" id="go-pay">Перейти к оплате</button>
+    <button type="button" class="back" data-back>← Другой способ оплаты</button>
+    <p class="note">Доступ придёт после оплаты</p>
+  </form>
+</dialog>
+
+<script>
+/* Оплата: окно со способом оплаты → данные → строка в таблице → ссылка оплаты.
+   Таблица «Заявки | Виола Маро», лист «Заявки на продукт» (форма «оплата»), тот же
+   приёмник Apps Script, что у /pe/ и /bf/. Не записалось за 1,5 с — всё равно ведём
+   на оплату: продажу не блокируем. */
+const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycby3T-T1o2X9Y29957ZDDQs7r6vtltiKiyLkYT97cyin-roOagb3vUMBWWQoK0-P8Mzbsg/exec";
+const FORM_SECRET = "PxlGXL9bQSjc0dHcLoiCZJZWtNdfv9D8yY9SHBuJ";
+const WAYS = {
+  rub: { pay: "https://anny-nizh.getplatinum.ru/payment/TMP0P3U", price: "4 000 ₽", label: "картой российского банка",
+         docs: { doc_version_offer: "alhimiya: bf/oferta ИП", doc_version_annex: "", doc_version_consent: "alhimiya: bf/soglasie ИП" } },
+  eur: { pay: "https://buy.stripe.com/14A00kaOi8wT8E3gPI9Ve0h", price: "44 €", label: "картой иностранного банка",
+         docs: { doc_version_offer: "alhimiya: violamaro.com/oferta FZ-LLC", doc_version_annex: "", doc_version_consent: "alhimiya: violamaro.com/privacy FZ-LLC" } }
+};
+
+/* метки рекламы: из ссылки, хранятся на время визита */
+const attribution = (() => {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src"];
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem("viola_attribution") || "{}"); } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  keys.forEach(k => { if (!saved[k] && q.get(k)) saved[k] = q.get(k); });
+  if (!saved.referrer && document.referrer) saved.referrer = document.referrer;
+  try { sessionStorage.setItem("viola_attribution", JSON.stringify(saved)); } catch (e) {}
+  return saved;
+})();
+
+/* телефон: 10–15 цифр, с кодом страны */
+function parsePhone(v) {
+  v = v.trim();
+  const digits = v.replace(/\D/g, "");
+  return !/[a-zа-я@]/i.test(v) && digits.length >= 10 && digits.length <= 15 ? v : null;
+}
+
+const win = document.getElementById("pay"), stepWay = document.getElementById("step-way"),
+      form = document.getElementById("step-form"), errBox = document.getElementById("form-err"),
+      goBtn = document.getElementById("go-pay");
+let way = null;
+
+function showWay() { form.hidden = true; stepWay.hidden = false; }
+document.querySelectorAll("[data-pay-open]").forEach(b => b.addEventListener("click", () => {
+  showWay(); win.showModal(); win.querySelector(".way").focus();
+}));
+win.querySelector("[data-pay-close]").addEventListener("click", () => win.close());
+win.addEventListener("click", e => { if (e.target === win) win.close(); });
+form.querySelector("[data-back]").addEventListener("click", () => { showWay(); win.querySelector(".way").focus(); });
+
+stepWay.addEventListener("click", e => {
+  const b = e.target.closest("[data-way]");
+  if (!b) return;
+  way = b.dataset.way;
+  const w = WAYS[way];
+  document.getElementById("form-sub").textContent = "Новогодняя Алхимия, " + w.price + " " + w.label;
+  form.querySelectorAll("[data-docs]").forEach(el => el.hidden = el.dataset.docs !== way);
+  errBox.hidden = true; goBtn.disabled = false; goBtn.textContent = "Перейти к оплате";
+  stepWay.hidden = true; form.hidden = false;
+  form.elements["name"].focus();
+});
+
+function fail(msg) { errBox.textContent = msg; errBox.hidden = false; }
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = form.elements["name"].value.trim();
+  const phone = parsePhone(form.elements["contact"].value);
+  const email = form.elements["email"].value.trim();
+  if (!name) return fail("Напишите, пожалуйста, имя.");
+  if (!phone) return fail("Напишите номер телефона с кодом страны, например +7 900 000-00-00.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Напишите, пожалуйста, почту, например name@mail.ru.");
+  if (!form.accept_offer.checked) return fail("Без согласия с офертой оплата невозможна.");
+  if (!form.accept_pd.checked) return fail("Без согласия на обработку данных мы не сможем прислать доступ.");
+  errBox.hidden = true;
+
+  const w = WAYS[way];
+  const payload = Object.assign({
+    secret: FORM_SECRET, form: "оплата", website: form.elements["website"].value,
+    name: name, phone: phone, telegram: "",
+    situation: "Почта: " + email,
+    plan: "Новогодняя Алхимия, " + w.price,
+    readiness: "Новогодняя Алхимия, оплата " + w.label,
+    accept_offer: true, accept_pd: true, accept_ads: false,
+    consent_ts: new Date().toISOString(), page: location.href, ua: navigator.userAgent
+  }, w.docs);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "src", "referrer"].forEach(k => payload[k] = attribution[k] || "");
+
+  goBtn.disabled = true; goBtn.textContent = "Сохраняем…";
+  /* text/plain и redirect: manual, как у форм оплаты сайта: без OPTIONS,
+     и ответ 302 от Apps Script считается успехом */
+  const req = fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload), redirect: "manual", keepalive: true }).catch(() => "err");
+  Promise.race([req, new Promise(r => setTimeout(r, 1500))]).then(() => {
+    if (window.top !== window) { try { window.top.location.href = w.pay; } catch (err) { window.open(w.pay, "_blank"); } }
+    else location.href = w.pay;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прикладная эмпатия: оплата по внутренней рассрочке</title>
+<meta name="description" content="Оплата участия в программе «Прикладная эмпатия» двумя равными платежами.">
+<meta name="theme-color" content="#7E0A1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Прикладная эмпатия: оплата по внутренней рассрочке">
+<meta property="og:description" content="Оплата участия в программе «Прикладная эмпатия» двумя равными платежами.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/rassrochka/assets/favicon.svg?v=ceb9f380" type="image/svg+xml">
+<link rel="stylesheet" href="/rassrochka/assets/site.css?v=6c54c834">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Страницы оплаты (oplata.py): оффер и форма, без картинок. */
+body { background: #FAF9F8 !important; padding-bottom: 0 !important; }
+/* Общие правила темы для main > section и main h2 здесь не нужны. */
+#main.op > section { background: transparent !important; border: 0 !important; margin: 0 !important; }
+.op h2::first-line { color: inherit !important; }
+.op { color: #1C1A1D; font-family: 'Golos Text', system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
+.op *, .op *::before, .op *::after { box-sizing: border-box; }
+.op p { margin: 0; }
+.op-in { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+#main.op > .op-offer { padding: 56px 0 36px !important; text-align: center; }
+.op .op-h1 { margin: 0; font-family: 'Prata', 'Times New Roman', Georgia, serif !important; font-weight: 400 !important;
+  font-size: clamp(36px, 9vw, 60px) !important; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; color: #C4142C; }
+.op-sub { margin-top: 14px !important; font-weight: 800; font-size: 20px; color: #1C1A1D; }
+.op-sub2 { margin-top: 8px !important; color: #55505A; font-size: 17px; }
+.op-text { margin-top: 18px !important; font-size: 18px; line-height: 1.6; }
+.op-meta { margin-top: 18px !important; display: inline-block; padding: 8px 14px; border-radius: 999px; background: #FCE9EA;
+  color: #A30F23; font-weight: 700; font-size: 15px; line-height: 1.4; }
+.op-bron { list-style: none; margin: 22px auto 0; padding: 18px 20px; max-width: 560px; text-align: left; border-radius: 18px;
+  background: #fff; box-shadow: 0 0 0 1px #E6E1DA; display: grid; gap: 10px; font-size: 16.5px; line-height: 1.5; }
+.op-bron li { position: relative; padding-left: 18px; }
+.op-bron li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: #C4142C; }
+#main.op > .op-form-sec { padding: 0 0 72px !important; }
+.op-card { background: #fff; border-radius: 24px; padding: 28px 20px 26px; box-shadow: 0 0 0 1px #ECE7E1, 0 30px 60px -36px rgba(28,26,29,.35); }
+.op .op-h2 { margin: 0 0 22px; font-family: 'Golos Text', system-ui, sans-serif !important; font-weight: 800 !important;
+  font-size: 22px !important; line-height: 1.3; text-transform: none; letter-spacing: -.01em; color: #1C1A1D; }
+.op-tiles { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
+.op-legend { position: absolute; left: -9999px; }
+.op-tile { display: block; cursor: pointer; }
+.op-tile input { position: absolute; opacity: 0; pointer-events: none; }
+.op-t-box { position: relative; display: grid; gap: 4px; padding: 16px 18px 16px 52px; border-radius: 18px;
+  border: 2px solid #E3DED7; background: #fff; transition: border-color .15s ease, background .15s ease; }
+.op-t-box::before { content: ""; position: absolute; left: 18px; top: 19px; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #CFC8BF; background: #fff; }
+.op-tile input:checked + .op-t-box { border-color: #C4142C; background: #FFF7F7; }
+.op-tile input:checked + .op-t-box::before { border-color: #C4142C; box-shadow: inset 0 0 0 4px #fff; background: #C4142C; }
+.op-tile input:focus-visible + .op-t-box { outline: 3px solid #1C1A1D; outline-offset: 2px; }
+.op-t-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.op-t-name { font-size: 19px; font-weight: 800; }
+.op-t-mark { flex: none; padding: 3px 10px; border-radius: 999px; background: #FCE9EA; color: #A30F23; font-weight: 800; font-size: 13px; }
+.op-t-line { color: #55505A; font-size: 16px; line-height: 1.45; }
+.op-t-price { margin-top: 6px; font-family: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size: 34px; line-height: 1; color: #C4142C; }
+.op-t-val { color: #55505A; font-size: 15px; }
+.op-t-small { margin-top: 4px; color: #55505A; font-size: 14.5px; }
+.op-under { margin-top: 14px !important; color: #55505A; font-size: 15.5px; line-height: 1.5; }
+.op-hp { position: absolute; left: -9999px; }
+.op-f { display: block; margin-top: 18px; font-weight: 700; font-size: 16px; }
+.op-f input { display: block; width: 100%; margin-top: 6px; padding: 14px; border: 1.5px solid #D9D3CB; border-radius: 14px;
+  font: 400 18px/1.4 'Golos Text', system-ui, sans-serif; color: #1C1A1D; background: #FBFAF9; }
+.op-f input:focus { outline: none; border-color: #C4142C; background: #fff; }
+.op-f .op-bad { border-color: #C4142C; }
+.op-cbs { margin-top: 20px; display: grid; gap: 12px; }
+.op-cb { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #55505A; cursor: pointer; }
+.op-cb input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #C4142C; }
+.op-cb a { color: #C4142C; }
+.op-cb em { font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8A5A2B; white-space: nowrap; }
+.op-cb.op-bad span { color: #C4142C; }
+.op-err { margin-top: 14px !important; color: #C4142C; font-weight: 700; font-size: 16px; }
+.op-err a { color: inherit; }
+.op-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; margin-top: 22px; padding: 14px 20px;
+  border: 0; border-radius: 16px; cursor: pointer; text-decoration: none; text-align: center;
+  font: 800 16px/1.25 'Golos Text', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(135deg, #E2283F 0%, #B01027 100%); box-shadow: 0 18px 32px -14px rgba(196,20,44,.6); }
+.op-btn:disabled { opacity: .65; cursor: default; }
+.op-btn:focus-visible { outline: 3px solid #1C1A1D; outline-offset: 3px; }
+.op-btn-quiet { background: #fff; color: #C4142C; box-shadow: 0 0 0 2px #C4142C inset; margin-top: 16px; }
+.op-fine { margin-top: 10px !important; text-align: center; color: #7A747C; font-size: 14px; }
+.op-acc { margin-top: 18px !important; text-align: center; color: #55505A; font-size: 15.5px; line-height: 1.5; }
+.op-acc a { color: #C4142C; }
+.op-help { margin-top: 40px; padding: 26px 20px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px #ECE7E1; text-align: center; }
+.op .op-help-h { margin: 0 0 8px; font-family: 'Golos Text', system-ui, sans-serif !important; font-weight: 800 !important;
+  font-size: 20px !important; text-transform: none; letter-spacing: 0; color: #1C1A1D; }
+.op-help p { color: #55505A; font-size: 16.5px; }
+@media (min-width: 760px) {
+  #main.op > .op-offer { padding: 88px 0 44px !important; }
+  .op-card { padding: 40px 40px 36px; }
+  .op-tiles { grid-template-columns: 1fr 1fr; }
+  #main.op > .op-form-sec { padding-bottom: 110px !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+
+<main id="main" class="op">
+  <section class="op-offer">
+    <div class="op-in">
+      <h1 class="op-h1">Прикладная эмпатия</h1>
+      <p class="op-sub">Оплата по внутренней рассрочке</p>
+      <p class="op-sub2">Стоимость тарифа делится на два равных платежа. Здесь вы вносите первый</p>
+      <p class="op-text">Шестинедельная программа, на которой вы вместе с Виолой Маро учитесь пользоваться своей эмпатией, чтобы перестать спасать всех, уступать и терпеть тех, кто вами пользуется, и начать себя любить, ценить и уважать</p>
+      <p class="op-meta">Старт 1 ноября · 6 недель · лекции в записи, доступ навсегда</p>
+    </div>
+  </section>
+  <section class="op-form-sec">
+    <div class="op-in">
+      <form class="op-card" id="op-form" novalidate data-pay-page="rassrochka">
+        <h2 class="op-h2">Выберите тариф и оставьте контакты, на них придут доступы</h2>
+        <fieldset class="op-tiles">
+          <legend class="op-legend">Тариф</legend>
+        <label class="op-tile">
+          <input type="radio" name="tarif" value="С Виолой" data-pay="full" checked>
+          <span class="op-t-box">
+            <span class="op-t-head"><b class="op-t-name">С Виолой</b></span>
+            <span class="op-t-line">Один платёж из двух</span>
+            <span class="op-t-price">14 950 ₽</span><span class="op-t-val">или €160 зарубежной картой</span>
+            <span class="op-t-small">Полная цена 29 900 ₽</span>
+          </span>
+        </label>
+        <label class="op-tile">
+          <input type="radio" name="tarif" value="Самостоятельный" data-pay="basic">
+          <span class="op-t-box">
+            <span class="op-t-head"><b class="op-t-name">Самостоятельный</b></span>
+            <span class="op-t-line">Один платёж из двух</span>
+            <span class="op-t-price">7 450 ₽</span><span class="op-t-val">или €80 зарубежной картой</span>
+            <span class="op-t-small">Полная цена 14 900 ₽</span>
+          </span>
+        </label>
+        </fieldset>
+        
+        <div class="op-hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="op-f">Имя<input type="text" name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+        <label class="op-f">Номер телефона<input type="tel" name="phone" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+        <label class="op-f">Telegram для связи<input type="text" name="tg" placeholder="@username"></label>
+        <div class="op-cbs">
+          <label class="op-cb">
+            <input type="checkbox" name="accept_offer" required>
+            <span>Я принимаю условия <a href="/offer" target="_blank" rel="noopener">Публичной оферты</a> и <a href="/offer-prilozhenie" target="_blank" rel="noopener">Приложения №&nbsp;1</a>, подтверждаю, что мне исполнилось 18&nbsp;лет и&nbsp;что я&nbsp;ознакомился(лась) с&nbsp;разделом&nbsp;3 «Особые условия». <em>Обязательно</em></span>
+          </label>
+          <label class="op-cb">
+            <input type="checkbox" name="accept_pd" required>
+            <span>Я даю <a href="/consent" target="_blank" rel="noopener">согласие</a> на&nbsp;обработку моих персональных данных и&nbsp;ознакомлен(а) с&nbsp;<a href="/privacy" target="_blank" rel="noopener">Политикой обработки персональных данных</a>. <em>Обязательно</em></span>
+          </label>
+          <label class="op-cb">
+            <input type="checkbox" name="accept_ads">
+            <span>Я хочу получать письма и&nbsp;сообщения о&nbsp;программах и&nbsp;эфирах. Отписаться можно в&nbsp;один клик. <a href="/consent-ads" target="_blank" rel="noopener">Условия рассылки</a> <em>По желанию</em></span>
+          </label>
+        </div>
+        <p class="op-err" id="op-err" role="alert" hidden></p>
+        <button type="submit" class="op-btn" id="op-submit">Внести платёж</button>
+        <p class="op-fine">Нажимая кнопку, вы подтверждаете отмеченные согласия.</p>
+      </form>
+      <p class="op-acc">Пишем только с аккаунта команды Виолы <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a></p>
+      <p class="op-acc">Оплата и чек от ИП Нижевясова А. С.</p>
+      <div class="op-help">
+        <h2 class="op-help-h">Возникли проблемы с оплатой?</h2>
+        <p>Напишите <b>в поддержку</b>: подберём другой способ оплаты, в том числе из-за рубежа.</p>
+        <a class="op-btn op-btn-quiet" href="https://t.me/violamaroteam" target="_blank" rel="noopener">Поддержка</a>
+      </div>
+    </div>
+  </section>
+<div id="lead-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lead-title" data-after="pay" hidden>
+  <div style="position: fixed; inset: 0; z-index: 90; background: rgba(28,26,29,.86); display: flex; align-items: flex-start; justify-content: center; padding: clamp(14px, 3vh, 44px) clamp(12px, 3vw, 32px); overflow-y: auto;">
+    <div style="position: relative; width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 14px;">
+      <button class="sef58d2f" type="button" data-close-form style="align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit; background: #FFFFFF; border: 1px solid #DDD9D3; color: #1C1A1D; font-size: 15px; font-weight: 600; padding: 10px 18px; border-radius: 999px;">Закрыть ✕</button>
+      <div style="width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 24px;"><div id="pay-step" data-step="pay" data-pay-config="{&quot;plans&quot;: {&quot;basic&quot;: {&quot;name&quot;: &quot;Самостоятельный&quot;, &quot;ru&quot;: &quot;https://anny-nizh.getplatinum.ru/payment/aQT8pYy&quot;, &quot;intl&quot;: &quot;https://buy.stripe.com/fZu4gA6y24gDcUj1UO9Ve03&quot;, &quot;rub&quot;: &quot;7 450&quot;, &quot;eur&quot;: &quot;80&quot;}, &quot;full&quot;: {&quot;name&quot;: &quot;С Виолой&quot;, &quot;ru&quot;: &quot;https://anny-nizh.getplatinum.ru/payment/Imsdgni&quot;, &quot;intl&quot;: &quot;https://buy.stripe.com/bJeaEYg8C14r1bBczs9Ve04&quot;, &quot;rub&quot;: &quot;14 950&quot;, &quot;eur&quot;: &quot;160&quot;}}}" hidden><div style="background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%); border: 1px solid #E6E3DF; border-radius: 18px; box-shadow: 0 1px 2px rgba(28,26,29,.04), 0 24px 52px -30px rgba(28,26,29,.4); padding: clamp(22px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 18px;"><div style="font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #C5142C;">Способ оплаты</div><h2 id="pay-title" tabindex="-1" style="margin: 0; font-family: 'Golos Text', system-ui, sans-serif; font-weight: 700; letter-spacing: -.025em; font-size: clamp(27px, 3.4vw, 38px); line-height: 1.1; color: #1C1A1D; text-wrap: balance; outline: none;">Как вам удобнее оплатить?</h2><div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: linear-gradient(180deg, #FBF3E2 0%, #F8ECCB 100%); border: 1.5px solid #E5BE73; border-radius: 999px; padding: 9px 18px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #C5142C; flex: none;"></span><span id="pay-plan" style="font-size: 15.5px; font-weight: 700; color: #343034;"></span></div><p style="margin: 0; font-size: 17px; line-height: 1.45; color: #5A5559;">Сейчас вы&nbsp;вносите один платёж из&nbsp;двух равных.</p><p id="pay-warn" hidden style="margin: 0; font-size: 16px; line-height: 1.5; color: #8A2B2B; background: #FDF2F0; border: 1px solid #EED8D3; border-radius: 10px; padding: 12px 16px;">Не&nbsp;удалось сохранить ваши контакты. Оплатить можно и&nbsp;так, а&nbsp;после оплаты напишите нам в&nbsp;Telegram: <a href="https://t.me/violamaroteam" target="_blank" rel="noopener" style="color: inherit; font-weight: 600;">@violamaroteam</a>.</p><div data-pay-option="ru" style="display: flex; flex-direction: column; gap: 12px; background: #FAF9F8; border: 1px solid #E6E3DF; border-radius: 16px; padding: 18px;"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 16px; font-weight: 700; line-height: 1.3; color: #5A5559;">Если карта российская</span><span id="pay-ru-price" data-pay-price="" style="font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; color: #1C1A1D;"></span></div><a class="sf935b69" id="pay-ru" href="https://t.me/violamaroteam" rel="noopener" data-btn="primary" style="display: flex; align-items: center; justify-content: center; width: 100%; cursor: pointer; font-family: inherit; box-sizing: border-box; text-align: center; text-decoration: none; border: none; background: linear-gradient(135deg, #D6223A 0%, #A30F23 100%); color: #FFFFFF; box-shadow: 0 16px 30px -14px rgba(196,20,44,.62); font-weight: 700; font-size: 19px; padding: 19px 24px; border-radius: 999px; transition: transform .2s ease, filter .2s ease;">Российской картой</a></div><div data-pay-option="intl" style="display: flex; flex-direction: column; gap: 12px; background: #FAF9F8; border: 1px solid #E6E3DF; border-radius: 16px; padding: 18px;"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 16px; font-weight: 700; line-height: 1.3; color: #5A5559;">Если карта другой страны</span><span id="pay-intl-price" data-pay-price="" style="font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; color: #1C1A1D;"></span></div><a class="sf935b69" id="pay-intl" href="https://t.me/violamaroteam" rel="noopener" data-btn="quiet" style="display: flex; align-items: center; justify-content: center; width: 100%; cursor: pointer; font-family: inherit; box-sizing: border-box; text-align: center; text-decoration: none; background: #F1EFEC; color: #1C1A1D; border: 1.5px solid #E5BE73; box-shadow: 0 8px 20px -12px rgba(154,100,16,.45), inset 0 1px 0 rgba(255,255,255,.7); font-weight: 700; font-size: 19px; padding: 19px 24px; border-radius: 999px; transition: transform .2s ease, filter .2s ease;">Зарубежной картой</a></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5A5559;"><b style="color: #1C1A1D;">Пишем только с этого аккаунта.</b> <a href="https://t.me/violamaroteam" target="_blank" rel="noopener" style="color: #C5142C; font-weight: 600;">@violamaroteam</a></p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #666064;">Оплата и&nbsp;чек от&nbsp;ИП Нижевясова А.&nbsp;С., продюсера программ Виолы Маро.</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #666064;">После оплаты вам напишут из&nbsp;команды Виолы и&nbsp;выдадут все доступы.</p></div></div>
+    <div data-step="form" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E6E3DF; border-radius: 16px; box-shadow: 0 20px 44px -22px rgba(0,0,0,.7); padding: clamp(20px, 3vw, 28px);">
+      <div style="font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #C5142C;">Оформление участия</div>
+      <h2 id="lead-title" style="margin: 0; font-family: 'Golos Text', system-ui, sans-serif; font-weight: 700; letter-spacing: -.025em; font-size: clamp(27px, 3.4vw, 38px); line-height: 1.1; color: #1C1A1D; text-wrap: balance;">Оставьте контакты, на&nbsp;них придут доступы</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5A5559;">На&nbsp;следующем шаге выберете, как платить: российской картой или зарубежной.</p>
+      <div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: linear-gradient(180deg, #FBF3E2 0%, #F8ECCB 100%); border: 1.5px solid #E5BE73; border-radius: 999px; padding: 9px 18px;">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: #C5142C;"></span>
+        <span style="font-size: 15.5px; font-weight: 700; color: #343034;"><span id="form-plan"></span></span>
+      </div>
+    </div>
+    <div data-step="form" style="background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%); border: 1px solid #E6E3DF; border-radius: 18px; box-shadow: 0 1px 2px rgba(28,26,29,.04), 0 24px 52px -30px rgba(28,26,29,.4); padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 20px;">
+      <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><label style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5142C;">Имя</span>
+        <input class="s8709514" type="text" name="name" placeholder="Как к вам обращаться" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1.5px solid #E6E3DF; border-radius: 12px; padding: 16px 18px; font-family: inherit; font-size: 18px; color: #1C1A1D; outline: none; transition: border-color .2s ease, box-shadow .2s ease;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5142C;">Номер телефона</span>
+        <input class="s8709514" type="tel" name="phone" placeholder="+7 900 000-00-00" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1.5px solid #E6E3DF; border-radius: 12px; padding: 16px 18px; font-family: inherit; font-size: 18px; color: #1C1A1D; outline: none; transition: border-color .2s ease, box-shadow .2s ease;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5142C;">Telegram для связи</span>
+        <input class="s8709514" type="text" name="tg" placeholder="@username" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1.5px solid #E6E3DF; border-radius: 12px; padding: 16px 18px; font-family: inherit; font-size: 18px; color: #1C1A1D; outline: none; transition: border-color .2s ease, box-shadow .2s ease;">
+      </label>
+      <div style="height: 1px; background: linear-gradient(90deg, #E5BE73, rgba(230,227,223,.2));"></div>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+      <label style="display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; cursor: pointer;">
+        <input type="checkbox" name="accept_offer" required style="appearance: auto; width: 22px; height: 22px; margin: 3px 0 0; accent-color: #C4142C; cursor: pointer;">
+        <span style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 16.5px; line-height: 1.5; color: #343034;">Я принимаю условия <a class="sd52180d" href="/offer" target="_blank" rel="noopener" style="color: #C4142C; text-decoration: none; border-bottom: 1px solid #A8802F;">Публичной оферты</a> и <a class="sd52180d" href="/offer-prilozhenie" target="_blank" rel="noopener" style="color: #C4142C; text-decoration: none; border-bottom: 1px solid #A8802F;">Приложения №&nbsp;1</a>, подтверждаю, что мне исполнилось 18&nbsp;лет и&nbsp;что я&nbsp;ознакомился(лась) с&nbsp;разделом&nbsp;3 «Особые условия».</span>
+          <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C5142C;">Обязательно</span><span class="cb-err" hidden></span>
+        </span>
+      </label>
+      <label style="display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; cursor: pointer;">
+        <input type="checkbox" name="accept_pd" required style="appearance: auto; width: 22px; height: 22px; margin: 3px 0 0; accent-color: #C4142C; cursor: pointer;">
+        <span style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 16.5px; line-height: 1.5; color: #343034;">Я даю <a class="sd52180d" href="/consent" target="_blank" rel="noopener" style="color: #C4142C; text-decoration: none; border-bottom: 1px solid #A8802F;">согласие</a> на&nbsp;обработку моих персональных данных и&nbsp;ознакомлен(а) с&nbsp;<a class="sd52180d" href="/privacy" target="_blank" rel="noopener" style="color: #C4142C; text-decoration: none; border-bottom: 1px solid #A8802F;">Политикой обработки персональных данных</a>.</span>
+          <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C5142C;">Обязательно</span><span class="cb-err" hidden></span>
+        </span>
+      </label>
+      <label style="display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; cursor: pointer;">
+        <input type="checkbox" name="accept_ads" style="appearance: auto; width: 22px; height: 22px; margin: 3px 0 0; accent-color: #C4142C; cursor: pointer;">
+        <span style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 16.5px; line-height: 1.5; color: #343034;">Я хочу получать письма и&nbsp;сообщения о&nbsp;программах и&nbsp;эфирах. Отписаться можно в&nbsp;один клик. <a class="sd52180d" href="/consent-ads" target="_blank" rel="noopener" style="color: #C4142C; text-decoration: none; border-bottom: 1px solid #A8802F;">Условия рассылки</a></span>
+          <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #666064;">По желанию</span>
+        </span>
+      </label>
+      </div>
+      <p id="form-error" hidden style="margin: 0; font-size: 16px; line-height: 1.5; color: #8A2B2B; background: #FDF2F0; border: 1px solid #EED8D3; border-radius: 10px; padding: 12px 16px;"><span id="form-error-text"></span></p>
+      <p id="form-sent" hidden style="margin: 0; font-size: 16.5px; line-height: 1.5; color: #1C1A1D; background: #F3F7F1; border: 1px solid #D6E3D1; border-radius: 10px; padding: 14px 16px;">Готово. Открываем страницу оплаты…</p>
+      <button class="s2a8b6d2" type="button" id="form-submit" data-btn="primary" style="display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; border: none; cursor: pointer; font-family: inherit; background: linear-gradient(135deg, #D6223A 0%, #A30F23 100%); color: #FFFFFF; box-shadow: 0 16px 30px -14px rgba(196,20,44,.62); font-weight: 700; font-size: 19px; padding: 19px 24px; border-radius: 999px; transition: transform .2s ease, filter .2s ease;">Перейти к оплате<span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #F8ECCB, #D6A95A); color: #1C1A1D; font-size: 16px; line-height: 1;">→</span></button>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #666064;">Нажимая кнопку, вы&nbsp;подтверждаете отмеченные согласия.</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5A5559;"><b style="color: #1C1A1D;">Пишем только с этого аккаунта.</b> <a href="https://t.me/violamaroteam" target="_blank" rel="noopener" style="color: #C5142C; font-weight: 600;">@violamaroteam</a></p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #666064;">Оплата и&nbsp;чек от&nbsp;ИП Нижевясова А.&nbsp;С., продюсера программ Виолы Маро.</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #666064;">Также вам напишет команда Виолы, если у&nbsp;вас не&nbsp;получится, и&nbsp;поможет найти варианты оплаты, если вы&nbsp;точно решили идти на&nbsp;программу.</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #666064;">После оплаты вам сразу же напишут из&nbsp;команды Виолы, чтобы выдать все доступы и&nbsp;показать, как всё работает, чтобы вы&nbsp;с&nbsp;максимальным комфортом прошли программу.</p>
+    </div>
+    </div>
+  </div>
+  </div>
+</div>
+</main>
+<footer class="ft" aria-label="Реквизиты и документы">
+  <div class="ft-in">
+    <div class="ft-grid">
+
+      <div class="ft-col">
+        <p class="ft-org">Организатор программ Виолы&nbsp;Маро</p>
+        <p class="ft-legal">
+          ИП Нижевясова Анна Станиславовна<br>
+          ОГРНИП 321695200039136<br>
+          ИНН 690503942107<br>
+          Зарегистрирована Межрайонной ИФНС России №&nbsp;10 по&nbsp;Тверской области
+        </p>
+      </div>
+
+      <div class="ft-col">
+        <p class="ft-label"><span class="ft-ico" aria-hidden="true">✉</span>e-mail</p>
+        <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a>
+      </div>
+
+      <div class="ft-col">
+        <p class="ft-label"><span class="ft-ico" aria-hidden="true">✈</span>Служба заботы в&nbsp;Telegram</p>
+        <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a>
+        <p class="ft-hours">пн–пт, 10:00–18:00&nbsp;МСК</p>
+      </div>
+
+      <nav class="ft-col ft-docs" aria-label="Правовые документы">
+        <p class="ft-label">Документы</p>
+        <a href="/offer">Публичная оферта</a>
+        <a href="/offer-prilozhenie">Приложение № 1 к Публичной оферте</a>
+        <a href="/privacy">Политика обработки персональных данных</a>
+        <a href="/consent">Согласие на обработку персональных данных</a>
+        <a href="/consent-ads">Согласие на рекламные и информационные сообщения</a>
+        <a href="/terms">Пользовательское соглашение</a>
+      </nav>
+
+    </div>
+
+    <p class="ft-disclaimer">
+      Информация на&nbsp;сайте носит информационно-просветительский характер,
+      не&nbsp;является медицинской услугой и&nbsp;не&nbsp;заменяет консультацию специалиста. 18+
+    </p>
+    <p class="ft-copy">
+      © Нижевясова А.&nbsp;С., 2026. Все права защищены. Любое использование или
+      копирование материалов сайта, элементов дизайна и&nbsp;оформления допускается
+      только с&nbsp;письменного разрешения правообладателя и&nbsp;со&nbsp;ссылкой на&nbsp;источник.
+    </p>
+    <p class="ft-note" id="meta-note">* Meta признана экстремистской организацией в&nbsp;России</p>
+  </div>
+</footer>
+
+<div class="cookie-bar" id="cookie-bar" hidden>
+  <p>
+    Мы используем файлы cookie, чтобы сайт работал корректно и&nbsp;чтобы понимать,
+    какие материалы вам полезны. Продолжая пользоваться сайтом, вы&nbsp;соглашаетесь
+    с&nbsp;их&nbsp;использованием.
+    <a href="/privacy#cookie">Подробнее</a>
+  </p>
+  <button type="button" id="cookie-ok">Хорошо</button>
+</div>
+
+<script src="/rassrochka/assets/site.js?v=fa073042"></script>
+<script>
+(function () {
+  'use strict';
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycby3T-T1o2X9Y29957ZDDQs7r6vtltiKiyLkYT97cyin-roOagb3vUMBWWQoK0-P8Mzbsg/exec", SECRET = "PxlGXL9bQSjc0dHcLoiCZJZWtNdfv9D8yY9SHBuJ", DOCS = {"doc_version_offer": "2026-08-10", "doc_version_annex": "2026-08-10", "doc_version_consent": "2026-08-10"};
+  var form = document.getElementById('op-form'), err = document.getElementById('op-err');
+  var btn = document.getElementById('op-submit'), label = btn.textContent;
+  var page = form.getAttribute('data-pay-page'), isBron = page === 'bron';
+  var SENT_KEY = 'viola_oplata_sent', REPEAT_MS = 2 * 3600e3, sending = false;
+  /* Что видит отдел продаж в «Готовности» и «Тарифе» (правка 25.10): заявки
+     со страниц оплаты лежат в одном листе с заявками со страницы заявки,
+     и без пометки не понять, кто пошёл платить и как. */
+  var KAK = { pay: 'оплата целиком', rassrochka: 'внутренняя рассрочка', bron: 'бронь места' };
+
+  function attribution() {
+    var out = {}, saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('viola_attribution') || '{}'); } catch (e) {}
+    var q = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'k'].forEach(function (k) {
+      out[k] = saved[k] || q.get(k) || '';
+    });
+    out.referrer = saved.referrer || document.referrer || '';
+    return out;
+  }
+  function bad(msg, el) {
+    err.innerHTML = msg; err.hidden = false;
+    if (el) { el.classList.add('op-bad'); try { el.focus(); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input'), function (el) {
+    el.addEventListener('input', function () { el.classList.remove('op-bad'); err.hidden = true; });
+    el.addEventListener('change', function () { var l = el.closest('.op-cb'); if (l) l.classList.remove('op-bad'); err.hidden = true; });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var t = form.querySelector('[name="tarif"]:checked');
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), tg = f.tg.value.trim();
+    if (!t) return bad('Выберите тариф.');
+    if (!name) return bad('Укажите имя.', f.name);
+    if (!phone && !tg) return bad('Оставьте телефон или Telegram для связи.', f.phone);
+    var miss = ['accept_offer', 'accept_pd'].filter(function (k) { return !f[k].checked; });
+    if (miss.length) {
+      miss.forEach(function (k) { f[k].closest('.op-cb').classList.add('op-bad'); });
+      return bad(miss.indexOf('accept_offer') !== -1 ? 'Без принятия оферты оплата невозможна.'
+                                                     : 'Без согласия на обработку данных оплата невозможна.', f[miss[0]]);
+    }
+    var plan = isBron ? 'Бронь места, тариф «' + t.value + '»' : t.value + ' — ' + KAK[page];
+    var payKey = t.getAttribute('data-pay');
+    var payload = {
+      secret: SECRET, website: f.website.value, name: name, phone: phone, telegram: tg,
+      plan: plan, form: 'оплата', readiness: 'Перешла к оплате: ' + KAK[page],
+      accept_offer: true, accept_pd: true, accept_ads: !!f.accept_ads.checked,
+      consent_ts: new Date().toISOString(), page: location.href, ua: navigator.userAgent
+    };
+    var a = attribution(); Object.keys(a).forEach(function (k) { payload[k] = a[k]; });
+    Object.keys(DOCS).forEach(function (k) { payload[k] = DOCS[k]; });
+
+    function go(notSaved) {
+      sending = false;
+      btn.disabled = false; btn.textContent = label;
+      if (!(window.violaPay && window.violaPay(plan, payKey, notSaved, btn))) {
+        bad('Не нашли страницу оплаты для этого тарифа. Напишите нам в Telegram: '
+          + '<a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a>');
+      }
+    }
+    /* Повторное нажатие (правка 25.10). Человек возвращается со страницы
+       оплаты и жмёт снова, и в таблице выходило по пять одинаковых строк.
+       Те же имя, контакты и тариф в течение двух часов второй раз не пишем,
+       сразу открываем оплату. Другой тариф — новая строка. */
+    var sig = [name, phone, tg, plan].join('|').toLowerCase();
+    var was = null;
+    try { was = JSON.parse(localStorage.getItem(SENT_KEY) || 'null'); } catch (e2) {}
+    if (was && was.sig === sig && Date.now() - was.t < REPEAT_MS) { go(false); return; }
+    if (sending) return;   // второе нажатие, пока первое ещё уходит
+    sending = true;
+    btn.disabled = true; btn.textContent = 'Отправляем…'; err.hidden = true;
+    function saved() {
+      try { localStorage.setItem(SENT_KEY, JSON.stringify({ sig: sig, t: Date.now() })); } catch (e3) {}
+      go(false);
+    }
+    if (!ENDPOINT || !window.fetch) { go(false); return; }
+    /* Как у прежней формы сайта: text/plain без предварительного запроса,
+       ответ Apps Script — редирект, доходим до него и считаем запись сделанной. */
+    var req = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload), redirect: 'manual', keepalive: true })
+      .then(function (res) { if (res.type !== 'opaqueredirect' && !res.ok) throw new Error('HTTP ' + res.status); });
+    var slow = new Promise(function (r) { setTimeout(r, 1500); });
+    Promise.race([req, slow]).then(saved, function () { go(true); });
+  });
+})();
+</script>
+</body>
+</html>

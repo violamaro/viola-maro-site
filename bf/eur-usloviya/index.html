@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141C15">
+<title>Приложение № 1 к Публичной оферте Viola Maro FZ-LLC. Черная пятница от Виолы Маро</title>
+<style>
+  /* Чёрная пятница violamaro.ru/bf/ в стиле сайта Виолы (violamaro.com/audio-therapy),
+     аккуратнее (ТЗ 22.11): белый фон, малиновая шапка с фото, чёрные карточки программ,
+     розовые кнопки покупки. Один розовый (#ff1673) — только кнопки покупки и цены.
+     Белый текст на розовом — только крупный жирный; мелкий розовый — #c2125a.
+     Скругления: карточки 28px, кнопки полностью. Отступы между блоками 64/40px. */
+  @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap");
+
+  :root {
+    --fon: #ffffff;          /* фон страницы */
+    --text: #212322;         /* основной текст (палитра melrobbins.com) */
+    --muted: #535353;        /* второстепенный */
+    --pink: #fce500;         /* жёлтый акцент: кнопки, выделения */
+    --pink-dark: #212322;    /* мелкий акцентный текст и рамки фокуса */
+    --akcent: #212322;       /* ссылки и отметки (для страниц документов тоже) */
+    --mag1: #212322;         /* тёмная шапка и блоки */
+    --mag2: #212322;
+    --black: #212322;        /* карточки программ */
+    --soft: #f4f4ee;         /* тёплые подложки: отзывы, окна, тарифы */
+    --line: #e6e6e1;         /* тонкие линии */
+    --wine: #fce500; --wine-text: #212322;
+    --r: 28px;               /* скругление карточек */
+    --gap: 40px;             /* отступ между блоками, телефон */
+    --prata: "Unbounded", "Manrope", system-ui, sans-serif;   /* заголовки */
+    --golos: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* текст */
+  }
+  @media (min-width: 768px) { :root { --gap: 64px; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0; background: var(--fon); color: var(--text);
+    font-family: var(--golos); font-size: 18.5px; font-weight: 500; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 768px) { body { font-size: 19px; } }
+  body.ended { padding-bottom: 0; }
+  p, h1, h2, h3, h4, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap p, .wrap li { max-width: 38rem; }
+  .num { font-variant-numeric: tabular-nums; }
+  .nw { white-space: nowrap; }
+  .muted { color: var(--muted); }
+
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .wrap { padding: 0 32px; } }
+  .sec { padding-top: var(--gap); }
+
+  h1, h2, h3, h4 { font-family: var(--prata); font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 7.4vw, 3.5rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.5rem, 5.6vw, 2.4rem); line-height: 1.18; margin-bottom: 1.4rem; }
+  h3 { font-size: clamp(1.3rem, 4.8vw, 1.9rem); line-height: 1.2; font-weight: 600; }
+  h4 { font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
+
+  /* кнопки: полностью скруглённые, не ниже 52px */
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; max-width: 26rem; min-height: 56px; padding: .8rem 1.6rem;
+    background: var(--pink); color: var(--text); text-decoration: none; border: 0; border-radius: 999px;
+    font-family: var(--golos); font-weight: 800; font-size: 19px; line-height: 1.2; cursor: pointer;
+  }
+  .btn:hover { background: #fcee22; }
+  .btn-dark { background: var(--black); color: #fff; }
+  .btn-dark:hover { background: #404241; }
+  .btn.off { background: #ececec; color: #4d4d4d; cursor: default; }
+  /* неактивная кнопка оплаты: та же форма, розовый на 35%, не нажимается */
+  .btn.btn-wait, .btn.btn-wait:hover { background: #fdf3a6; color: #404241; cursor: default; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+  @media (max-width: 420px) { .btn.btn-long { font-size: 15px; } }
+
+  /* «Подробнее о программе»: белая таблетка с чёрным кругом и стрелкой справа */
+  .more {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: .8rem;
+    min-height: 52px; padding: 6px 6px 6px 1.25rem; margin-top: auto;
+    background: #fff; color: var(--black); border: 1.5px solid #fff; border-radius: 999px;
+    font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; text-align: left;
+  }
+  .more-i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; }
+  .more-i svg { width: 18px; height: 18px; }
+  .more:hover { border-color: #d6d6d6; }
+  .on-light .more { border-color: var(--black); }
+
+  /* 1. первый экран как у melrobbins.com: жёлтая полоса, тёмная шапка, фото слева, текст справа */
+  .topbar { display: block; background: var(--pink); color: var(--text); text-align: center; font-weight: 700; font-size: 15px; line-height: 1.3;
+    padding: 9px 16px; text-decoration: underline; text-underline-offset: .2em; }
+  .topbar:hover { text-decoration-thickness: 2px; }
+  @media (min-width: 768px) { .topbar { font-size: 17px; padding: 10px 16px; } }
+  .hero { position: relative; isolation: isolate; background: var(--mag1); color: #fff; overflow: hidden; }
+  /* мягкие размытые пятна: светлое за фото, тёплое жёлтое у текста */
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(60px); }
+  .hero::before { width: 420px; height: 420px; left: 50%; top: 2%; margin-left: -210px;
+    background: radial-gradient(circle, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 68%); }
+  .hero::after { width: 360px; height: 360px; right: -140px; bottom: -60px;
+    background: radial-gradient(circle, rgba(252, 229, 0, .2), rgba(252, 229, 0, 0) 70%); }
+  @media (min-width: 900px) {
+    .hero::before { width: 640px; height: 640px; left: 25%; top: auto; bottom: -140px; margin-left: -320px; filter: blur(80px);
+      background: radial-gradient(circle, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 68%); }
+    .hero::after { width: 560px; height: 560px; right: -160px; top: -220px; bottom: auto; filter: blur(100px);
+      background: radial-gradient(circle, rgba(252, 229, 0, .15), rgba(252, 229, 0, 0) 70%); }
+  }
+  .hero-in { display: grid; grid-template-columns: 1fr; }
+  .hero-photo { justify-self: center; width: min(84vw, 320px); height: 262px; overflow: hidden; margin: 14px 0 0;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 100%), linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(#000 55%, transparent 100%), linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    mask-composite: intersect; }
+  .hero-photo img { display: block; width: 100%; height: auto; }
+  @media (max-width: 899px) {
+    .hero-text { text-align: center; margin: 0 auto; }
+    .hero .btn { margin-left: auto; margin-right: auto; }
+  }
+  .hero-text { padding: 0 0 36px; }
+  .hero h1 { font-size: clamp(1.55rem, 7.3vw, 2.75rem); line-height: 1.18; }
+  .hero .lead { font-size: 1.12rem; font-weight: 500; line-height: 1.5; margin-top: 1.1rem; color: rgba(255, 255, 255, .88); }
+  .who-line { margin-top: .6rem; font-size: .95rem; font-weight: 500; color: rgba(255, 255, 255, .62); }
+  .hero .dates { font-family: var(--prata); font-weight: 700; font-size: clamp(1.2rem, 4.6vw, 1.55rem); color: var(--pink); margin-top: 1.2rem; }
+  .countdown { margin-top: .8rem; }
+  .cd-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: .6rem; }
+  .cd-t { display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; border-radius: 14px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); }
+  .cd-t b { font-family: var(--prata); font-weight: 700; font-size: clamp(1.45rem, 6.6vw, 1.9rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .cd-t i { font-style: normal; font-size: .78rem; color: rgba(255, 255, 255, .7); margin-top: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .over { font-family: var(--prata); font-weight: 600; font-size: 1.4rem; margin-top: 1.2rem; }
+  .hero .btn { margin-top: 1.3rem; max-width: none; }
+  .hero-text { width: 100%; max-width: 32rem; }
+  .hero-text p { max-width: none; }
+  @media (min-width: 900px) {
+    .hero-in { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); column-gap: 3rem; min-height: min(700px, calc(100svh - 44px)); }
+    .hero-photo { order: 0; align-self: end; justify-self: center; width: auto; height: auto; margin: 32px 0 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .hero-photo img { width: auto; height: min(640px, calc(100svh - 110px)); max-width: 100%; object-fit: contain; object-position: bottom; -webkit-mask-image: none; mask-image: none; }
+    .hero .lead { margin-top: 1.3rem; }
+    .hero .dates { margin-top: 1.6rem; }
+    .hero .btn { margin-top: 1.7rem; }
+    .hero-text { align-self: center; padding: 56px 0 64px; }
+    }
+
+  /* 2. путь */
+  .path { font-size: clamp(1.08rem, 2.6vw, 1.25rem); line-height: 1.55; font-weight: 600; }
+
+  /* 4. тарифы */
+  /* тарифы 1 и 2 тоже карточками (как «Всё вместе», но на светло-сером) */
+  #tarify > .tarif:first-child { margin-top: 32px; }
+  @media (min-width: 768px) { #tarify > .tarif:first-child { margin-top: 48px; } }
+  .tarif { margin-top: var(--gap); background: var(--soft); border-radius: var(--r); padding: 16px 16px 20px; scroll-margin-top: 12px; }
+  @media (min-width: 768px) { .tarif { padding: 32px 36px 36px; } }
+  .tarif .inside li { border-top-color: #e2dcd4; }
+  /* тариф 2: чёрная карточка */
+  .tarif-dark { background: var(--black); color: #fff; }
+  .tarif-dark .t-desc { color: rgba(255, 255, 255, .82); }
+  .tarif-dark .p-old, .tarif-dark .p-eur { color: rgba(255, 255, 255, .66); }
+  .tarif-dark .p-new { color: #fff; }
+  .tarif-dark .pill { background: var(--pink); color: var(--text); }
+  .tarif-dark .pcard { background: #2e302f; border: 1px solid rgba(255, 255, 255, .1); }
+  .tarif-dark :focus-visible { outline-color: var(--pink); }
+  .t-head { display: grid; gap: 1.4rem; }
+  .t-label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-bottom: .6rem; }
+  .t-no { font-weight: 800; font-size: 1.05rem; }
+  .pill { display: inline-flex; align-items: center; min-height: 30px; padding: .2rem .85rem; border-radius: 999px;
+    background: var(--black); color: #fff; font-weight: 700; font-size: .9rem; }
+  .t-info .for { margin-top: .7rem; color: var(--muted); }
+  /* подзаголовок тарифа: строка полужирная, под ней описание */
+  .t-lead { margin-top: .6rem; font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--text); }
+  .t-desc { margin-top: 7px; font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--text); }
+  .t-info h3 + .t-desc { margin-top: 9px; }
+  .t-head > * { min-width: 0; }
+  @media (max-width: 340px) { .p-new { font-size: 2.1rem; } }
+  .price { margin-top: 1.2rem; }
+  .p-old { color: var(--muted); font-size: 1.02rem; display: flex; align-items: baseline; gap: .6rem; }
+  .p-old s { text-decoration-thickness: 1.5px; }
+  .p-pct { font-weight: 800; color: var(--text); background: var(--pink); padding: 0 .3em; border-radius: 4px; }
+  .p-new { font-family: var(--prata); font-weight: 700; color: var(--text); font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1.05; margin-top: .15rem; white-space: nowrap; }
+  .p-eur { color: var(--muted); font-size: .98rem; margin-top: .3rem; }
+  .eur-link { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; margin: -10px 0; min-height: 44px; text-align: left; cursor: default; }
+  body.sale .eur-link { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+  .buy { margin-top: 1.1rem; }
+  .buy .btn + .btn { margin-top: 12px; }
+  @media (max-width: 420px) { .buy .btn { font-size: 16px; padding-left: .6rem; padding-right: .6rem; white-space: nowrap; } }
+  @media (max-width: 380px) { .buy .btn { white-space: normal; line-height: 1.2; font-size: 15.5px; } }
+  .buy .left { margin-top: .6rem; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+  /* вторая кнопка оплаты в конце тарифа: до 768 на всю ширину, дальше 360px по центру */
+  .buy-end { margin-top: 24px; }
+  .buy-end .btn { max-width: none; }
+  @media (min-width: 768px) { .buy-end .btn { width: 360px; max-width: 360px; margin: 0 auto; } }
+  .buy .over-t { font-family: var(--prata); font-weight: 600; font-size: 1.2rem; }
+
+  /* программы тарифа: чёрные карточки, на компьютере в ряд */
+  .t-sub { font-family: var(--prata); font-weight: 600; font-size: 1.1rem; margin: 2.2rem 0 1rem; }
+  .cards { display: grid; gap: 16px; }
+  /* сетка карточек программ: «Ключи» (.wide) всегда на всю ширину и первой;
+     768–1023 — по две, одиночная в ряду (.span-md) на всю ширину; от 1024 — по три */
+  @media (min-width: 768px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .pcard.wide, .pcard.span-md { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pcard.span-md { grid-column: auto; }
+    .pcard.wide { grid-column: 1 / -1; }
+  }
+  .pcard.wide .about { max-width: 720px; }
+
+  .pcard { background: var(--black); color: #fff; border-radius: var(--r); padding: 26px 22px 22px;
+    display: flex; flex-direction: column; gap: .55rem; }
+  .pcard .fmt { font-size: .92rem; font-weight: 700; color: #d9d9d9; }
+  .pcard .dur { font-size: .95rem; color: #d9d9d9; }
+  .pcard .about { color: #f0f0f0; }
+  .pcard .more { align-self: flex-start; margin-top: auto; }
+  /* плашки материалов: тонкая рамка, без заливки; от описания 12px, до кнопки 16px */
+  .plates { display: flex; flex-wrap: wrap; gap: 6px; margin: calc(12px - .55rem) 0 16px; padding: 0; list-style: none; }
+  .plates li { border: 1px solid rgba(255, 255, 255, .25); border-radius: 6px; padding: 4px 10px; font-size: 14.5px; font-weight: 400; line-height: 1.35; color: #ededed; max-width: none !important; }
+
+  /* тариф 3: блок «Всё вместе» на жёлтом */
+  .all { margin-top: var(--gap); background: var(--pink); color: var(--text); border-radius: var(--r); padding: 28px 16px 16px; scroll-margin-top: 12px; }
+  @media (min-width: 768px) { .all { padding: 44px 36px 36px; } }
+  .all > .t-label .t-no { color: var(--text); }
+  .all .pill-light { background: var(--text); color: #fff; }
+  .all h2 { margin: .2rem 0 .4rem; }
+  .all .all-name { font-weight: 700; font-size: 1.1rem; }
+  .all-card { background: #fff; color: var(--text); border-radius: var(--r); padding: 20px; margin-top: 1.4rem; }
+  @media (min-width: 768px) { .all-card { padding: 32px; } }
+  .all-list { margin-top: 1.8rem; border-top: 1px solid var(--line); }
+  .all-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: none !important; }
+  .all-list .nm { font-weight: 700; }
+  .all-list .dur { display: block; color: var(--muted); font-weight: 500; font-size: .95rem; }
+  .all .vs { margin-top: 1.2rem; font-weight: 700; }
+
+  /* «Что внутри»: цифра крупно, название рядом, цифры одной колонкой */
+  .inside { margin-top: 1.2rem; }
+  .inside-h { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: .2rem; }
+  .inside li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid #ece6df; font-size: 17px; line-height: 1.35; }
+  .inside li:first-child { border-top: 0; }
+  .inside li b { font-family: var(--prata); font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--text); text-align: right; }
+  .opens { font-weight: 800; font-size: 1.08rem; }
+
+
+  /* 5. отзывы */
+  /* все отзывы одной пачкой: две колонки на ПК, одна на телефоне */
+  .reviews { columns: 1; column-gap: 20px; }
+  @media (min-width: 768px) { .reviews { columns: 2; } }
+  .reviews > figure { break-inside: avoid; margin: 0 0 16px; }
+  @media (min-width: 768px) { .reviews > figure { margin-bottom: 20px; } }
+  .review { background: var(--soft); border-radius: var(--r); padding: 26px 24px; }
+  .review p + p { margin-top: .7rem; }
+  .review .who { margin-top: 1rem; font-weight: 800; }
+  .rev-more { display: flex; margin: 8px auto 0; }
+  .rev-shot { background: var(--soft); border-radius: var(--r); padding: 12px; }
+  .rev-shot img { display: block; width: 100%; height: auto; border-radius: 16px; }
+
+  /* Кто такая Виола Маро: фото слева, текст справа; на телефоне фото сверху */
+  .about-v { display: grid; gap: 1.6rem; }
+  .about-photo { margin: 0; }
+  .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--r); }
+  .about-text { align-self: center; }
+  .about-text p + p { margin-top: .9rem; }
+  .about-lead { font-weight: 700; font-size: 1.1rem; }
+  @media (min-width: 768px) { .about-v { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: stretch; } .about-photo img { height: 100%; min-height: 26rem; aspect-ratio: auto; } }
+
+  /* Служба заботы */
+  .care { background: var(--soft); border-radius: var(--r); padding: 32px 22px; }
+  @media (min-width: 768px) { .care { padding: 44px 40px; } }
+  .care h2 { margin-bottom: .6rem; }
+  .care .btn { margin-top: 1.4rem; }
+  .care-h { margin-top: .8rem; color: var(--muted); font-size: .98rem; }
+
+  /* 6. кто ведёт, вопросы */
+  .text p + p { margin-top: 1rem; }
+  .faq { border-top: 1px solid var(--line); max-width: 46rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 2.4rem; gap: .9rem; padding: 1.1rem 0; align-items: center; min-height: 56px; }
+  summary::-webkit-details-marker { display: none; }
+  .s-name { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+  .pm { position: relative; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--black); justify-self: end; }
+  .pm::before, .pm::after { content: ""; position: absolute; left: 30%; right: 30%; top: 50%; height: 2px; margin-top: -1px; background: #fff; }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { display: none; }
+  .d-body { padding: 0 0 1.3rem; }
+  .d-body a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--pink-dark); }
+  .hint { color: var(--muted); font-size: 1rem; margin: -.8rem 0 1.2rem; }
+
+  /* подвал */
+  .ft { margin-top: var(--gap); border-top: 1px solid var(--line); padding-top: 2.4rem; padding-bottom: 2rem; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+  .ft-grid { display: grid; gap: 1.6rem; }
+  @media (min-width: 768px) { .ft-grid { grid-template-columns: 1.3fr 1fr; column-gap: 2.4rem; } }
+  .ft-h { color: var(--text); font-weight: 700; margin-bottom: .3rem; }
+  .ft a { color: var(--muted); text-underline-offset: .18em; }
+  .ft a:hover { color: var(--text); }
+  .ft-docs { margin-top: .6rem; }
+  .ft-docs a { display: flex; align-items: center; min-height: 44px; padding: .25rem 0; }
+  .ft p a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+  .ft-small { margin-top: 1.8rem; font-size: .85rem; }
+  .ft-small + .ft-small { margin-top: .8rem; }
+
+  /* форма перед оплатой */
+  .lead-dlg { width: min(32rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); overflow: auto;
+    padding: 0; border: 0; border-radius: var(--r); background: #fff; color: var(--text); }
+  .lead-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lead-dlg form { padding: 1.6rem 1.4rem 1.6rem; }
+  .lead-h { font-family: var(--prata); font-weight: 700; font-size: 1.45rem; line-height: 1.2; padding-right: 3rem; }
+  .lead-sub { margin-top: .5rem; font-weight: 700; color: var(--pink-dark); font-size: 1.05rem; }
+  .lead-x { position: absolute; top: .8rem; right: .8rem; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: var(--black); color: #fff; cursor: pointer; font-size: 1.4rem; line-height: 1; font-family: var(--golos); }
+  .lead-dlg label.f { display: block; margin-top: 1.2rem; font-weight: 700; font-size: 1.05rem; }
+  .lead-dlg .f-hint { display: block; font-weight: 500; color: var(--muted); font-size: .95rem; margin-top: .1rem; }
+  .lead-dlg input[type=text] { display: block; width: 100%; margin-top: .45rem; padding: .85rem 1.1rem; min-height: 56px;
+    font: inherit; font-size: 1.1rem; color: var(--text); background: #fff; border: 1.5px solid #b9b9b9; border-radius: 16px; }
+  .lead-dlg input[type=text]:focus { outline: 3px solid var(--pink-dark); outline-offset: 1px; border-color: var(--pink-dark); }
+  .lead-dlg .chk { display: grid; grid-template-columns: 1.6rem 1fr; gap: .7rem; align-items: start; margin-top: 1rem; font-size: 1rem; line-height: 1.45; cursor: pointer; }
+  .lead-dlg .chk input { width: 1.45rem; height: 1.45rem; margin: .1rem 0 0; accent-color: var(--pink-dark); }
+  .lead-dlg .chk a { color: var(--pink-dark); }
+  .lead-dlg .err { color: #b3141f; font-weight: 700; margin-top: .9rem; }
+  .lead-dlg .btn { max-width: none; margin-top: 1.3rem; }
+  .lead-dlg .note-s { color: var(--muted); font-size: .92rem; margin-top: .7rem; }
+  .lead-dlg .lead-ok p { margin-top: 1.2rem; font-size: 1.15rem; font-weight: 700; line-height: 1.45; }
+  .lead-dlg.done label, .lead-dlg.done input, .lead-dlg.done .err, .lead-dlg.done #lead-go, .lead-dlg.done #lead-note { display: none; }
+  .lead-dlg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* окно «Подробнее о программе» */
+  .pg-dlg { width: min(760px, calc(100% - 2rem)); height: calc(100% - 2rem); max-width: none; max-height: none;
+    padding: 0; border: 0; border-radius: var(--r); background: var(--soft); color: var(--text); overflow: hidden; }
+  .pg-dlg[open] { display: flex; flex-direction: column; }
+  .pg-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .pg-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 10px 12px 10px 22px; background: #fff; border-bottom: 1px solid var(--line); }
+  .pg-h { font-family: var(--prata); font-weight: 600; font-size: 1rem; line-height: 1.3; min-width: 0; }
+  .pg-x { flex: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .5rem 1.1rem;
+    background: var(--black); color: #fff; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+  .pg-x span { font-size: 1.3rem; line-height: 1; }
+  .pg-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 20px 16px 28px; }
+  @media (min-width: 641px) { .pg-body { padding: 28px 28px 36px; } }
+  .pg-bottom { flex: none; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); }
+  .pg-bottom .btn { max-width: none; }
+  .pg-body.pg-body-frame { padding: 0; overflow: hidden; }
+  @media (min-width: 641px) { .pg-dlg.pg-wide { width: min(1240px, calc(100% - 2rem)); } }
+  .pg-frame { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 640px) { .pg-dlg { width: 100%; height: 100%; margin: 0; border-radius: 0; } }
+  /* внутри окна: вводный абзац, разделы, белые карточки на сером */
+  .pg-body { font-size: 16px; line-height: 1.5; font-weight: 500; }
+  .pg-body p, .pg-body li { max-width: none; }
+  .pg-body p + p, .pg-body p + .pg-ul, .pg-body .pg-ul + p { margin-top: 12px; }
+  .pg-lead { font-size: 18px; line-height: 1.45; font-weight: 600; }
+  .pg-sec { margin-top: 32px; }
+  .pg-sh { font-family: var(--golos); font-weight: 700; font-size: 20px; line-height: 1.3; margin-bottom: 12px; }
+  .pg-grp { margin-top: 24px !important; font-weight: 800; }
+  .pg-grp + p { margin-top: 2px !important; }
+  .pg-ul { list-style: disc; padding-left: 1.25em; }
+  .pg-ul li + li { margin-top: 6px; }
+  .pg-ul li::marker { color: var(--text); }
+  .pg-card { margin-top: 12px; background: #fff; border-radius: 16px; padding: 20px; }
+  .pg-card + p, .pg-card + .pg-ul { margin-top: 16px; }
+  .pg-lbl { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .pg-card h4 { font-size: 17px; font-weight: 800; line-height: 1.35; margin: 4px 0 10px; }
+  .pg-card h4:last-child { margin-bottom: 0; }
+  .pg-card .pg-ul { margin-top: 0; }
+  .pg-card p + .pg-ul { margin-top: 8px; }
+  .pg-body b { font-weight: 800; }
+  @media (min-width: 641px) {
+    .pg-body { font-size: 17px; }
+    .pg-lead { font-size: 20px; }
+    .pg-sh { font-size: 22px; }
+    .pg-card h4 { font-size: 18px; }
+  }
+
+  html.locked { overflow: hidden; }
+  html.locked body { position: fixed; left: 0; right: 0; overflow: hidden; }
+
+  /* 7. нижняя панель */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid var(--line);
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .bar-in { max-width: 72rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
+  .bar-t { line-height: 1.25; min-width: 0; }
+  .bar-t .label { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .bar-t .timer { font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
+  .bar .btn { width: auto; min-height: 52px; padding: .6rem 1.3rem; font-size: 1rem; flex: none; }
+  /* мелкий белый текст на розовом — только на тёмном розовом (контраст 5,2 : 1) */
+  .btn-sm { background: var(--pink); color: var(--text); }
+  .btn-sm:hover { background: #fcee22; }
+  @media (max-width: 400px) {
+    .bar { padding-left: 14px; padding-right: 14px; }
+    .bar-in { gap: .75rem; }
+    .bar-t .label { font-size: .78rem; }
+    .bar-t .timer { font-size: 1rem; }
+    .bar .btn { padding: .55rem 1rem; font-size: .95rem; }
+  }
+  /* телефон: карточки программ внутри блока тарифа с ровными отступами */
+  @media (max-width: 767px) {
+    .pcard { padding: 24px 16px 18px; }
+    .plates li { font-size: 14px; }
+    .all { padding-left: 12px; padding-right: 12px; }
+    .all-card { padding: 16px 12px; }
+    .more { white-space: nowrap; font-size: 14.5px; gap: .5rem; padding-left: 1rem; }
+    .cards > .pcard { min-width: 0; }
+  }
+  @media (max-width: 370px) {
+    .more { white-space: normal; }
+  }
+
+  body { padding-bottom: 0; }
+  .doc-top { border-bottom: 1px solid var(--line); }
+  .doc-top a { display: inline-block; padding: 1rem 0; color: var(--muted); text-underline-offset: .18em; }
+  .doc { padding-top: 2.2rem; padding-bottom: 3rem; font-size: 1.02rem; }
+  .doc h1 { font-size: clamp(1.9rem, 7.5vw, 2.6rem); line-height: 1.15; margin-bottom: 1.4rem; }
+  .doc h2 { font-family: var(--golos); font-weight: 650; font-size: 1.2rem; line-height: 1.35; margin: 2.2rem 0 .8rem; }
+  .doc h3 { font-family: var(--golos); font-weight: 650; font-size: 1.05rem; line-height: 1.4; margin: 1.6rem 0 .6rem; }
+  .doc p, .doc li { text-wrap: pretty; }
+  .doc p { margin: 0 0 .8rem; }
+  .doc ul, .doc ol { list-style: disc; padding-left: 1.3rem; margin: 0 0 .9rem; }
+  .doc li + li { margin-top: .3rem; }
+  .doc strong { font-weight: 650; }
+  .doc a { color: var(--akcent); text-underline-offset: .18em; }
+  .doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+  .doc .tw { overflow-x: auto; margin: 0 0 1.2rem; }
+  .doc table { border-collapse: collapse; min-width: 100%; font-size: .95rem; }
+  .doc th, .doc td { border: 1px solid var(--line); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  .doc th { font-weight: 650; }
+  .doc mark.todo { background: #F2D27A; color: #141C15; padding: 0 .2em; border-radius: 2px; }
+  .doc code { font-family: inherit; }
+  html.embed .doc-top { display: none; }
+  html.embed .doc { padding-top: 1.2rem; }
+</style>
+<script>if (window.top !== window) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<header class="doc-top"><div class="wrap"><a href="../">Чёрная пятница от Виолы Маро</a></div></header>
+<main class="doc wrap">
+<h1>Приложение № 1 к Публичной оферте Viola Maro FZ-LLC</h1>
+<h2 id="условия-акции-черная-пятница">Условия акции «Черная
+пятница»</h2>
+<p>Редакция от 24 ноября 2026 года.</p>
+<p>Настоящее Приложение является неотъемлемой частью Публичной оферты
+Viola Maro FZ-LLC, размещенной на странице акции
+https://violamaro.com/bf (далее — «Оферта»), и применяется к покупкам,
+оплаченным в рамках акции «Черная пятница». Термины используются в
+значении, указанном в Оферте. В части, не урегулированной настоящим
+Приложением, применяются условия Оферты.</p>
+<p><strong>Исполнитель:</strong> Viola Maro FZ-LLC, Ras Al Khaimah
+Economic Zone (RAKEZ), United Arab Emirates (ОАЭ), номер торговой
+лицензии 47038543, Corporate Tax TRN 105638855400001, электронная почта
+violamaropsy@gmail.com.</p>
+<hr />
+<h3 id="общие-условия-акции">1. Общие условия акции</h3>
+<p>1.1. Акция «Черная пятница от Виолы Маро» (далее — «Акция») —
+специальное предложение Исполнителя на приобретение программ в записи по
+акционной стоимости.</p>
+<p>1.2. Срок Акции: с 09:00:00 27 ноября 2026 года до 23:59:59 30 ноября
+2026 года по времени UTC+3. Оплаты, поступившие после окончания срока
+Акции, по акционной стоимости не принимаются. Срок Акции не
+продлевается.</p>
+<p>1.3. Формат: программы в записи, дистанционно. Живые занятия, прямые
+эфиры, ответы на вопросы Заказчика, обратная связь и индивидуальная
+работа в рамках Акции не предоставляются.</p>
+<p>1.4. Язык программ: русский. Возраст Заказчика: 18+ (п. 1.5
+Оферты).</p>
+<p>1.5. Автор и ведущая программ — Виола Маро.</p>
+<h3 id="тарифы-и-стоимость">2. Тарифы и стоимость</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Тариф</th>
+<th>Состав</th>
+<th>Стоимость по Акции</th>
+<th>Ссылка на оплату (Stripe)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Тариф 1</strong> «Два марафона и „Неудобные“»</td>
+<td>аудиомарафон «Манипуляция &amp; Абьюз: от распознавания до свободы»;
+аудиомарафон «Выход из позиции жертвы»; терапевтический онлайн-уикенд
+«Неудобные» в записи</td>
+<td><strong>109 €</strong></td>
+<td>https://buy.stripe.com/28E5kE4pU8wT07xbvo9Ve0e</td>
+</tr>
+<tr class="even">
+<td><strong>Тариф 2</strong> «Ключи к вашей реальности»</td>
+<td>интенсив «Ключи к вашей реальности» в записи</td>
+<td><strong>140 €</strong></td>
+<td>https://buy.stripe.com/eVqbJ27C628vg6v7f89Ve0f</td>
+</tr>
+<tr class="odd">
+<td><strong>Тариф 3</strong> «Всё вместе»</td>
+<td>все программы тарифов 1 и 2</td>
+<td><strong>195 €</strong></td>
+<td>https://buy.stripe.com/4gMbJ2aOicN907xczs9Ve0g</td>
+</tr>
+</tbody>
+</table></div>
+<p>2.1. Стоимость указана в евро (EUR). Оплата производится
+международной банковской картой через платежный сервис Stripe по
+ссылкам, указанным в таблице, или через платежные формы на странице
+Акции на Сайте (п. 3.2 Оферты). Иные способы оплаты в рамках Акции не
+используются.</p>
+<p>2.2. Стоимость фиксируется в момент оплаты (п. 3.3 Оферты).</p>
+<p>2.3. Оплата третьим лицам, на личные счета или в обход официальных
+платежных форм Исполнителя не признается (п. 4.3 Оферты).</p>
+<h3 id="состав-программ">3. Состав программ</h3>
+<p><strong>3.1. Аудиомарафон «Манипуляция &amp; Абьюз: от распознавания
+до свободы»</strong> — 10 эпизодов (10 аудиоуроков).</p>
+<p><strong>3.2. Аудиомарафон «Выход из позиции жертвы»</strong> — 10
+дней (10 аудиоуроков). Также в записи: 10 дней подкастов-разборов;
+запись мастер-класса с ответами на вопросы от Виолы Маро; методическое
+пособие по сложным травмирующим отношениям.</p>
+<p><strong>3.3. Терапевтический онлайн-уикенд «Неудобные» (в
+записи)</strong> — урок «Лекция о жизненных ролях» (30–40 минут);
+аудиомедитация «Мне можно» (до 30 минут); запись эфира «Вопросы и
+ответы» (не меньше часа). Записи с таймкодами.</p>
+<p><strong>3.4. Интенсив «Ключи к вашей реальности» (в записи)</strong>
+— 21 день, три недели: 9 видеоуроков, 6 подкастов, 11 техник и практик.
+Также в записи: итоговый мастер-класс «Ответы на вопросы».</p>
+<p>3.5. Ответы на вопросы и разборы ситуаций в записях касаются
+участников ранее проведенных программ. Направление Заказчиком своих
+вопросов и разбор его ситуации в рамках Акции не предусмотрены.</p>
+<p>3.6. Подробное описание программ размещено на странице Акции на
+Сайте. Исполнитель вправе изменять формулировки тем и порядок размещения
+материалов внутри программы при сохранении состава, указанного в
+настоящем разделе.</p>
+<h3 id="доступ">4. Доступ</h3>
+<p>4.1. Доступ ко всем материалам тарифа предоставляется сразу после
+подтверждения оплаты (п. 2.5 Оферты). Сведения о доступе направляются
+Заказчику сервисным уведомлением на контактные данные, указанные при
+оформлении заказа (п. 3.7 Оферты).</p>
+<p>4.2. Доступ предоставляется на условиях простой (неисключительной)
+лицензии исключительно для личного некоммерческого использования (п. 2.5
+Оферты). Передача доступа и материалов третьим лицам запрещена (п. 5.3
+Оферты).</p>
+<p>4.3. Срок доступа к материалам: без ограничения заранее установленным
+календарным сроком (бессрочно).</p>
+<p>4.4. Записи размещаются в мессенджере Telegram. Для получения доступа
+Заказчику нужна учетная запись в Telegram.</p>
+<h3 id="возврат">5. Возврат</h3>
+<p>5.1. Программы, приобретенные по Акции, возврату не подлежат (п. 4.1
+Оферты).</p>
+<p>5.2. После предоставления Заказчику доступа к материалам возврат
+денежных средств не производится (пп. 4.1, 4.2 Оферты).</p>
+<p>5.3. Если цена на Сайте была указана с технической опечаткой,
+применяется п. 3.6 Оферты: Заказчик подтверждает заказ по корректной
+стоимости либо заказ аннулируется с полным возвратом уплаченной суммы
+тем же способом, которым была произведена оплата.</p>
+<h3 id="что-не-входит-в-тарифы">6. Что не входит в тарифы</h3>
+<ul>
+<li>живые онлайн-занятия, прямые эфиры, участие в потоке;</li>
+<li>ответы Виолы Маро или иных специалистов на вопросы Заказчика, разбор
+ситуации Заказчика, проверка заданий и обратная связь;</li>
+<li>участие в закрытом чате или сообществе участников;</li>
+<li>индивидуальные консультации, психологическая или
+психотерапевтическая работа;</li>
+<li>медицинская помощь, диагностика, назначение или отмена лечения;</li>
+<li>документ об образовании, квалификации, сертификат.</li>
+</ul>
+<p>Услуги носят информационно-консультационный характер и не являются
+медицинской или психотерапевтической помощью (п. 2.3 Оферты).</p>
+<h3 id="связь">7. Связь</h3>
+<p>Вопросы по оплате и доступу: violamaropsy@gmail.com, Telegram <span
+class="citation" data-cites="violamaroteam">@violamaroteam</span>.</p>
+<p>Команда Виолы Маро пишет покупателям в Telegram только с аккаунтов
+<span class="citation" data-cites="violamaroteam">@violamaroteam</span>,
+<span class="citation" data-cites="artempakwork">@artempakwork</span> и
+<span class="citation"
+data-cites="violamarohelper">@violamarohelper</span>. Оплата принимается
+только через платежные формы на странице Акции и ссылки Stripe из
+раздела 2. Сообщения с других аккаунтов с просьбой об оплате к
+Исполнителю отношения не имеют (п. 4.3 Оферты).</p>
+<h3 id="изменение-приложения">8. Изменение Приложения</h3>
+<p>Исполнитель вправе изменять настоящее Приложение (п. 8.2 Оферты). К
+покупке применяется редакция, действовавшая на момент оплаты.</p>
+</main>
+<footer class="ft wrap"><p class="ft-h">Seller</p>
+<p>Viola Maro FZ-LLC, Ras Al Khaimah Economic Zone (RAKEZ), United Arab Emirates<br>
+License No. 47038543 · Corporate Tax TRN 105638855400001<br>
+e-mail: <a href="mailto:violamaropsy@gmail.com">violamaropsy@gmail.com</a> · Telegram: <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a></p></footer>
+</body>
+</html>

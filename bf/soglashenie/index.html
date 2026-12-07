@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141C15">
+<title>Пользовательское соглашение. Черная пятница от Виолы Маро</title>
+<style>
+  /* Чёрная пятница violamaro.ru/bf/ в стиле сайта Виолы (violamaro.com/audio-therapy),
+     аккуратнее (ТЗ 22.11): белый фон, малиновая шапка с фото, чёрные карточки программ,
+     розовые кнопки покупки. Один розовый (#ff1673) — только кнопки покупки и цены.
+     Белый текст на розовом — только крупный жирный; мелкий розовый — #c2125a.
+     Скругления: карточки 28px, кнопки полностью. Отступы между блоками 64/40px. */
+  @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap");
+
+  :root {
+    --fon: #ffffff;          /* фон страницы */
+    --text: #212322;         /* основной текст (палитра melrobbins.com) */
+    --muted: #535353;        /* второстепенный */
+    --pink: #fce500;         /* жёлтый акцент: кнопки, выделения */
+    --pink-dark: #212322;    /* мелкий акцентный текст и рамки фокуса */
+    --akcent: #212322;       /* ссылки и отметки (для страниц документов тоже) */
+    --mag1: #212322;         /* тёмная шапка и блоки */
+    --mag2: #212322;
+    --black: #212322;        /* карточки программ */
+    --soft: #f4f4ee;         /* тёплые подложки: отзывы, окна, тарифы */
+    --line: #e6e6e1;         /* тонкие линии */
+    --wine: #fce500; --wine-text: #212322;
+    --r: 28px;               /* скругление карточек */
+    --gap: 40px;             /* отступ между блоками, телефон */
+    --prata: "Unbounded", "Manrope", system-ui, sans-serif;   /* заголовки */
+    --golos: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* текст */
+  }
+  @media (min-width: 768px) { :root { --gap: 64px; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0; background: var(--fon); color: var(--text);
+    font-family: var(--golos); font-size: 18.5px; font-weight: 500; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 768px) { body { font-size: 19px; } }
+  body.ended { padding-bottom: 0; }
+  p, h1, h2, h3, h4, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap p, .wrap li { max-width: 38rem; }
+  .num { font-variant-numeric: tabular-nums; }
+  .nw { white-space: nowrap; }
+  .muted { color: var(--muted); }
+
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .wrap { padding: 0 32px; } }
+  .sec { padding-top: var(--gap); }
+
+  h1, h2, h3, h4 { font-family: var(--prata); font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 7.4vw, 3.5rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.5rem, 5.6vw, 2.4rem); line-height: 1.18; margin-bottom: 1.4rem; }
+  h3 { font-size: clamp(1.3rem, 4.8vw, 1.9rem); line-height: 1.2; font-weight: 600; }
+  h4 { font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
+
+  /* кнопки: полностью скруглённые, не ниже 52px */
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; max-width: 26rem; min-height: 56px; padding: .8rem 1.6rem;
+    background: var(--pink); color: var(--text); text-decoration: none; border: 0; border-radius: 999px;
+    font-family: var(--golos); font-weight: 800; font-size: 19px; line-height: 1.2; cursor: pointer;
+  }
+  .btn:hover { background: #fcee22; }
+  .btn-dark { background: var(--black); color: #fff; }
+  .btn-dark:hover { background: #404241; }
+  .btn.off { background: #ececec; color: #4d4d4d; cursor: default; }
+  /* неактивная кнопка оплаты: та же форма, розовый на 35%, не нажимается */
+  .btn.btn-wait, .btn.btn-wait:hover { background: #fdf3a6; color: #404241; cursor: default; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+  @media (max-width: 420px) { .btn.btn-long { font-size: 15px; } }
+
+  /* «Подробнее о программе»: белая таблетка с чёрным кругом и стрелкой справа */
+  .more {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: .8rem;
+    min-height: 52px; padding: 6px 6px 6px 1.25rem; margin-top: auto;
+    background: #fff; color: var(--black); border: 1.5px solid #fff; border-radius: 999px;
+    font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; text-align: left;
+  }
+  .more-i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; }
+  .more-i svg { width: 18px; height: 18px; }
+  .more:hover { border-color: #d6d6d6; }
+  .on-light .more { border-color: var(--black); }
+
+  /* 1. первый экран как у melrobbins.com: жёлтая полоса, тёмная шапка, фото слева, текст справа */
+  .topbar { display: block; background: var(--pink); color: var(--text); text-align: center; font-weight: 700; font-size: 15px; line-height: 1.3;
+    padding: 9px 16px; text-decoration: underline; text-underline-offset: .2em; }
+  .topbar:hover { text-decoration-thickness: 2px; }
+  @media (min-width: 768px) { .topbar { font-size: 17px; padding: 10px 16px; } }
+  .hero { position: relative; isolation: isolate; background: var(--mag1); color: #fff; overflow: hidden; }
+  /* мягкие размытые пятна: светлое за фото, тёплое жёлтое у текста */
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(60px); }
+  .hero::before { width: 420px; height: 420px; left: 50%; top: 2%; margin-left: -210px;
+    background: radial-gradient(circle, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 68%); }
+  .hero::after { width: 360px; height: 360px; right: -140px; bottom: -60px;
+    background: radial-gradient(circle, rgba(252, 229, 0, .2), rgba(252, 229, 0, 0) 70%); }
+  @media (min-width: 900px) {
+    .hero::before { width: 640px; height: 640px; left: 25%; top: auto; bottom: -140px; margin-left: -320px; filter: blur(80px);
+      background: radial-gradient(circle, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 68%); }
+    .hero::after { width: 560px; height: 560px; right: -160px; top: -220px; bottom: auto; filter: blur(100px);
+      background: radial-gradient(circle, rgba(252, 229, 0, .15), rgba(252, 229, 0, 0) 70%); }
+  }
+  .hero-in { display: grid; grid-template-columns: 1fr; }
+  .hero-photo { justify-self: center; width: min(84vw, 320px); height: 262px; overflow: hidden; margin: 14px 0 0;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 100%), linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(#000 55%, transparent 100%), linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    mask-composite: intersect; }
+  .hero-photo img { display: block; width: 100%; height: auto; }
+  @media (max-width: 899px) {
+    .hero-text { text-align: center; margin: 0 auto; }
+    .hero .btn { margin-left: auto; margin-right: auto; }
+  }
+  .hero-text { padding: 0 0 36px; }
+  .hero h1 { font-size: clamp(1.55rem, 7.3vw, 2.75rem); line-height: 1.18; }
+  .hero .lead { font-size: 1.12rem; font-weight: 500; line-height: 1.5; margin-top: 1.1rem; color: rgba(255, 255, 255, .88); }
+  .who-line { margin-top: .6rem; font-size: .95rem; font-weight: 500; color: rgba(255, 255, 255, .62); }
+  .hero .dates { font-family: var(--prata); font-weight: 700; font-size: clamp(1.2rem, 4.6vw, 1.55rem); color: var(--pink); margin-top: 1.2rem; }
+  .countdown { margin-top: .8rem; }
+  .cd-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: .6rem; }
+  .cd-t { display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; border-radius: 14px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); }
+  .cd-t b { font-family: var(--prata); font-weight: 700; font-size: clamp(1.45rem, 6.6vw, 1.9rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .cd-t i { font-style: normal; font-size: .78rem; color: rgba(255, 255, 255, .7); margin-top: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .over { font-family: var(--prata); font-weight: 600; font-size: 1.4rem; margin-top: 1.2rem; }
+  .hero .btn { margin-top: 1.3rem; max-width: none; }
+  .hero-text { width: 100%; max-width: 32rem; }
+  .hero-text p { max-width: none; }
+  @media (min-width: 900px) {
+    .hero-in { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); column-gap: 3rem; min-height: min(700px, calc(100svh - 44px)); }
+    .hero-photo { order: 0; align-self: end; justify-self: center; width: auto; height: auto; margin: 32px 0 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .hero-photo img { width: auto; height: min(640px, calc(100svh - 110px)); max-width: 100%; object-fit: contain; object-position: bottom; -webkit-mask-image: none; mask-image: none; }
+    .hero .lead { margin-top: 1.3rem; }
+    .hero .dates { margin-top: 1.6rem; }
+    .hero .btn { margin-top: 1.7rem; }
+    .hero-text { align-self: center; padding: 56px 0 64px; }
+    }
+
+  /* 2. путь */
+  .path { font-size: clamp(1.08rem, 2.6vw, 1.25rem); line-height: 1.55; font-weight: 600; }
+
+  /* 4. тарифы */
+  /* тарифы 1 и 2 тоже карточками (как «Всё вместе», но на светло-сером) */
+  #tarify > .tarif:first-child { margin-top: 32px; }
+  @media (min-width: 768px) { #tarify > .tarif:first-child { margin-top: 48px; } }
+  .tarif { margin-top: var(--gap); background: var(--soft); border-radius: var(--r); padding: 16px 16px 20px; scroll-margin-top: 12px; }
+  @media (min-width: 768px) { .tarif { padding: 32px 36px 36px; } }
+  .tarif .inside li { border-top-color: #e2dcd4; }
+  /* тариф 2: чёрная карточка */
+  .tarif-dark { background: var(--black); color: #fff; }
+  .tarif-dark .t-desc { color: rgba(255, 255, 255, .82); }
+  .tarif-dark .p-old, .tarif-dark .p-eur { color: rgba(255, 255, 255, .66); }
+  .tarif-dark .p-new { color: #fff; }
+  .tarif-dark .pill { background: var(--pink); color: var(--text); }
+  .tarif-dark .pcard { background: #2e302f; border: 1px solid rgba(255, 255, 255, .1); }
+  .tarif-dark :focus-visible { outline-color: var(--pink); }
+  .t-head { display: grid; gap: 1.4rem; }
+  .t-label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-bottom: .6rem; }
+  .t-no { font-weight: 800; font-size: 1.05rem; }
+  .pill { display: inline-flex; align-items: center; min-height: 30px; padding: .2rem .85rem; border-radius: 999px;
+    background: var(--black); color: #fff; font-weight: 700; font-size: .9rem; }
+  .t-info .for { margin-top: .7rem; color: var(--muted); }
+  /* подзаголовок тарифа: строка полужирная, под ней описание */
+  .t-lead { margin-top: .6rem; font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--text); }
+  .t-desc { margin-top: 7px; font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--text); }
+  .t-info h3 + .t-desc { margin-top: 9px; }
+  .t-head > * { min-width: 0; }
+  @media (max-width: 340px) { .p-new { font-size: 2.1rem; } }
+  .price { margin-top: 1.2rem; }
+  .p-old { color: var(--muted); font-size: 1.02rem; display: flex; align-items: baseline; gap: .6rem; }
+  .p-old s { text-decoration-thickness: 1.5px; }
+  .p-pct { font-weight: 800; color: var(--text); background: var(--pink); padding: 0 .3em; border-radius: 4px; }
+  .p-new { font-family: var(--prata); font-weight: 700; color: var(--text); font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1.05; margin-top: .15rem; white-space: nowrap; }
+  .p-eur { color: var(--muted); font-size: .98rem; margin-top: .3rem; }
+  .eur-link { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; margin: -10px 0; min-height: 44px; text-align: left; cursor: default; }
+  body.sale .eur-link { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+  .buy { margin-top: 1.1rem; }
+  .buy .btn + .btn { margin-top: 12px; }
+  @media (max-width: 420px) { .buy .btn { font-size: 16px; padding-left: .6rem; padding-right: .6rem; white-space: nowrap; } }
+  @media (max-width: 380px) { .buy .btn { white-space: normal; line-height: 1.2; font-size: 15.5px; } }
+  .buy .left { margin-top: .6rem; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+  /* вторая кнопка оплаты в конце тарифа: до 768 на всю ширину, дальше 360px по центру */
+  .buy-end { margin-top: 24px; }
+  .buy-end .btn { max-width: none; }
+  @media (min-width: 768px) { .buy-end .btn { width: 360px; max-width: 360px; margin: 0 auto; } }
+  .buy .over-t { font-family: var(--prata); font-weight: 600; font-size: 1.2rem; }
+
+  /* программы тарифа: чёрные карточки, на компьютере в ряд */
+  .t-sub { font-family: var(--prata); font-weight: 600; font-size: 1.1rem; margin: 2.2rem 0 1rem; }
+  .cards { display: grid; gap: 16px; }
+  /* сетка карточек программ: «Ключи» (.wide) всегда на всю ширину и первой;
+     768–1023 — по две, одиночная в ряду (.span-md) на всю ширину; от 1024 — по три */
+  @media (min-width: 768px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .pcard.wide, .pcard.span-md { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pcard.span-md { grid-column: auto; }
+    .pcard.wide { grid-column: 1 / -1; }
+  }
+  .pcard.wide .about { max-width: 720px; }
+
+  .pcard { background: var(--black); color: #fff; border-radius: var(--r); padding: 26px 22px 22px;
+    display: flex; flex-direction: column; gap: .55rem; }
+  .pcard .fmt { font-size: .92rem; font-weight: 700; color: #d9d9d9; }
+  .pcard .dur { font-size: .95rem; color: #d9d9d9; }
+  .pcard .about { color: #f0f0f0; }
+  .pcard .more { align-self: flex-start; margin-top: auto; }
+  /* плашки материалов: тонкая рамка, без заливки; от описания 12px, до кнопки 16px */
+  .plates { display: flex; flex-wrap: wrap; gap: 6px; margin: calc(12px - .55rem) 0 16px; padding: 0; list-style: none; }
+  .plates li { border: 1px solid rgba(255, 255, 255, .25); border-radius: 6px; padding: 4px 10px; font-size: 14.5px; font-weight: 400; line-height: 1.35; color: #ededed; max-width: none !important; }
+
+  /* тариф 3: блок «Всё вместе» на жёлтом */
+  .all { margin-top: var(--gap); background: var(--pink); color: var(--text); border-radius: var(--r); padding: 28px 16px 16px; scroll-margin-top: 12px; }
+  @media (min-width: 768px) { .all { padding: 44px 36px 36px; } }
+  .all > .t-label .t-no { color: var(--text); }
+  .all .pill-light { background: var(--text); color: #fff; }
+  .all h2 { margin: .2rem 0 .4rem; }
+  .all .all-name { font-weight: 700; font-size: 1.1rem; }
+  .all-card { background: #fff; color: var(--text); border-radius: var(--r); padding: 20px; margin-top: 1.4rem; }
+  @media (min-width: 768px) { .all-card { padding: 32px; } }
+  .all-list { margin-top: 1.8rem; border-top: 1px solid var(--line); }
+  .all-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: none !important; }
+  .all-list .nm { font-weight: 700; }
+  .all-list .dur { display: block; color: var(--muted); font-weight: 500; font-size: .95rem; }
+  .all .vs { margin-top: 1.2rem; font-weight: 700; }
+
+  /* «Что внутри»: цифра крупно, название рядом, цифры одной колонкой */
+  .inside { margin-top: 1.2rem; }
+  .inside-h { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: .2rem; }
+  .inside li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid #ece6df; font-size: 17px; line-height: 1.35; }
+  .inside li:first-child { border-top: 0; }
+  .inside li b { font-family: var(--prata); font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--text); text-align: right; }
+  .opens { font-weight: 800; font-size: 1.08rem; }
+
+
+  /* 5. отзывы */
+  /* все отзывы одной пачкой: две колонки на ПК, одна на телефоне */
+  .reviews { columns: 1; column-gap: 20px; }
+  @media (min-width: 768px) { .reviews { columns: 2; } }
+  .reviews > figure { break-inside: avoid; margin: 0 0 16px; }
+  @media (min-width: 768px) { .reviews > figure { margin-bottom: 20px; } }
+  .review { background: var(--soft); border-radius: var(--r); padding: 26px 24px; }
+  .review p + p { margin-top: .7rem; }
+  .review .who { margin-top: 1rem; font-weight: 800; }
+  .rev-more { display: flex; margin: 8px auto 0; }
+  .rev-shot { background: var(--soft); border-radius: var(--r); padding: 12px; }
+  .rev-shot img { display: block; width: 100%; height: auto; border-radius: 16px; }
+
+  /* Кто такая Виола Маро: фото слева, текст справа; на телефоне фото сверху */
+  .about-v { display: grid; gap: 1.6rem; }
+  .about-photo { margin: 0; }
+  .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--r); }
+  .about-text { align-self: center; }
+  .about-text p + p { margin-top: .9rem; }
+  .about-lead { font-weight: 700; font-size: 1.1rem; }
+  @media (min-width: 768px) { .about-v { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: stretch; } .about-photo img { height: 100%; min-height: 26rem; aspect-ratio: auto; } }
+
+  /* Служба заботы */
+  .care { background: var(--soft); border-radius: var(--r); padding: 32px 22px; }
+  @media (min-width: 768px) { .care { padding: 44px 40px; } }
+  .care h2 { margin-bottom: .6rem; }
+  .care .btn { margin-top: 1.4rem; }
+  .care-h { margin-top: .8rem; color: var(--muted); font-size: .98rem; }
+
+  /* 6. кто ведёт, вопросы */
+  .text p + p { margin-top: 1rem; }
+  .faq { border-top: 1px solid var(--line); max-width: 46rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 2.4rem; gap: .9rem; padding: 1.1rem 0; align-items: center; min-height: 56px; }
+  summary::-webkit-details-marker { display: none; }
+  .s-name { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+  .pm { position: relative; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--black); justify-self: end; }
+  .pm::before, .pm::after { content: ""; position: absolute; left: 30%; right: 30%; top: 50%; height: 2px; margin-top: -1px; background: #fff; }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { display: none; }
+  .d-body { padding: 0 0 1.3rem; }
+  .d-body a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--pink-dark); }
+  .hint { color: var(--muted); font-size: 1rem; margin: -.8rem 0 1.2rem; }
+
+  /* подвал */
+  .ft { margin-top: var(--gap); border-top: 1px solid var(--line); padding-top: 2.4rem; padding-bottom: 2rem; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+  .ft-grid { display: grid; gap: 1.6rem; }
+  @media (min-width: 768px) { .ft-grid { grid-template-columns: 1.3fr 1fr; column-gap: 2.4rem; } }
+  .ft-h { color: var(--text); font-weight: 700; margin-bottom: .3rem; }
+  .ft a { color: var(--muted); text-underline-offset: .18em; }
+  .ft a:hover { color: var(--text); }
+  .ft-docs { margin-top: .6rem; }
+  .ft-docs a { display: flex; align-items: center; min-height: 44px; padding: .25rem 0; }
+  .ft p a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+  .ft-small { margin-top: 1.8rem; font-size: .85rem; }
+  .ft-small + .ft-small { margin-top: .8rem; }
+
+  /* форма перед оплатой */
+  .lead-dlg { width: min(32rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); overflow: auto;
+    padding: 0; border: 0; border-radius: var(--r); background: #fff; color: var(--text); }
+  .lead-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lead-dlg form { padding: 1.6rem 1.4rem 1.6rem; }
+  .lead-h { font-family: var(--prata); font-weight: 700; font-size: 1.45rem; line-height: 1.2; padding-right: 3rem; }
+  .lead-sub { margin-top: .5rem; font-weight: 700; color: var(--pink-dark); font-size: 1.05rem; }
+  .lead-x { position: absolute; top: .8rem; right: .8rem; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: var(--black); color: #fff; cursor: pointer; font-size: 1.4rem; line-height: 1; font-family: var(--golos); }
+  .lead-dlg label.f { display: block; margin-top: 1.2rem; font-weight: 700; font-size: 1.05rem; }
+  .lead-dlg .f-hint { display: block; font-weight: 500; color: var(--muted); font-size: .95rem; margin-top: .1rem; }
+  .lead-dlg input[type=text] { display: block; width: 100%; margin-top: .45rem; padding: .85rem 1.1rem; min-height: 56px;
+    font: inherit; font-size: 1.1rem; color: var(--text); background: #fff; border: 1.5px solid #b9b9b9; border-radius: 16px; }
+  .lead-dlg input[type=text]:focus { outline: 3px solid var(--pink-dark); outline-offset: 1px; border-color: var(--pink-dark); }
+  .lead-dlg .chk { display: grid; grid-template-columns: 1.6rem 1fr; gap: .7rem; align-items: start; margin-top: 1rem; font-size: 1rem; line-height: 1.45; cursor: pointer; }
+  .lead-dlg .chk input { width: 1.45rem; height: 1.45rem; margin: .1rem 0 0; accent-color: var(--pink-dark); }
+  .lead-dlg .chk a { color: var(--pink-dark); }
+  .lead-dlg .err { color: #b3141f; font-weight: 700; margin-top: .9rem; }
+  .lead-dlg .btn { max-width: none; margin-top: 1.3rem; }
+  .lead-dlg .note-s { color: var(--muted); font-size: .92rem; margin-top: .7rem; }
+  .lead-dlg .lead-ok p { margin-top: 1.2rem; font-size: 1.15rem; font-weight: 700; line-height: 1.45; }
+  .lead-dlg.done label, .lead-dlg.done input, .lead-dlg.done .err, .lead-dlg.done #lead-go, .lead-dlg.done #lead-note { display: none; }
+  .lead-dlg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* окно «Подробнее о программе» */
+  .pg-dlg { width: min(760px, calc(100% - 2rem)); height: calc(100% - 2rem); max-width: none; max-height: none;
+    padding: 0; border: 0; border-radius: var(--r); background: var(--soft); color: var(--text); overflow: hidden; }
+  .pg-dlg[open] { display: flex; flex-direction: column; }
+  .pg-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .pg-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 10px 12px 10px 22px; background: #fff; border-bottom: 1px solid var(--line); }
+  .pg-h { font-family: var(--prata); font-weight: 600; font-size: 1rem; line-height: 1.3; min-width: 0; }
+  .pg-x { flex: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .5rem 1.1rem;
+    background: var(--black); color: #fff; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+  .pg-x span { font-size: 1.3rem; line-height: 1; }
+  .pg-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 20px 16px 28px; }
+  @media (min-width: 641px) { .pg-body { padding: 28px 28px 36px; } }
+  .pg-bottom { flex: none; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); }
+  .pg-bottom .btn { max-width: none; }
+  .pg-body.pg-body-frame { padding: 0; overflow: hidden; }
+  @media (min-width: 641px) { .pg-dlg.pg-wide { width: min(1240px, calc(100% - 2rem)); } }
+  .pg-frame { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 640px) { .pg-dlg { width: 100%; height: 100%; margin: 0; border-radius: 0; } }
+  /* внутри окна: вводный абзац, разделы, белые карточки на сером */
+  .pg-body { font-size: 16px; line-height: 1.5; font-weight: 500; }
+  .pg-body p, .pg-body li { max-width: none; }
+  .pg-body p + p, .pg-body p + .pg-ul, .pg-body .pg-ul + p { margin-top: 12px; }
+  .pg-lead { font-size: 18px; line-height: 1.45; font-weight: 600; }
+  .pg-sec { margin-top: 32px; }
+  .pg-sh { font-family: var(--golos); font-weight: 700; font-size: 20px; line-height: 1.3; margin-bottom: 12px; }
+  .pg-grp { margin-top: 24px !important; font-weight: 800; }
+  .pg-grp + p { margin-top: 2px !important; }
+  .pg-ul { list-style: disc; padding-left: 1.25em; }
+  .pg-ul li + li { margin-top: 6px; }
+  .pg-ul li::marker { color: var(--text); }
+  .pg-card { margin-top: 12px; background: #fff; border-radius: 16px; padding: 20px; }
+  .pg-card + p, .pg-card + .pg-ul { margin-top: 16px; }
+  .pg-lbl { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .pg-card h4 { font-size: 17px; font-weight: 800; line-height: 1.35; margin: 4px 0 10px; }
+  .pg-card h4:last-child { margin-bottom: 0; }
+  .pg-card .pg-ul { margin-top: 0; }
+  .pg-card p + .pg-ul { margin-top: 8px; }
+  .pg-body b { font-weight: 800; }
+  @media (min-width: 641px) {
+    .pg-body { font-size: 17px; }
+    .pg-lead { font-size: 20px; }
+    .pg-sh { font-size: 22px; }
+    .pg-card h4 { font-size: 18px; }
+  }
+
+  html.locked { overflow: hidden; }
+  html.locked body { position: fixed; left: 0; right: 0; overflow: hidden; }
+
+  /* 7. нижняя панель */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid var(--line);
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .bar-in { max-width: 72rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
+  .bar-t { line-height: 1.25; min-width: 0; }
+  .bar-t .label { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .bar-t .timer { font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
+  .bar .btn { width: auto; min-height: 52px; padding: .6rem 1.3rem; font-size: 1rem; flex: none; }
+  /* мелкий белый текст на розовом — только на тёмном розовом (контраст 5,2 : 1) */
+  .btn-sm { background: var(--pink); color: var(--text); }
+  .btn-sm:hover { background: #fcee22; }
+  @media (max-width: 400px) {
+    .bar { padding-left: 14px; padding-right: 14px; }
+    .bar-in { gap: .75rem; }
+    .bar-t .label { font-size: .78rem; }
+    .bar-t .timer { font-size: 1rem; }
+    .bar .btn { padding: .55rem 1rem; font-size: .95rem; }
+  }
+  /* телефон: карточки программ внутри блока тарифа с ровными отступами */
+  @media (max-width: 767px) {
+    .pcard { padding: 24px 16px 18px; }
+    .plates li { font-size: 14px; }
+    .all { padding-left: 12px; padding-right: 12px; }
+    .all-card { padding: 16px 12px; }
+    .more { white-space: nowrap; font-size: 14.5px; gap: .5rem; padding-left: 1rem; }
+    .cards > .pcard { min-width: 0; }
+  }
+  @media (max-width: 370px) {
+    .more { white-space: normal; }
+  }
+
+  body { padding-bottom: 0; }
+  .doc-top { border-bottom: 1px solid var(--line); }
+  .doc-top a { display: inline-block; padding: 1rem 0; color: var(--muted); text-underline-offset: .18em; }
+  .doc { padding-top: 2.2rem; padding-bottom: 3rem; font-size: 1.02rem; }
+  .doc h1 { font-size: clamp(1.9rem, 7.5vw, 2.6rem); line-height: 1.15; margin-bottom: 1.4rem; }
+  .doc h2 { font-family: var(--golos); font-weight: 650; font-size: 1.2rem; line-height: 1.35; margin: 2.2rem 0 .8rem; }
+  .doc h3 { font-family: var(--golos); font-weight: 650; font-size: 1.05rem; line-height: 1.4; margin: 1.6rem 0 .6rem; }
+  .doc p, .doc li { text-wrap: pretty; }
+  .doc p { margin: 0 0 .8rem; }
+  .doc ul, .doc ol { list-style: disc; padding-left: 1.3rem; margin: 0 0 .9rem; }
+  .doc li + li { margin-top: .3rem; }
+  .doc strong { font-weight: 650; }
+  .doc a { color: var(--akcent); text-underline-offset: .18em; }
+  .doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+  .doc .tw { overflow-x: auto; margin: 0 0 1.2rem; }
+  .doc table { border-collapse: collapse; min-width: 100%; font-size: .95rem; }
+  .doc th, .doc td { border: 1px solid var(--line); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  .doc th { font-weight: 650; }
+  .doc mark.todo { background: #F2D27A; color: #141C15; padding: 0 .2em; border-radius: 2px; }
+  .doc code { font-family: inherit; }
+  html.embed .doc-top { display: none; }
+  html.embed .doc { padding-top: 1.2rem; }
+</style>
+<script>if (window.top !== window) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<header class="doc-top"><div class="wrap"><a href="../">Чёрная пятница от Виолы Маро</a></div></header>
+<main class="doc wrap">
+<h1>Пользовательское соглашение</h1>
+<p><strong>ред. от 10 августа 2026 года</strong></p>
+<h2 id="общие-положения">1. Общие положения</h2>
+<p><strong>1.1.</strong> Настоящее Пользовательское соглашение (далее —
+<strong>Соглашение</strong>) регулирует условия использования сайта
+Администрации, связанных с ним посадочных страниц, личного кабинета на
+платформе GetCourse, а также Telegram-канала, Telegram-бота и иных
+официальных ресурсов (далее совместно — <strong>Сайт</strong>).</p>
+<p><strong>1.2.</strong> Владельцем Сайта и правообладателем размещённых
+на нём материалов является Индивидуальный предприниматель
+<strong>Нижевясова Анна Станиславовна</strong>, ОГРНИП 321695200039136,
+ИНН 690503942107, зарегистрирована Межрайонной ИФНС России № 10 по
+Тверской области (далее — <strong>Администрация</strong>).</p>
+<p><strong>1.3.</strong> Использование Сайта означает полное и
+безоговорочное согласие Пользователя с условиями настоящего Соглашения.
+Если Пользователь не согласен с ними, он обязан прекратить использование
+Сайта.</p>
+<p><strong>1.4.</strong> Настоящее Соглашение <strong>не
+является</strong> публичной офертой об оказании услуг. Условия
+приобретения информационных продуктов определяются Публичной офертой,
+размещённой на Сайте в разделе «Документы».</p>
+<p><strong>1.5.</strong> Администрация вправе в любое время изменять
+настоящее Соглашение. Новая редакция вступает в силу с момента
+размещения на Сайте.</p>
+<h2 id="статус-материалов-сайта">2. Статус материалов Сайта</h2>
+<p><strong>2.1.</strong> Материалы Сайта, включая тексты, видеозаписи,
+лид-магниты, статьи, посты, аудиозаписи и упражнения, носят
+<strong>информационно-просветительский характер</strong>.</p>
+<p><strong>2.2.</strong> Материалы Сайта посвящены темам эмпатии и
+высокой чувствительности, личных границ, отношений, семьи,
+самореализации и психологии наполненности.</p>
+<p><strong>2.3.</strong> Материалы Сайта <strong>не
+являются</strong>:</p>
+<ul>
+<li>медицинской помощью, психиатрической помощью, психотерапией как
+видом медицинской помощи, диагностикой или лечением;</li>
+<li>индивидуальной психологической консультацией, учитывающей ситуацию
+конкретного человека;</li>
+<li>юридической консультацией;</li>
+<li>образовательной программой; изучение материалов не сопровождается
+аттестацией и выдачей документов об образовании.</li>
+</ul>
+<p><strong>2.4.</strong> Материалы Сайта <strong>не заменяют</strong>
+обращение к врачу-психиатру, врачу-психотерапевту, клиническому
+психологу или иному профильному специалисту.</p>
+<p><strong>2.5.</strong> Администрация не гарантирует наступление
+какого-либо результата от применения информации, размещённой на Сайте.
+Пользователь применяет полученную информацию самостоятельно и на
+собственный риск.</p>
+<p><strong>2.6.</strong> Сайт предназначен для лиц, достигших возраста
+18 лет.</p>
+<p><strong>2.7.</strong> Если Пользователь находится в остром кризисном
+состоянии, испытывает мысли о причинении вреда себе или другим людям
+либо находится в ситуации, угрожающей его жизни, здоровью или
+безопасности, ему необходимо обратиться к профильному специалисту либо в
+экстренные службы по номеру <strong>112</strong>. Сайт и его материалы
+не являются службой экстренной или кризисной помощи.</p>
+<h2 id="интеллектуальная-собственность">3. Интеллектуальная
+собственность</h2>
+<p><strong>3.1.</strong> Все объекты, размещённые на Сайте, включая
+тексты, дизайн, графические изображения, фотографии, видео- и
+аудиоматериалы, структуру, наименования продуктов, элементы фирменного
+стиля и программы для ЭВМ, являются объектами исключительных прав
+Администрации либо используются ею на законных основаниях.</p>
+<p><strong>3.2.</strong> Пользователь вправе знакомиться с материалами
+Сайта в личных некоммерческих целях.</p>
+<p><strong>3.3.</strong> Без письменного согласия Администрации
+запрещается: копировать и воспроизводить материалы Сайта; распространять
+их любым способом; перерабатывать и создавать производные произведения;
+переводить на другие языки; использовать материалы в коммерческой
+деятельности; использовать материалы для создания собственных
+информационных продуктов; использовать наименования продуктов и элементы
+фирменного стиля способом, способным ввести третьих лиц в заблуждение
+относительно связи с Администрацией.</p>
+<p><strong>3.4.</strong> Цитирование материалов Сайта допускается в
+объёме, оправданном целью цитирования, с обязательным указанием автора и
+активной гиперссылки на источник.</p>
+<p><strong>3.5.</strong> При обнаружении нарушения исключительных прав
+Администрация вправе требовать прекращения нарушения, удаления
+материалов и применять иные способы защиты, предусмотренные
+законодательством.</p>
+<h2 id="правила-использования-сайта">4. Правила использования Сайта</h2>
+<p><strong>4.1.</strong> Пользователь обязуется предоставлять
+достоверные сведения при заполнении форм и анкет.</p>
+<p><strong>4.2.</strong> Пользователю запрещается:</p>
+<ul>
+<li>совершать действия, нарушающие работоспособность Сайта, включая
+автоматизированный сбор данных, чрезмерные запросы и попытки
+несанкционированного доступа;</li>
+<li>использовать Сайт для распространения рекламы, спама и вредоносного
+программного обеспечения;</li>
+<li>выдавать себя за другое лицо либо за представителя
+Администрации;</li>
+<li>собирать персональные данные других пользователей;</li>
+<li>размещать в комментариях, чатах и формах обратной связи материалы,
+нарушающие законодательство Российской Федерации, оскорбления, угрозы, а
+также заведомо недостоверные сведения.</li>
+</ul>
+<p><strong>4.3.</strong> Администрация вправе ограничить Пользователю
+доступ к Сайту, его разделам, каналам и чатам при нарушении настоящего
+Соглашения.</p>
+<p><strong>4.4.</strong> Пользователь несёт самостоятельную
+ответственность за сохранность своих данных для входа в личный кабинет и
+за все действия, совершённые с их использованием.</p>
+<h2 id="пользовательский-контент">5. Пользовательский контент</h2>
+<p><strong>5.1.</strong> Размещая на Сайте, в комментариях, чатах и
+формах обратной связи любые материалы (тексты, вопросы, отзывы,
+изображения), Пользователь сохраняет права на такие материалы.</p>
+<p><strong>5.2.</strong> Размещая материалы, Пользователь предоставляет
+Администрации простую (неисключительную) безвозмездную лицензию на их
+использование в целях функционирования Сайта и модерации.</p>
+<p><strong>5.3.</strong> Использование пользовательского контента в
+информационных и маркетинговых целях допускается <strong>только в
+обезличенном виде</strong> либо при наличии отдельного согласия
+Пользователя. Публикация изображения и голоса Пользователя допускается
+только с его отдельного согласия.</p>
+<p><strong>5.4.</strong> Администрация вправе удалять пользовательский
+контент, нарушающий настоящее Соглашение или законодательство, без
+предварительного уведомления.</p>
+<p><strong>5.5.</strong> Администрация не несёт ответственности за
+содержание материалов, размещённых Пользователями.</p>
+<h2 id="персональные-данные">6. Персональные данные</h2>
+<p><strong>6.1.</strong> Обработка персональных данных Пользователей
+осуществляется в соответствии с Политикой обработки персональных данных,
+размещённой на Сайте в разделе «Документы».</p>
+<p><strong>6.2.</strong> Заполняя формы на Сайте, Пользователь
+предоставляет отдельное согласие на обработку персональных данных.
+Согласие на получение рекламных и информационных сообщений
+предоставляется отдельно и не является условием получения услуг.</p>
+<h2 id="файлы-cookie">7. Файлы cookie</h2>
+<p><strong>7.1.</strong> Сайт использует файлы cookie и аналогичные
+технологии (локальное хранилище браузера, пиксели) — небольшие файлы,
+сохраняемые на устройстве Пользователя.</p>
+<p><strong>7.2.</strong> Категории используемых cookie:</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Категория</th>
+<th>Для чего</th>
+<th>Можно ли отключить</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Строго необходимые</strong></td>
+<td>авторизация в личном кабинете, сохранение сессии, защита от
+автоматизированных запросов</td>
+<td>нет — без них Сайт не работает</td>
+</tr>
+<tr class="even">
+<td><strong>Функциональные</strong></td>
+<td>сохранение настроек и заполненных полей форм</td>
+<td>да</td>
+</tr>
+<tr class="odd">
+<td><strong>Аналитические</strong></td>
+<td>обезличенная статистика посещаемости и поведения на Сайте</td>
+<td>да</td>
+</tr>
+<tr class="even">
+<td><strong>Маркетинговые</strong></td>
+<td>оценка эффективности рекламных кампаний, ретаргетинг</td>
+<td>да</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>7.3.</strong> При первом посещении Сайта Пользователю
+показывается уведомление об использовании cookie. Продолжение
+использования Сайта означает согласие на их использование в указанном
+объёме.</p>
+<p><strong>7.4.</strong> Пользователь вправе в любой момент отключить
+или удалить cookie в настройках браузера. При отключении строго
+необходимых cookie часть функциональности Сайта, включая вход в личный
+кабинет, станет недоступна.</p>
+<p><strong>7.5.</strong> Администрация не использует сервисы
+веб-аналитики, передающие данные в государства, не обеспечивающие
+адекватной защиты прав субъектов персональных данных.</p>
+<h2 id="ответственность-и-ограничения">8. Ответственность и
+ограничения</h2>
+<p><strong>8.1.</strong> Сайт предоставляется «как есть». Администрация
+не гарантирует бесперебойную и безошибочную работу Сайта, отсутствие
+технических сбоев и доступность Сайта в любой момент времени.</p>
+<p><strong>8.2.</strong> Администрация не несёт ответственности за:
+временную недоступность Сайта; действия операторов связи,
+хостинг-провайдеров, платформ и иных третьих лиц; содержание сайтов
+третьих лиц, на которые ведут ссылки с Сайта; решения, принятые
+Пользователем на основании материалов Сайта, и их последствия.</p>
+<p><strong>8.3.</strong> Ссылки на сторонние ресурсы размещаются
+исключительно для удобства Пользователя и не означают одобрения их
+содержания Администрацией.</p>
+<p><strong>8.4.</strong> Ограничения ответственности, установленные
+настоящим разделом, не применяются в случаях, когда законодательство
+Российской Федерации, в том числе законодательство о защите прав
+потребителей, не допускает их применения.</p>
+<h2 id="заключительные-положения">9. Заключительные положения</h2>
+<p><strong>9.1.</strong> Настоящее Соглашение регулируется
+законодательством Российской Федерации.</p>
+<p><strong>9.2.</strong> Споры разрешаются путём переговоров, а при
+недостижении согласия — в судебном порядке в соответствии с
+законодательством Российской Федерации. Если Пользователь является
+потребителем, применяются правила подсудности, установленные
+законодательством о защите прав потребителей.</p>
+<p><strong>9.3.</strong> Признание отдельного положения Соглашения
+недействительным не влечёт недействительности остальных положений.</p>
+<p><strong>9.4.</strong> Вопросы, связанные с работой Сайта,
+направляются на адрес <strong>mg.ananizh@gmail.com</strong>.</p>
+<hr />
+<h2 id="реквизиты-администрации">Реквизиты Администрации</h2>
+<div class="tw"><table>
+<tbody>
+<tr class="odd">
+<td>Индивидуальный предприниматель</td>
+<td>Нижевясова Анна Станиславовна</td>
+</tr>
+<tr class="even">
+<td>ОГРНИП</td>
+<td>321695200039136</td>
+</tr>
+<tr class="odd">
+<td>ИНН</td>
+<td>690503942107</td>
+</tr>
+<tr class="even">
+<td>Зарегистрирована</td>
+<td>Межрайонной ИФНС России № 10 по Тверской области</td>
+</tr>
+<tr class="odd">
+<td>Электронная почта</td>
+<td>mg.ananizh@gmail.com</td>
+</tr>
+<tr class="even">
+<td>Telegram</td>
+<td><span class="citation"
+data-cites="violamarohelper">@violamarohelper</span></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<blockquote>
+<p>Не является юридическим заключением. Подлежит проверке юристом до
+публикации.</p>
+</blockquote>
+</main>
+<footer class="ft wrap"><p class="ft-h">Продавец</p>
+<p>ИП Нижевясова Анна Станиславовна, ОГРНИП 321695200039136, ИНН 690503942107<br>
+e-mail: <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a> · Telegram: <a href="https://t.me/violamaroteam" target="_blank" rel="noopener">@violamaroteam</a></p></footer>
+</body>
+</html>
