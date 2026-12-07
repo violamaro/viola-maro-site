@@ -1,5 +1,6 @@
 > **Главный репозиторий с 2026-12-07: [violamaro/viola-maro-site](https://github.com/violamaro/viola-maro-site)**, сайт https://violamaro.github.io/viola-maro-site/. Новые правки заливаются сюда.
 > Старая копия `andzenho/viola-maro-site` остаётся живой: в неё смотрят рамки Тильды violamaro.com/pe и violamaro.com/bf (`miniapps/pe/tilda/ramka-T123.html`, `miniapps/bf/tilda/ramka-T123.html`) и кнопка теста 3.0 (`miniapps/test3/index.html`). Пока их не переключили на violamaro.github.io, правки /pe/, /bf/ и /test3/ нужны в обоих репозиториях.
+> В violamaro/viola-maro-site сайт публикуется из ветки `gh-pages`: `.github/workflows/pages.yml` собирает `site/` и кладёт её туда (Pages: «Deploy from a branch»). В andzenho/viola-maro-site прежняя схема через actions/deploy-pages, поэтому `pages.yml` в двух репозиториях разный: не переносить его между ними.
 
 # Прикладная эмпатия — сайт
 
