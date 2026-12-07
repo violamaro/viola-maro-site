@@ -172,14 +172,13 @@ body *{font-variant-numeric:lining-nums !important}
 <footer class="screen podval">
   <img src="img/podval.jpg" width="1254" height="1254" loading="lazy" alt="">
   <div class="foot">
-    <p><b>Оплата в евро</b><br>Viola Maro FZ-LLC, RAKEZ, ОАЭ<br>Лицензия № 47038543<br>TRN 105638855400001<br>
-       <a href="mailto:violamaropsy@gmail.com">violamaropsy@gmail.com</a><br>
+    <p><b>Оплата в евро</b><br>
        <a href="https://violamaro.com/oferta" target="_blank" rel="noopener">Договор оферты</a><br>
        <a href="https://violamaro.com/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
-    <p><b>Оплата в рублях</b><br>ИП Нижевясова Анна Станиславовна<br>ОГРНИП 321695200039136<br>ИНН 690503942107<br>
-       <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a><br>
+    <p><b>Оплата в рублях</b><br>
        <a href="../bf/oferta/" target="_blank" rel="noopener">Публичная оферта</a><br>
        <a href="../bf/politika/" target="_blank" rel="noopener">Политика обработки данных</a></p>
+    <p><a href="mailto:violamaropsy@gmail.com">violamaropsy@gmail.com</a></p>
     <p>Образовательная услуга, не является медицинской или психиатрической помощью.</p>
   </div>
 </footer>
@@ -210,11 +209,11 @@ body *{font-variant-numeric:lining-nums !important}
     </label>
     <label class="cb"><input type="checkbox" name="accept_offer">
       <span data-docs="rub">Принимаю условия <a href="../bf/oferta/" target="_blank" rel="noopener">публичной оферты</a></span>
-      <span data-docs="eur">Принимаю условия <a href="https://violamaro.com/oferta" target="_blank" rel="noopener">публичной оферты Viola Maro FZ-LLC</a></span>
+      <span data-docs="eur">Принимаю условия <a href="https://violamaro.com/oferta" target="_blank" rel="noopener">публичной оферты</a></span>
     </label>
     <label class="cb"><input type="checkbox" name="accept_pd">
       <span data-docs="rub">Даю <a href="../bf/soglasie/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span>
-      <span data-docs="eur">Соглашаюсь с <a href="https://violamaro.com/privacy" target="_blank" rel="noopener">политикой конфиденциальности Viola Maro FZ-LLC</a></span>
+      <span data-docs="eur">Соглашаюсь с <a href="https://violamaro.com/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
     </label>
     <p class="err" id="form-err" role="alert" hidden></p>
     <button type="submit" class="go-pay" id="go-pay">Перейти к оплате</button>
@@ -232,10 +231,8 @@ const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycby3T-T1o2X9Y29957
 const FORM_SECRET = "PxlGXL9bQSjc0dHcLoiCZJZWtNdfv9D8yY9SHBuJ";
 const WAYS = {
   rub: { pay: "https://anny-nizh.getplatinum.ru/payment/TMP0P3U", price: "4 000 ₽", label: "картой российского банка",
-         seller: "Продавец: ИП Нижевясова А. С., оплата в рублях",
          docs: { doc_version_offer: "alhimiya: bf/oferta ИП", doc_version_annex: "", doc_version_consent: "alhimiya: bf/soglasie ИП" } },
   eur: { pay: "https://buy.stripe.com/14A00kaOi8wT8E3gPI9Ve0h", price: "44 €", label: "картой иностранного банка",
-         seller: "Продавец: Viola Maro FZ-LLC (ОАЭ), оплата в евро",
          docs: { doc_version_offer: "alhimiya: violamaro.com/oferta FZ-LLC", doc_version_annex: "", doc_version_consent: "alhimiya: violamaro.com/privacy FZ-LLC" } }
 };
 
