@@ -1,0 +1,11 @@
+<!-- Тильда, страница violamaro.com/alhimiya, один блок T123 «HTML-код».
+     Внутри на весь экран показывается violamaro.github.io/viola-maro-site/alhimiya/, в адресной строке остаётся адрес Тильды.
+     Метки рекламы (?utm_…) передаются внутрь. -->
+<style>
+  html, body { overflow: hidden !important; height: 100%; }
+  #alh-frame { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; z-index: 2147483000; background: #0b1736; }
+</style>
+<iframe id="alh-frame" title="Новогодняя Алхимия с Виолой Маро" allow="payment; clipboard-write"></iframe>
+<script>
+  document.getElementById("alh-frame").src = "https://violamaro.github.io/viola-maro-site/alhimiya/" + location.search + location.hash;
+</script>
